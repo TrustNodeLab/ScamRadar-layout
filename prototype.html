@@ -667,11 +667,11 @@ const SCREEN_META = {
   autostart: meta('Клавиатура и автозапуск', [
     'Два последних шага объединены в один экран: защищённая клавиатура и автозапуск.',
     'Клавиатура по умолчанию выключена — её можно подключить сейчас или позже в «Настройках».',
-    'Автозапуск обязателен: без него защита не запустится после перезагрузки телефона.',
+    'Автозапуск обязателен для использования: без него приложение не пускает на Главный и другие экраны.',
     'Пока автозапуск не подтверждён, кнопка «Продолжить» недоступна; кнопки «назад» и «пропустить» нет.'
   ], [
     { label: 'Повторить ожидание', sub: '3 секунды проверки', action: 'restartAutostart()' }
-  ], 'Подключите клавиатуру при желании, включите автозапуск и подождите 3 секунды.'),
+  ], 'Подключите клавиатуру при желании, включите автозапуск и подождите 3 секунды. Без автозапуска дальше не пускает.'),
   done: meta('Готово', [
     'Финальный экран онбординга: защита включена, автозапуск подтверждён, данные остаются на телефоне.',
     'Одна кнопка — «На главный». Дальше пользователь может забыть о приложении.'
@@ -1122,7 +1122,7 @@ function renderAutostart() {
     <div class="ob-scroll">
       <div class="eyebrow">Шаг 5 из 5</div>
       <h1 class="app-h1" style="margin-top:8px">Последние две настройки</h1>
-      <p class="lead">Клавиатура — по желанию. Автозапуск — обязательно, иначе защита не включится после перезагрузки.</p>
+      <p class="lead">Клавиатура — по желанию. Автозапуск — обязателен для использования: без него защита не запустится после перезагрузки телефона.</p>
       <div class="status-hero ${k.connected ? '' : 'off'}" style="margin-top:18px">
         <span class="status-hero-ico">${ic('keyboard', 24)}</span>
         <div class="row-main">
@@ -1135,11 +1135,11 @@ function renderAutostart() {
         <span class="status-hero-ico">${ic('shield', 24)}</span>
         <div class="row-main">
           <h2>Автозапуск</h2>
-          <p>${done ? 'Подтверждён. Защита запустится сама после перезагрузки.' : 'Обязательно. Без него защита выключится после перезагрузки телефона.'}</p>
+          <p>${done ? 'Подтверждён. Защита запустится сама после перезагрузки.' : 'Обязательно для использования. Без него защита выключится после перезагрузки телефона.'}</p>
           ${autoAction ? `<div style="margin-top:12px">${autoAction}</div>` : ''}
         </div>
       </div>
-      <div class="helper-card" style="margin-top:12px">Клавиатуру можно подключить позже в «Настройках». Без автозапуска дальше нельзя — кнопки «пропустить» нет.</div>
+      <div class="helper-card" style="margin-top:12px">Клавиатуру можно подключить позже в «Настройках». Без автозапуска приложением пользоваться нельзя — кнопки «пропустить» нет.</div>
     </div>
     <div class="ob-footer"><button class="btn btn-primary" ${done ? '' : 'disabled'} onclick="finishAutostart()">Продолжить</button></div>
   </div>`;
@@ -1706,7 +1706,19 @@ function toast(text) {
   root.appendChild(el);
   setTimeout(() => { if (el.parentNode) el.remove(); }, 2400);
 }
+const APP_GATE_SCREENS = ['main','threats','threat-detail','settings','profile','protection','device','qr','qr-result','apps','keyboard','export','education','about'];
 function go(id) {
+  if (APP_GATE_SCREENS.includes(id) && !state.autostart) {
+    clearTimers();
+    state.screen = 'autostart';
+    state.autoStage = 'idle';
+    state.autoCount = 3;
+    state.modal = null; state.overlay = false; state.push = false;
+    state.qrScanning = false; state.deviceScanning = false;
+    renderAll(false);
+    toast('Без автозапуска приложением пользоваться нельзя. Включите автозапуск.');
+    return;
+  }
   clearTimers();
   state.screen = id;
   state.modal = null;
@@ -1718,6 +1730,8 @@ function go(id) {
 }
 function navTo(id) {
   if (id === 'alert') { showAlert(); return; }
+  const ONBOARDING_PREVIEW = ['tutorial', 'license', 'consents', 'mode', 'permissions', 'autostart', 'done'];
+  if (!ONBOARDING_PREVIEW.includes(id) && !state.autostart) { state.autostart = true; state.autoStage = 'done'; }
   if (id === 'license') {
     state.licenseChange = false; state.licenseChecked = false; state.licenseError = '';
     state.licenseInput = 'SN-7K4P-9M2X-DEMO';
@@ -1866,7 +1880,12 @@ function restartAutostart() {
   renderAll(false);
 }
 function finishOnboarding() {
-  state.autostart = true; state.autoStage = 'done';
+  if (!state.autostart || state.autoStage !== 'done') {
+    state.screen = 'autostart'; state.autoStage = 'idle'; state.autoCount = 3;
+    renderAll(false);
+    toast('Без автозапуска приложением пользоваться нельзя. Включите автозапуск.');
+    return;
+  }
   go('main');
   toast('Защита включена');
 }

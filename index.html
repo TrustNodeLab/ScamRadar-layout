@@ -167,7 +167,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <div style="position: absolute; inset: 0; padding: 24px; box-sizing: border-box">
 <div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 4 из 4</div>
 <h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Последние две настройки</h1>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Клавиатура — по желанию. Автозапуск — обязательно, иначе защита не включится после перезагрузки телефона.</p>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Клавиатура — по желанию. Автозапуск обязателен для использования: без него защита не запустится после перезагрузки.</p>
 <div style="margin-top: 18px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
 <div style="flex: 1; min-width: 0">
 <div style="font-size: 16px; line-height: 22px; font-weight: 600">Защищённая клавиатура</div>
@@ -182,7 +182,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </div>
 <button onClick="{{ go.autoOn }}" style="width: 112px; height: 44px; flex-shrink: 0; border: 0; border-radius: 22px; background: {{ autoBtn.bg }}; color: {{ autoBtn.fg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ autoBtn.label }}</button>
 </div>
-<div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #77736b">Клавиатуру можно подключить позже в разделе «Настройки». Без автозапуска дальше нельзя.</div>
+<div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #77736b">Клавиатуру можно подключить позже в разделе «Настройки». Без автозапуска приложением пользоваться нельзя.</div>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px">
 <div style="min-height: 44px; padding-bottom: 12px; font-size: 14px; line-height: 22px; font-weight: 600; text-align: center">{{ autoHint }}</div>
 <button onClick="{{ go.autoNext }}" style="width: 100%; height: 56px; border: 0; border-radius: 18px; background: {{ autoNextBtn.bg }}; color: {{ autoNextBtn.fg }}; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Продолжить</button>
@@ -834,7 +834,7 @@ renderVals() {
 
   const go = {
     back: back,
-    home: to('home'),
+    home: () => (autoOn ? to('home')() : set({ screen: 'autostart', stack: [], autoHint: true })),
     threats: to('threats'),
     settings: to('settings'),
     profile: nav('profile'),
@@ -941,8 +941,8 @@ renderVals() {
     onboardKbNote: kbOn ? 'Подключена. Предупреждения о вводе карты и кодов включены.' : 'Подключите, чтобы получать предупреждения о карте и кодах.',
     autoBtn: { bg: autoOn ? '#eaf5ee' : ACC, fg: autoOn ? '#1f8a4c' : WHITE, label: autoOn ? 'Включено' : 'Включить' },
     autoNextBtn: cta(autoOn),
-    autoNote: autoOn ? 'Включён. Защита запустится сама после перезагрузки.' : 'Обязательно. Включается в настройках телефона.',
-    autoHint: s.autoHint && !autoOn ? 'Защита работать не будет. Включите автозапуск, чтобы продолжить.' : '',
+    autoNote: autoOn ? 'Включён. Защита запустится сама после перезагрузки.' : 'Обязательно для использования. Включается в настройках телефона.',
+    autoHint: !autoOn ? (s.autoHint ? 'Без автозапуска приложением пользоваться нельзя. Включите автозапуск, чтобы продолжить.' : 'Автозапуск обязателен для использования приложения.') : '',
     threatCount: threatCount,
     protect: ring(protectScore),
     device: ring(65),
