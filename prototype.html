@@ -510,29 +510,28 @@ const NAV = [
     { id: 'consents', num: '03', label: 'Согласия' },
     { id: 'mode', num: '04', label: 'Режим защиты' },
     { id: 'permissions', num: '05', label: 'Разрешения · spotlight' },
-    { id: 'onboard-keyboard', num: '06', label: 'Клавиатура · онбординг' },
-    { id: 'autostart', num: '07', label: 'Автозапуск' },
-    { id: 'done', num: '08', label: 'Готово' }
+    { id: 'autostart', num: '06', label: 'Клавиатура и автозапуск' },
+    { id: 'done', num: '07', label: 'Готово' }
   ]},
   { group: 'Основное', items: [
-    { id: 'main', num: '09', label: 'Главный' },
-    { id: 'threats', num: '10', label: 'Угрозы' },
-    { id: 'settings', num: '11', label: 'Настройки' },
-    { id: 'profile', num: '12', label: 'Профиль' }
+    { id: 'main', num: '08', label: 'Главный' },
+    { id: 'threats', num: '09', label: 'Угрозы' },
+    { id: 'settings', num: '10', label: 'Настройки' },
+    { id: 'profile', num: '11', label: 'Профиль' }
   ]},
   { group: 'Экраны и детали', items: [
-    { id: 'protection', num: '13', label: 'Защита · детали' },
-    { id: 'device', num: '14', label: 'Безопасность устройства' },
-    { id: 'qr', num: '15', label: 'Проверить QR-код' },
-    { id: 'qr-result', num: '16', label: 'Результат QR' },
-    { id: 'threat-detail', num: '17', label: 'Детали угрозы' },
-    { id: 'apps', num: '18', label: 'Приложения под защитой' },
-    { id: 'keyboard', num: '19', label: 'Защищённая клавиатура' },
-    { id: 'export', num: '20', label: 'Выписка данных' },
-    { id: 'education', num: '21', label: 'Обучение' },
-    { id: 'doc', num: '22', label: 'Документ' },
-    { id: 'about', num: '23', label: 'О приложении' },
-    { id: 'alert', num: '24', label: 'Предупреждение' }
+    { id: 'protection', num: '12', label: 'Защита · детали' },
+    { id: 'device', num: '13', label: 'Безопасность устройства' },
+    { id: 'qr', num: '14', label: 'Проверить QR-код' },
+    { id: 'qr-result', num: '15', label: 'Результат QR' },
+    { id: 'threat-detail', num: '16', label: 'Детали угрозы' },
+    { id: 'apps', num: '17', label: 'Приложения под защитой' },
+    { id: 'keyboard', num: '18', label: 'Защищённая клавиатура' },
+    { id: 'export', num: '19', label: 'Выписка данных' },
+    { id: 'education', num: '20', label: 'Обучение' },
+    { id: 'doc', num: '21', label: 'Документ' },
+    { id: 'about', num: '22', label: 'О приложении' },
+    { id: 'alert', num: '23', label: 'Предупреждение' }
   ]}
 ];
 
@@ -661,24 +660,18 @@ const SCREEN_META = {
     'Тёмный затемнённый экран, нужный элемент подсвечен — человек понимает, что именно нажимает.',
     'Пять разрешений: уведомления, мониторинг экрана (accessibility), оверлей, SMS, работа в фоне (батарея).',
     'Перед каждым разрешением — короткое объяснение простыми словами, зачем оно нужно.',
-    'После пяти разрешений — шаг с защищённой клавиатурой (необязательно), затем обязательный автозапуск.'
+    'После пяти разрешений — один общий шаг: защищённая клавиатура (необязательно) и обязательный автозапуск.'
   ], [
     { label: 'Начать с первого разрешения', action: 'restartPermissions()' }
   ], 'Нажимайте «Разрешить» в подсказке (или в подсвеченном системном окне).'),
-  'onboard-keyboard': meta('Клавиатура · онбординг', [
-    'Защищённая клавиатура по умолчанию выключена — это необязательная защита.',
-    'Предлагаем подключить её в первоначальной настройке, а не прячем внизу настроек.',
-    'Если пропустить — клавиатура останется в «Рекомендуем» на Главном и в «Настройках».',
-    'Вместе с клавиатурой автоматически включается предупреждение о вводе карты и кодов.'
-  ], [], 'Нажмите «Подключить клавиатуру», затем «Продолжить» — или пропустите шаг.'),
-  autostart: meta('Автозапуск — обязательный шаг', [
-    'Без автозапуска защита бессмысленна: после перезагрузки она не запустится.',
-    'Пока автозапуск не подтверждён, дальше не пускаем — кнопка «Продолжить» недоступна.',
-    'После перехода в настройки — ожидание/проверка 3 секунды, затем статус «подтверждён».',
-    'Кнопки «назад» и «пропустить» на этом шаге нет.'
+  autostart: meta('Клавиатура и автозапуск', [
+    'Два последних шага объединены в один экран: защищённая клавиатура и автозапуск.',
+    'Клавиатура по умолчанию выключена — её можно подключить сейчас или позже в «Настройках».',
+    'Автозапуск обязателен: без него защита не запустится после перезагрузки телефона.',
+    'Пока автозапуск не подтверждён, кнопка «Продолжить» недоступна; кнопки «назад» и «пропустить» нет.'
   ], [
     { label: 'Повторить ожидание', sub: '3 секунды проверки', action: 'restartAutostart()' }
-  ], 'Нажмите «Включить автозапуск» и подождите 3 секунды — статус сменится на «подтверждён».'),
+  ], 'Подключите клавиатуру при желании, включите автозапуск и подождите 3 секунды.'),
   done: meta('Готово', [
     'Финальный экран онбординга: защита включена, автозапуск подтверждён, данные остаются на телефоне.',
     'Одна кнопка — «На главный». Дальше пользователь может забыть о приложении.'
@@ -905,8 +898,8 @@ function bottomNav(active) {
   return `<nav class="bottom-nav">${tabs.map(([id, icon, label]) => `<button class="nav-tab ${active === id ? 'active' : ''}" onclick="go('${id}')"><span class="nav-ico">${ic(icon, 21)}</span><span>${label}</span></button>`).join('')}</nav>`;
 }
 function obHeader(stepNum, backAction) {
-  const bars = [0, 1, 2, 3, 4, 5].map(i => `<i class="${i < stepNum ? 'on' : ''}"></i>`).join('');
-  return `<div class="ob-head">${backAction ? `<button class="icon-btn plain" aria-label="Назад" onclick="${backAction}">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars blue">${bars}</div><span class="ob-step">${stepNum} из 6</span></div>`;
+  const bars = [0, 1, 2, 3, 4].map(i => `<i class="${i < stepNum ? 'on' : ''}"></i>`).join('');
+  return `<div class="ob-head">${backAction ? `<button class="icon-btn plain" aria-label="Назад" onclick="${backAction}">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars blue">${bars}</div><span class="ob-step">${stepNum} из 5</span></div>`;
 }
 function appRow(a) {
   const on = !!state.apps[a.id];
@@ -1011,7 +1004,7 @@ function renderLicense() {
   const content = `${header}
     <div class="ob-scroll">
       ${top}
-      <div class="eyebrow">${isChange ? 'Лицензия' : 'Шаг 1 из 6'}</div>
+      <div class="eyebrow">${isChange ? 'Лицензия' : 'Шаг 1 из 5'}</div>
       <h1 class="app-h1" style="margin-top:8px">Код лицензии</h1>
       <p class="lead">${isChange ? 'Введите новый код лицензии. Его дают там, где вы оформляли защиту: в банке, страховой компании или у продавца приложения.' : 'Код лицензии дают там, где вы оформляли защиту: в банке, страховой компании или у продавца приложения. Если кода нет — позвоните туда, где вам его обещали.'}</p>
       <div style="margin-top:22px">
@@ -1033,7 +1026,7 @@ function renderConsents() {
   const all = state.consents.terms && state.consents.privacy && state.consents.local;
   return `<div class="ob-wrap">${obHeader(2, "go('license')")}
     <div class="ob-scroll">
-      <div class="eyebrow">Шаг 2 из 6</div>
+      <div class="eyebrow">Шаг 2 из 5</div>
       <h1 class="app-h1" style="margin-top:8px">Важные договорённости</h1>
       <p class="lead">Отметьте все пункты — без этого мы не сможем продолжить.</p>
       <div style="margin-top:20px">
@@ -1051,7 +1044,7 @@ function renderMode() {
   const shieldIcons = n => Array.from({ length: n }).map(() => ic('shield', 17)).join('');
   return `<div class="ob-wrap">${obHeader(3, "go('consents')")}
     <div class="ob-scroll">
-      <div class="eyebrow">Шаг 3 из 6</div>
+      <div class="eyebrow">Шаг 3 из 5</div>
       <h1 class="app-h1" style="margin-top:8px">Выберите режим защиты</h1>
       <p class="lead">Потом его можно поменять в настройках.</p>
       <div style="margin-top:20px">
@@ -1104,64 +1097,52 @@ function renderPermissions() {
   }
   return `<div class="screen-body flush"><div class="spot-screen">${bg}
     <div class="spot-tip">
-      <div class="spot-tip-top"><span class="spot-count">Шаг 4 из 6 · Разрешение ${idx + 1} из ${PERMS.length}</span>${ic('shield', 18)}</div>
+      <div class="spot-tip-top"><span class="spot-count">Шаг 4 из 5 · Разрешение ${idx + 1} из ${PERMS.length}</span>${ic('shield', 18)}</div>
       <h2>${esc(p.tipTitle)}</h2><p>${esc(p.tipText)}</p>
       <button class="btn btn-primary" onclick="grantPermission()">${esc(p.btn)}</button>
     </div>
   </div></div>`;
 }
-function renderOnboardKeyboard() {
+function renderAutostart() {
   const k = state.keyboard;
-  return `<div class="ob-wrap">${obHeader(5, "go('permissions')")}
+  const done = state.autoStage === 'done';
+  const waiting = state.autoStage === 'waiting';
+  let autoAction = '';
+  if (state.autoStage === 'idle') {
+    autoAction = `<button class="btn btn-primary btn-sm" style="width:100%" onclick="startAutostart()">Включить автозапуск</button>`;
+  } else if (waiting) {
+    const pct = Math.round(((3 - state.autoCount) / 3) * 100);
+    autoAction = `<div class="auto-progress"><i id="autoBar" style="width:${pct}%"></i></div>
+      <div class="auto-status">${ic('refresh', 15)}<span>Проверяем настройки… <span id="autoCount">${state.autoCount}</span> с</span></div>
+      <button class="btn btn-secondary btn-sm" id="autoBtn" style="width:100%" disabled>Пока не подтверждён</button>`;
+  } else {
+    autoAction = `<div class="auto-status" style="color:var(--green)">${ic('check', 16)}<span>Автозапуск подтверждён</span></div>`;
+  }
+  return `<div class="ob-wrap">${obHeader(5, null)}
     <div class="ob-scroll">
-      <div class="eyebrow">Шаг 5 из 6</div>
-      <h1 class="app-h1" style="margin-top:8px">Защищённая клавиатура</h1>
-      <p class="lead">Она предупредит, если вы вводите номер карты или код из SMS на подозрительном сайте. Это необязательно.</p>
-      <div class="status-hero ${k.connected ? '' : 'off'}" style="margin-top:20px">
+      <div class="eyebrow">Шаг 5 из 5</div>
+      <h1 class="app-h1" style="margin-top:8px">Последние две настройки</h1>
+      <p class="lead">Клавиатура — по желанию. Автозапуск — обязательно, иначе защита не включится после перезагрузки.</p>
+      <div class="status-hero ${k.connected ? '' : 'off'}" style="margin-top:18px">
         <span class="status-hero-ico">${ic('keyboard', 24)}</span>
         <div class="row-main">
-          <h2>${k.connected ? 'Клавиатура защищена' : 'Клавиатура не подключена'}</h2>
-          <p>${k.connected ? 'Предупреждения о вводе карты и кодов включены.' : 'По умолчанию она выключена. Подключите сейчас или в любой момент в «Настройках».'}</p>
+          <h2>Защищённая клавиатура</h2>
+          <p>${k.connected ? 'Подключена. Предупреждения о вводе карты и кодов включены.' : 'Необязательно. Предупредит, если вы вводите карту или код на подозрительном сайте.'}</p>
           ${!k.connected ? `<div style="margin-top:12px"><button class="btn btn-primary btn-sm" style="width:100%" onclick="openKeyboardSheet()">Подключить клавиатуру</button></div>` : ''}
         </div>
       </div>
-      <div class="helper-card" style="margin-top:14px">Работает как обычная клавиатура. Текст не отправляется в интернет.</div>
+      <div class="status-hero ${done ? '' : 'off'}" style="margin-top:12px">
+        <span class="status-hero-ico">${ic('shield', 24)}</span>
+        <div class="row-main">
+          <h2>Автозапуск</h2>
+          <p>${done ? 'Подтверждён. Защита запустится сама после перезагрузки.' : 'Обязательно. Без него защита выключится после перезагрузки телефона.'}</p>
+          ${autoAction ? `<div style="margin-top:12px">${autoAction}</div>` : ''}
+        </div>
+      </div>
+      <div class="helper-card" style="margin-top:12px">Клавиатуру можно подключить позже в «Настройках». Без автозапуска дальше нельзя — кнопки «пропустить» нет.</div>
     </div>
-    <div class="ob-footer"><button class="btn btn-primary" onclick="go('autostart')">Продолжить</button>${!k.connected ? '<div class="small" style="text-align:center;margin-top:10px">Можно подключить позже в «Настройках»</div>' : ''}</div>
+    <div class="ob-footer"><button class="btn btn-primary" ${done ? '' : 'disabled'} onclick="finishAutostart()">Продолжить</button></div>
   </div>`;
-}
-function renderAutostart() {
-  const done = state.autoStage === 'done';
-  const waiting = state.autoStage === 'waiting';
-  let action = '';
-  if (state.autoStage === 'idle') {
-    action = `<button class="btn btn-primary" onclick="startAutostart()">Включить автозапуск</button>`;
-  } else if (waiting) {
-    const pct = Math.round(((3 - state.autoCount) / 3) * 100);
-    action = `<div class="auto-progress"><i id="autoBar" style="width:${pct}%"></i></div>
-      <div class="auto-status">${ic('refresh', 15)}<span>Проверяем настройки… <span id="autoCount">${state.autoCount}</span> с</span></div>
-      <button class="btn btn-secondary" id="autoBtn" disabled>Пока не подтверждён</button>`;
-  } else {
-    action = `<div class="auto-status" style="color:var(--green)">${ic('check', 16)}<span>Автозапуск подтверждён</span></div>
-      <button class="btn btn-primary" onclick="finishAutostart()">Продолжить</button>`;
-  }
-  const sub = waiting ? 'Проверяем настройки…' : (done ? 'Автозапуск включён' : 'Автозапуск приложений');
-  return `<div class="screen-body flush"><div class="spot-screen">
-    <div class="sys-head">Автозапуск</div><div class="sys-sub">Автозапуск приложений · Скам-Радар</div>
-    <div class="sys-list">
-      <div class="sys-row"><span>Другие приложения</span><span class="chev">${ic('chev', 17)}</span></div>
-      <div class="sys-row spot-target"><span>Скам-Радар<small>${sub}</small></span><span class="sys-toggle ${done ? 'on' : ''}"></span></div>
-      <div class="sys-row"><span>Системные приложения</span><span class="chev">${ic('chev', 17)}</span></div>
-    </div>
-    <div class="spot-dimmer"></div>
-    <div class="spot-tip">
-      <div class="spot-tip-top"><span class="spot-count">Шаг 6 из 6 · Автозапуск</span>${ic('shield', 18)}</div>
-      <h2>Автозапуск</h2>
-      <p>Без автозапуска защита выключается после перезагрузки телефона. Пожалуйста, включите его — без этого я не смогу защищать вас постоянно.</p>
-      ${action}
-      <p class="small" style="margin:12px 0 0">Без автозапуска дальше нельзя — кнопки «пропустить» нет.</p>
-    </div>
-  </div></div>`;
 }
 function renderDone() {
   return `<div class="done-wrap">
@@ -1644,7 +1625,6 @@ function screenHtml() {
     case 'consents': return renderConsents();
     case 'mode': return renderMode();
     case 'permissions': return renderPermissions();
-    case 'onboard-keyboard': return renderOnboardKeyboard();
     case 'autostart': return renderAutostart();
     case 'done': return renderDone();
     case 'main': return renderHome();
@@ -1746,8 +1726,7 @@ function navTo(id) {
   }
   if (id === 'consents') state.consents = { terms: false, privacy: false, local: false };
   if (id === 'permissions') state.permissionStep = 0;
-  if (id === 'onboard-keyboard') state.keyboard = { connected: false, guard: false };
-  if (id === 'autostart') { state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false; }
+  if (id === 'autostart') { state.keyboard = { connected: false, guard: false }; state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false; }
   if (id === 'done') { state.autostart = true; state.autoStage = 'done'; }
   if (id === 'qr') state.qrScanning = false;
   if (id === 'qr-result' && !state.qrResult) state.qrResult = 'safe';
@@ -1844,9 +1823,9 @@ function grantPermission() {
   } else {
     state.permissionStep = 0;
     state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false;
-    state.screen = 'onboard-keyboard';
+    state.screen = 'autostart';
     renderAll(false);
-    toast('Дальше — защищённая клавиатура');
+    toast('Дальше — клавиатура и автозапуск');
   }
 }
 function denyPermission() {

@@ -106,7 +106,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 
 <sc-if value="{{ is.consent }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; padding: 24px; box-sizing: border-box">
-<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 1 из 5</div>
+<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 1 из 4</div>
 <h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Согласие на обработку данных</h1>
 <p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Чтобы вас защищать, помощник читает экран выбранных приложений. Всё обрабатывается внутри телефона и никуда не передаётся.</p>
 <div style="margin-top: 24px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 4px 16px">
@@ -121,7 +121,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 
 <sc-if value="{{ is.license }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; padding: 24px; box-sizing: border-box">
-<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 2 из 5</div>
+<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 2 из 4</div>
 <h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Введите код лицензии</h1>
 <p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Код лицензии дают там, где вы оформляли защиту: в банке, страховой компании или у продавца приложения. Если кода нет — позвоните туда, где вам его обещали.</p>
 <label for="lic-code" style="display: block; margin-top: 24px; font-size: 14px; line-height: 20px; font-weight: 600">Код лицензии</label>
@@ -136,7 +136,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 
 <sc-if value="{{ is.perms }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; padding: 24px; box-sizing: border-box">
-<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 3 из 5</div>
+<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 3 из 4</div>
 <h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Разрешите по одному</h1>
 <p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Всего пять простых разрешений. Нажмите большую кнопку — и сразу перейдём к следующему.</p>
 <div style="margin-top: 18px; display: flex; gap: 5px"><sc-for list="{{ permBars }}" as="b" hint-placeholder-count="5"><span style="flex: 1; height: 5px; border-radius: 5px; background: {{ b.bg }}"></span></sc-for></div>
@@ -163,37 +163,26 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </div>
 </sc-if>
 
-<sc-if value="{{ is.onboardKb }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ is.autostart }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; padding: 24px; box-sizing: border-box">
-<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 4 из 5</div>
-<h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Защищённая клавиатура</h1>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Она предупредит, если вы вводите номер карты или код из SMS на подозрительном сайте. Это необязательно — по умолчанию клавиатура выключена.</p>
-<div style="margin-top: 24px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 4 из 4</div>
+<h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Последние две настройки</h1>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Клавиатура — по желанию. Автозапуск — обязательно, иначе защита не включится после перезагрузки телефона.</p>
+<div style="margin-top: 18px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
 <div style="flex: 1; min-width: 0">
-<div style="font-size: 16px; line-height: 22px; font-weight: 600">Скам-Радар · защищённая клавиатура</div>
+<div style="font-size: 16px; line-height: 22px; font-weight: 600">Защищённая клавиатура</div>
 <div style="font-size: 13px; line-height: 18px; color: #77736b">{{ onboardKbNote }}</div>
 </div>
 <button onClick="{{ go.onboardKbOn }}" style="width: 112px; height: 44px; flex-shrink: 0; border: 0; border-radius: 22px; background: {{ onboardKbBtnBg }}; color: {{ onboardKbBtnFg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ onboardKbBtn }}</button>
 </div>
-<div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #77736b">Подключить можно в любой момент в разделе «Настройки».</div>
-<div style="position: absolute; left: 24px; right: 24px; bottom: 28px">
-<button onClick="{{ go.onboardKbNext }}" style="width: 100%; height: 56px; border: 0; border-radius: 18px; background: #1f5bff; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Продолжить</button>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{ is.autostart }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; padding: 24px; box-sizing: border-box">
-<div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 5 из 5</div>
-<h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Включите автозапуск</h1>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">После перезагрузки телефона защита должна включаться сама. Без автозапуска она перестанет работать, поэтому это обязательный шаг.</p>
-<div style="margin-top: 24px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
 <div style="flex: 1; min-width: 0">
 <div style="font-size: 16px; line-height: 22px; font-weight: 600">Автозапуск</div>
-<div style="font-size: 13px; line-height: 18px; color: #77736b">Включается в настройках телефона</div>
+<div style="font-size: 13px; line-height: 18px; color: #77736b">{{ autoNote }}</div>
 </div>
 <button onClick="{{ go.autoOn }}" style="width: 112px; height: 44px; flex-shrink: 0; border: 0; border-radius: 22px; background: {{ autoBtn.bg }}; color: {{ autoBtn.fg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ autoBtn.label }}</button>
 </div>
+<div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #77736b">Клавиатуру можно подключить позже в разделе «Настройки». Без автозапуска дальше нельзя.</div>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px">
 <div style="min-height: 44px; padding-bottom: 12px; font-size: 14px; line-height: 22px; font-weight: 600; text-align: center">{{ autoHint }}</div>
 <button onClick="{{ go.autoNext }}" style="width: 100%; height: 56px; border: 0; border-radius: 18px; background: {{ autoNextBtn.bg }}; color: {{ autoNextBtn.fg }}; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Продолжить</button>
@@ -689,7 +678,7 @@ class Component extends DCLogic {
 renderVals() {
   const s = this.state || {};
   const start = this.props.start ?? 'tut1';
-  const PRE = ['tut1', 'tut2', 'tut3', 'tut4', 'tut5', 'consent', 'license', 'perms', 'onboardKb', 'autostart'];
+  const PRE = ['tut1', 'tut2', 'tut3', 'tut4', 'tut5', 'consent', 'license', 'perms', 'autostart'];
   const fresh = s.fresh ?? PRE.includes(start);
   const screen = s.screen ?? start;
   const stack = s.stack ?? [];
@@ -868,9 +857,8 @@ renderVals() {
     fillCode: () => set({ code: 'SR-2026-DEMO', codeErr: false }),
     activate: () => (code.trim() ? set({ screen: 'perms', stack: [] }) : set({ codeErr: true })),
     enablePerm: () => { if (curPerm) curPerm.enable(); },
-    permsNext: () => (allPerms ? set({ screen: 'onboardKb', stack: [], permHint: false }) : set({ permHint: true })),
+    permsNext: () => (allPerms ? set({ screen: 'autostart', stack: [], permHint: false }) : set({ permHint: true })),
     onboardKbOn: () => set({ keyboard: true }),
-    onboardKbNext: () => set({ screen: 'autostart', stack: [] }),
     autoOn: () => set({ autostart: true, autoHint: false }),
     autoNext: () => (autoOn ? set({ screen: 'done', stack: [] }) : set({ autoHint: true })),
     modeMax: () => set({ mode: 'max' }),
@@ -902,7 +890,6 @@ renderVals() {
     consent: screen === 'consent',
     license: screen === 'license',
     perms: screen === 'perms',
-    onboardKb: screen === 'onboardKb',
     autostart: screen === 'autostart',
     done: screen === 'done',
     home: screen === 'home' || screen === 'tut5',
@@ -954,6 +941,7 @@ renderVals() {
     onboardKbNote: kbOn ? 'Подключена. Предупреждения о вводе карты и кодов включены.' : 'Подключите, чтобы получать предупреждения о карте и кодах.',
     autoBtn: { bg: autoOn ? '#eaf5ee' : ACC, fg: autoOn ? '#1f8a4c' : WHITE, label: autoOn ? 'Включено' : 'Включить' },
     autoNextBtn: cta(autoOn),
+    autoNote: autoOn ? 'Включён. Защита запустится сама после перезагрузки.' : 'Обязательно. Включается в настройках телефона.',
     autoHint: s.autoHint && !autoOn ? 'Защита работать не будет. Включите автозапуск, чтобы продолжить.' : '',
     threatCount: threatCount,
     protect: ring(protectScore),
