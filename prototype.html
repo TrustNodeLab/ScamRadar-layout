@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скам-Радар — HTML-прототип по созвону 09.12.2026</title>
+<style>
+:root{
+  --bg:#f2f0ea; --surface:#ffffff; --surface-2:#f7f6f2; --ink:#151515; --muted:#77736b; --muted-2:#99958c;
+  --line:#e8e5de; --blue:#1f5bff; --blue-dark:#1648d6; --blue-soft:#edf2ff; --green:#1f8a4c; --green-soft:#eaf5ee;
+  --red:#d92d20; --red-soft:#fdecea; --radius:22px;
+  --shadow-phone:0 44px 90px -24px rgba(25,22,15,.38), 0 6px 18px rgba(25,22,15,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Manrope","Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(900px 520px at 66% 4%,rgba(31,91,255,.11),transparent 64%),radial-gradient(700px 480px at 8% 96%,rgba(21,21,21,.06),transparent 62%);
+  -webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea{font-family:inherit}
+button{-webkit-tap-highlight-color:transparent}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.review-shell{max-width:1480px;margin:0 auto;padding:28px 28px 50px}
+.review-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;object-fit:contain;background:#fff;border:1px solid rgba(21,21,21,.08);border-radius:14px;padding:2px}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.page-btn{border:1px solid rgba(21,21,21,.1);background:rgba(255,255,255,.8);border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink);transition:.16s}
+.page-btn:hover{background:#fff;transform:translateY(-1px)}
+.page-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;background:var(--blue-soft);color:var(--blue)}
+.review-grid{display:grid;grid-template-columns:238px minmax(410px,1fr) 336px;gap:28px;align-items:start}
+.panel{background:rgba(255,255,255,.74);border:1px solid rgba(21,21,21,.08);border-radius:22px;backdrop-filter:blur(12px)}
+.sidebar{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:10px 8px;scrollbar-width:thin}
+.nav-group{margin:12px 0 4px;padding:0 9px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-2);font-weight:800}
+.nav-item{width:100%;display:flex;align-items:center;gap:8px;border:0;background:transparent;border-radius:11px;padding:8px 9px;font-size:12.5px;font-weight:650;color:#625f58;cursor:pointer;text-align:left;line-height:1.2;transition:.14s}
+.nav-item:hover{background:#f1efe9;color:var(--ink)}
+.nav-item.active{background:var(--ink);color:#fff}
+.nav-item.active .nav-num{opacity:.7}
+.nav-num{font-size:10px;font-weight:700;opacity:.45;width:17px;flex:none;font-variant-numeric:tabular-nums}
+.stage{display:flex;flex-direction:column;align-items:center;min-width:0}
+.stage-caption{margin:16px 0 0;font-size:12px;line-height:1.5;color:#8a857c;text-align:center;max-width:390px}
+/* PHONE */
+.phone{width:410px;height:864px;padding:10px;border-radius:62px;background:linear-gradient(145deg,#262626,#0b0b0b 60%,#1c1c1c);box-shadow:var(--shadow-phone);position:relative;flex:none}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:52px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.dynamic-island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:108px;height:30px;border-radius:20px;background:#0b0b0b;z-index:90;pointer-events:none}
+#app-root{width:100%;height:100%;display:flex;flex-direction:column;min-height:0}
+.statusbar{height:48px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 27px 7px;font-size:13px;font-weight:800;letter-spacing:.01em;color:var(--ink);background:var(--surface);position:relative;z-index:40}
+.sb-right{display:flex;align-items:center;gap:6px}
+.app-shell{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--surface)}
+.topbar{min-height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 20px 10px;background:var(--surface)}
+.topbar-left{display:flex;align-items:center;gap:9px;min-width:0}
+.topbar-title{font-size:23px;font-weight:800;letter-spacing:-.035em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar.detail .topbar-title{font-size:17.5px;font-weight:750;letter-spacing:-.02em}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:.15s}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn.plain{border-color:transparent;background:transparent;width:34px;height:34px;margin-left:-7px}
+.icon-btn.plain:hover{background:var(--surface-2)}
+.screen-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 20px 26px;scrollbar-width:none;min-height:0}
+.screen-body::-webkit-scrollbar{display:none}
+.screen-body.flush{padding:0}
+.bottom-nav{height:74px;flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:rgba(255,255,255,.96);padding:7px 16px 9px;backdrop-filter:blur(14px)}
+.nav-tab{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted-2);cursor:pointer;padding:0}
+.nav-tab .nav-ico{width:42px;height:27px;border-radius:14px;display:grid;place-items:center;transition:.15s}
+.nav-tab.active{color:var(--blue)}
+.nav-tab.active .nav-ico{background:var(--blue-soft)}
+.nav-tab:hover{color:var(--ink)}
+.nav-tab.active:hover{color:var(--blue)}
+/* SHARED UI */
+.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:800}
+.app-h1{font-size:27px;line-height:1.12;letter-spacing:-.035em;margin:0;font-weight:800}
+.app-h1.sm{font-size:24px}
+.lead{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.muted{color:var(--muted)}
+.small{font-size:12px;line-height:1.4;color:var(--muted)}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:22px 2px 10px}
+.section-head h2{font-size:14px;font-weight:800;letter-spacing:-.01em;margin:0}
+.section-head .link{font-size:12px;font-weight:700;color:var(--blue);background:none;border:0;padding:0;cursor:pointer}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px}
+.card-soft{background:var(--surface-2);border:1px solid transparent;border-radius:22px;padding:16px}
+.list-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.row{display:flex;align-items:center;gap:11px;padding:12px 14px;min-height:58px;border-bottom:1px solid var(--line);background:#fff}
+.row:last-child{border-bottom:0}
+.row.click{cursor:pointer;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:inherit}
+.row.click:active{background:#faf9f6}
+.row-icon{width:38px;height:38px;border-radius:13px;background:var(--surface-2);display:grid;place-items:center;flex:none;color:var(--ink)}
+.row-icon.blue{background:var(--blue-soft);color:var(--blue)}
+.row-icon.red{background:var(--red-soft);color:var(--red)}
+.row-main{flex:1;min-width:0}
+.row-title{font-size:14px;font-weight:700;line-height:1.25;letter-spacing:-.005em}
+.row-sub{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:3px}
+.row-end{display:flex;align-items:center;gap:8px;flex:none;color:var(--muted-2)}
+.status-ok,.status-warn{font-size:11.5px;font-weight:750;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.status-ok{color:var(--green)}
+.status-warn{color:var(--red)}
+.status-ok .dot,.status-warn .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.badge-ok{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:11.5px;font-weight:750}
+.badge-neutral{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:700}
+.btn{appearance:none;border:0;border-radius:18px;min-height:54px;padding:0 20px;font-size:15px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;cursor:pointer;transition:transform .12s,background .16s,opacity .16s;letter-spacing:-.01em}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.36;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--blue-dark)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-soft{background:var(--blue-soft);color:var(--blue)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-ghost{background:transparent;color:var(--blue)}
+.btn-sm{min-height:44px;border-radius:14px;font-size:13px;width:auto;padding:0 16px}
+.link-btn{background:none;border:0;padding:0;color:var(--blue);font:inherit;font-weight:700;font-size:inherit;cursor:pointer}
+.switch{width:46px;height:28px;border-radius:16px;border:0;background:#dcd9d2;position:relative;cursor:pointer;transition:background .2s;flex:none;padding:0}
+.switch::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .2s}
+.switch.on{background:var(--blue)}
+.switch.on::after{transform:translateX(18px)}
+.segmented{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#f0eee8;border-radius:15px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;border-radius:12px;padding:10px 5px;font-size:12.5px;font-weight:750;color:var(--muted);cursor:pointer;transition:.16s;line-height:1.2}
+.seg-btn small{display:block;font-size:9.5px;font-weight:650;opacity:.72;margin-top:2px}
+.seg-btn.active{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.09)}
+.field-label{font-size:12.5px;font-weight:750;margin:0 2px 7px}
+.field-help{font-size:11.5px;line-height:1.4;color:var(--muted);margin:8px 2px 0}
+/* HOME */
+.index-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.index-card{border-radius:23px;padding:15px 14px 14px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:left;position:relative;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;font:inherit;color:inherit;transition:.16s}
+.index-card:hover{transform:translateY(-1px)}
+.index-card.blue{background:var(--blue-soft);border-color:transparent}
+.index-card.warn{background:#fff}
+.index-label{font-size:12px;font-weight:750;color:var(--muted);line-height:1.25;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.index-card.blue .index-label{color:#3558b8}
+.index-num{font-size:32px;font-weight:800;letter-spacing:-.055em;line-height:1;margin-top:9px;display:flex;align-items:baseline;gap:3px}
+.index-num small{font-size:11px;font-weight:650;color:var(--muted);letter-spacing:0;opacity:.85}
+.index-card.blue .index-num{color:var(--blue)}
+.index-status{margin-top:8px;font-size:11.5px;font-weight:750;display:flex;align-items:center;gap:5px}
+.index-card.blue .index-status{color:var(--blue)}
+.index-card.warn .index-status{color:var(--red)}
+.index-bar{height:4px;border-radius:4px;background:rgba(0,0,0,.07);overflow:hidden;margin-top:9px}
+.index-bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.index-card.warn .index-bar i{background:var(--red)}
+.qr-cta{width:100%;border:0;border-radius:23px;background:var(--blue);color:#fff;padding:16px;display:flex;align-items:center;gap:13px;cursor:pointer;text-align:left;font:inherit;box-shadow:0 12px 26px -14px rgba(31,91,255,.65);transition:.16s}
+.qr-cta:hover{background:var(--blue-dark)}
+.qr-cta-ico{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.qr-cta-main{flex:1;min-width:0}
+.qr-cta-title{font-size:15.5px;font-weight:800;letter-spacing:-.015em}
+.qr-cta-sub{font-size:11.5px;opacity:.78;margin-top:2px}
+.app-ava{width:36px;height:36px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink);flex:none;border:1px solid rgba(21,21,21,.04)}
+.app-ava.bank{background:#efede7}
+.reco-card{border:1px solid var(--line);border-radius:20px;background:#fff;padding:13px 14px;display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-top:9px;transition:.15s}
+.reco-card:hover{background:#fbfaf7}
+.reco-icon{width:36px;height:36px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;flex:none;margin-top:1px}
+.reco-icon.red{background:var(--red-soft);color:var(--red)}
+.reco-title{font-size:13.5px;font-weight:750;line-height:1.3}
+.reco-sub{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+/* TUTORIAL */
+.tut-wrap,.ob-wrap,.done-wrap{display:flex;flex-direction:column;height:100%;min-height:0}
+.app-shell > .tut-wrap,.app-shell > .ob-wrap,.app-shell > .done-wrap{flex:1;height:auto;min-height:0}
+.tut-head{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 6px;flex:none}
+.progress-bars{display:flex;gap:5px}
+.progress-bars i{width:21px;height:4px;border-radius:4px;background:#e9e6df}
+.progress-bars i.on{background:var(--ink)}
+.progress-bars.blue i.on{background:var(--blue)}
+.tut-scroll{flex:1;overflow-y:auto;padding:8px 24px 0;scrollbar-width:none}
+.tut-scroll::-webkit-scrollbar{display:none}
+.tut-visual{height:262px;display:flex;align-items:center;justify-content:center;position:relative;margin:4px 0 18px}
+.halo{position:absolute;width:236px;height:236px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#dbe7ff,rgba(237,243,255,0) 70%)}
+.mascot{position:relative;max-height:250px;max-width:250px;width:auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(31,91,255,.15))}
+.mascot.sm{max-height:170px;max-width:170px}
+.mascot.xs{max-height:110px;max-width:110px}
+.tut-copy{text-align:center}
+.tut-copy .app-h1{font-size:29px}
+.tut-copy .lead{font-size:14.5px;max-width:315px;margin:12px auto 0}
+.tut-footer{flex:none;padding:15px 20px 27px;display:flex;flex-direction:column;gap:9px}
+.tut-footnote{font-size:11px;color:var(--muted-2);text-align:center;line-height:1.35;margin-top:2px}
+.float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:11.5px;font-weight:700;box-shadow:0 14px 30px -12px rgba(25,22,15,.22);display:flex;align-items:center;gap:8px;line-height:1.25}
+.float-card .fc-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--blue-soft);color:var(--blue)}
+.float-card small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:2px}
+.fc-1{left:6px;top:26px}.fc-2{right:0;bottom:30px}
+.data-card{width:100%;max-width:310px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 18px 42px -18px rgba(25,22,15,.24);position:relative;z-index:2}
+.data-card-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted)}
+.data-line{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;padding:9px 0;border-bottom:1px solid var(--line)}
+.data-line:last-child{border-bottom:0;padding-bottom:2px}
+.data-line .ic{color:var(--green)}
+.warn-preview{width:100%;max-width:312px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 18px 42px -18px rgba(25,22,15,.24);position:relative;z-index:2}
+.warn-preview .wp-top{display:flex;align-items:center;gap:10px}
+.wp-ico{width:38px;height:38px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.wp-title{font-size:13.5px;font-weight:800}
+.wp-sub{font-size:10.5px;color:var(--muted);margin-top:1px}
+.wp-body{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:#45423c}
+.wp-btn{margin-top:12px;background:var(--ink);color:#fff;border-radius:12px;font-size:12px;font-weight:750;padding:10px 14px;text-align:center}
+/* ONBOARDING */
+.ob-head{flex:none;display:flex;align-items:center;gap:11px;padding:4px 20px 12px}
+.ob-head .progress-bars{flex:1}
+.ob-step{font-size:11px;font-weight:750;color:var(--muted);white-space:nowrap}
+.ob-scroll{flex:1;overflow-y:auto;padding:8px 22px 20px;scrollbar-width:none}
+.ob-scroll::-webkit-scrollbar{display:none}
+.ob-footer{flex:none;padding:12px 20px 27px;background:linear-gradient(to top,#fff 72%,rgba(255,255,255,0))}
+.ob-brand{display:flex;align-items:center;gap:9px;padding:2px 22px 14px;flex:none}
+.ob-brand img{width:30px;height:30px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line);padding:1px}
+.ob-brand span{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.key-input{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-size:16px;font-weight:800;letter-spacing:.06em;color:var(--ink);outline:none;text-transform:uppercase}
+.key-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.license-status{border-radius:18px;padding:14px;display:flex;gap:11px;align-items:flex-start;margin-top:14px;background:var(--green-soft);color:var(--green)}
+.license-status .row-main{color:var(--green)}
+.license-status .row-sub{color:#2d7347}
+.license-status.err{background:var(--red-soft);color:var(--red)}
+.license-status.err .row-sub{color:#a93a32}
+.check-card{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;margin-bottom:9px;text-align:left;width:100%;font:inherit;color:inherit;transition:.15s}
+.check-card.checked{border-color:var(--blue);background:var(--blue-soft)}
+.checkbox{width:22px;height:22px;border-radius:7px;border:1.5px solid #c9c5bc;flex:none;display:grid;place-items:center;color:transparent;margin-top:1px;background:#fff;transition:.15s}
+.check-card.checked .checkbox{background:var(--blue);border-color:var(--blue);color:#fff}
+.check-title{font-size:13.5px;font-weight:750;line-height:1.3}
+.check-sub{font-size:11.5px;line-height:1.4;color:var(--muted);margin-top:3px}
+.choice-card{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1.5px solid var(--line);border-radius:21px;background:#fff;cursor:pointer;margin-bottom:10px;text-align:left;width:100%;font:inherit;color:inherit;position:relative;transition:.15s}
+.choice-card.selected{border-color:var(--blue);background:var(--blue-soft)}
+.radio{width:21px;height:21px;border-radius:50%;border:1.5px solid #c9c5bc;flex:none;display:grid;place-items:center;margin-top:2px;background:#fff}
+.choice-card.selected .radio{border-color:var(--blue)}
+.choice-card.selected .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--blue)}
+.choice-title{font-size:15px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.choice-chip{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--blue);color:#fff;padding:3px 7px;border-radius:999px}
+.choice-sub{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.shield-row{display:flex;gap:4px;margin-top:11px;color:#b8c4e4}
+.choice-card.selected .shield-row{color:var(--blue)}
+/* SPOTLIGHT */
+.spot-screen{position:relative;min-height:100%;background:#f3f3f6;padding:10px 0 30px;overflow:hidden}
+.sys-head{position:relative;z-index:2;padding:8px 22px 14px;font-size:25px;font-weight:800;letter-spacing:-.035em;color:#181818}
+.sys-sub{position:relative;z-index:2;padding:0 22px 12px;margin-top:-8px;font-size:12px;color:#7d7d85}
+.sys-list{position:relative;margin:0 16px;background:#fff;border-radius:20px}
+.sys-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #eef0f3;font-size:14px;font-weight:600;color:#222;background:#fff}
+.sys-row:first-child{border-radius:20px 20px 0 0}.sys-row:last-child{border-bottom:0;border-radius:0 0 20px 20px}
+.sys-row small{display:block;font-size:11px;font-weight:500;color:#8a8a92;margin-top:2px}
+.sys-row .chev{color:#a0a0a8}
+.spot-dimmer{position:absolute;inset:0;background:rgba(9,11,16,.68);z-index:10;pointer-events:none}
+.spot-target{position:relative;z-index:20;background:#fff;border-radius:16px;box-shadow:0 0 0 3px var(--blue),0 18px 38px rgba(0,0,0,.3)}
+.spot-target.sys-row{border-bottom:0;font-weight:700}
+.spot-target .switch{pointer-events:none}
+.spot-target .sys-toggle{width:46px;height:28px;border-radius:16px;background:#dcd9d2;position:relative;flex:none;transition:.2s}
+.spot-target .sys-toggle::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:.2s}
+.spot-target .sys-toggle.on{background:var(--blue)}
+.spot-target .sys-toggle.on::after{transform:translateX(18px)}
+.spot-dialog{width:calc(100% - 40px);margin:0 20px;padding:20px 18px 16px;text-align:center}
+.spot-dialog h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.02em;line-height:1.3}
+.spot-dialog p{margin:0 0 16px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.spot-dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+.sys-dialog-btn{border:0;background:transparent;color:var(--blue);font:inherit;font-size:13.5px;font-weight:750;padding:9px 12px;border-radius:12px;cursor:pointer}
+.sys-dialog-btn:hover{background:var(--blue-soft)}
+.sys-dialog-btn.deny{color:#6d6d75}
+.spot-mockcenter{position:relative;z-index:2;padding:8px 20px 0}
+.spot-mockcenter .sys-dialog{border:1px solid #e7e9ed;border-radius:20px;padding:20px 18px 14px;text-align:center;background:#fff}
+.spot-tip{position:relative;z-index:25;margin:22px 16px 0;background:#fff;border-radius:24px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.26)}
+.spot-tip-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.spot-count{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.spot-tip h2{margin:0 0 7px;font-size:21px;letter-spacing:-.03em;line-height:1.15}
+.spot-tip p{margin:0 0 15px;font-size:13px;line-height:1.5;color:var(--muted)}
+.auto-progress{height:4px;border-radius:4px;background:#eceae4;overflow:hidden;margin:0 0 13px}
+.auto-progress i{display:block;height:100%;border-radius:4px;background:var(--blue);transition:width .9s linear}
+.auto-status{font-size:11.5px;font-weight:750;margin:0 0 12px;display:flex;align-items:center;gap:6px}
+/* DONE */
+.done-scroll{flex:1;overflow-y:auto;padding:18px 24px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.done-list{width:100%;text-align:left;margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.done-line{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--surface-2);font-size:13px;font-weight:700}
+.done-line .ic{color:var(--green)}
+/* INDEX HERO */
+.hero-card{border-radius:26px;padding:20px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--blue-soft);border:0;margin-top:4px}
+.hero-card.warn{background:#fff;border:1px solid var(--line)}
+.hero-num{font-size:44px;font-weight:800;letter-spacing:-.06em;line-height:1;display:flex;align-items:baseline;gap:4px;color:var(--blue)}
+.hero-card.warn .hero-num{color:var(--red)}
+.hero-num small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
+.hero-label{font-size:13px;font-weight:750;margin-top:8px;color:#3558b8}
+.hero-card.warn .hero-label{color:var(--red)}
+.hero-sub{font-size:11.5px;line-height:1.4;color:var(--muted);margin-top:4px;max-width:220px}
+.hero-ring{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;flex:none;color:var(--blue);box-shadow:inset 0 0 0 5px rgba(31,91,255,.14)}
+.hero-card.warn .hero-ring{background:var(--surface-2);color:var(--red);box-shadow:inset 0 0 0 5px rgba(217,45,32,.13)}
+.note-card{font-size:12px;line-height:1.5;color:var(--muted)}
+/* QR */
+.qr-camera{position:relative;width:100%;height:366px;border-radius:28px;border:0;padding:0;cursor:pointer;overflow:hidden;background:radial-gradient(circle at 28% 22%,#333a46,#0b0e13 72%);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.qr-camera:active{filter:brightness(.96)}
+.qr-grid-bg{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:26px 26px}
+.qr-corner{position:absolute;width:34px;height:34px;border:3px solid rgba(255,255,255,.9);border-radius:6px}
+.qr-corner.tl{left:20px;top:20px;border-right:0;border-bottom:0}
+.qr-corner.tr{right:20px;top:20px;border-left:0;border-bottom:0}
+.qr-corner.bl{left:20px;bottom:20px;border-right:0;border-top:0}
+.qr-corner.br{right:20px;bottom:20px;border-left:0;border-top:0}
+.qr-plate{position:relative;width:176px;height:176px;border-radius:20px;background:#fff;padding:12px;display:grid;place-items:center;box-shadow:0 16px 44px rgba(0,0,0,.4);z-index:2}
+.qr-plate svg{width:100%;height:100%;display:block}
+.scanline{position:absolute;left:44px;right:44px;height:2px;background:linear-gradient(90deg,transparent,#7fa5ff,transparent);box-shadow:0 0 16px 3px rgba(70,125,255,.55);z-index:3;animation:scan 2.4s ease-in-out infinite}
+.qr-scan-label{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:rgba(255,255,255,.78);font-size:11.5px;font-weight:650;letter-spacing:.02em;z-index:3}
+.qr-checking{position:absolute;inset:0;z-index:8;background:rgba(8,10,14,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:13.5px;font-weight:750;backdrop-filter:blur(4px)}
+.spinner{width:28px;height:28px;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;animation:spin .8s linear infinite}
+.qr-hint{margin:16px 2px 0;display:flex;gap:9px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.qr-hint .ic{color:var(--green);margin-top:1px}
+.result-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 4px 0}
+.result-ico{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
+.result-ico.safe{background:var(--blue-soft);color:var(--blue)}
+.result-ico.warn{background:#f0eee8;color:var(--ink)}
+.result-ico.danger{background:var(--red-soft);color:var(--red)}
+.result-title{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.13;margin:8px 0 0}
+.result-text{font-size:14px;line-height:1.52;color:var(--muted);margin:12px 0 0;max-width:310px}
+.result-domain{margin-top:14px;padding:9px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#49463f;max-width:100%;overflow-wrap:anywhere}
+.result-actions{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:9px}
+/* THREATS */
+.privacy-strip{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:19px;background:var(--surface-2);border:1px solid rgba(21,21,21,.04);margin-top:2px}
+.privacy-strip .ps-ico{width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--green)}
+.ps-title{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.ps-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:42px 12px 20px}
+.empty-state img{max-height:148px;max-width:148px;margin-bottom:18px;object-fit:contain;filter:drop-shadow(0 14px 20px rgba(31,91,255,.13))}
+.empty-state h2{font-size:20px;letter-spacing:-.025em;margin:0 0 8px}
+.empty-state p{font-size:13px;line-height:1.5;color:var(--muted);margin:0;max-width:265px}
+.plain-count{font-size:11.5px;color:var(--muted-2);font-weight:650}
+/* PROFILE */
+.privacy-hero{border-radius:25px;background:var(--surface-2);padding:18px;position:relative;overflow:hidden;display:flex;gap:10px;align-items:flex-start}
+.privacy-hero-copy{position:relative;z-index:2;flex:1;min-width:0}
+.privacy-hero h1{font-size:25px;line-height:1.1;letter-spacing:-.035em;margin:7px 0 0;font-weight:800}
+.privacy-hero p{font-size:12.5px;line-height:1.48;color:var(--muted);margin:9px 0 0}
+.privacy-hero img{width:88px;height:88px;object-fit:contain;flex:none;margin:-4px -6px 0 0;filter:drop-shadow(0 10px 16px rgba(31,91,255,.12))}
+.zero-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:800;margin-top:12px;color:var(--ink)}
+.zero-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.license-mini{font-size:12px;line-height:1.5;color:var(--muted)}
+.profile-links .row-title{font-size:13.5px}
+.delete-link{border:0;background:transparent;width:100%;text-align:left;padding:16px 6px 4px;font:inherit;font-size:12.5px;font-weight:650;color:#9b8d88;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.delete-link:hover{color:var(--red)}
+.about-logo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 16px}
+.about-logo img{width:124px;height:124px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 14px 22px rgba(31,91,255,.13))}
+.about-title{font-size:23px;font-weight:800;letter-spacing:-.03em;margin:0}
+.about-ver{font-size:12px;color:var(--muted);margin-top:4px}
+/* SETTINGS */
+.settings-block{margin-top:18px}
+.settings-block:first-child{margin-top:4px}
+.settings-card{border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden}
+.settings-pad{padding:14px}
+.settings-pad + .settings-pad{border-top:1px solid var(--line)}
+.settings-label{font-size:13px;font-weight:750;margin:0 0 9px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.settings-label .small{font-weight:600}
+.elder-preview{margin-top:10px;background:var(--surface-2);border-radius:16px;padding:12px 14px;font-size:18px;line-height:1.35;font-weight:750;letter-spacing:-.015em}
+.preview-tag{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:5px}
+/* KEYBOARD */
+.status-hero{border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;gap:14px;align-items:flex-start;background:#fff;margin-top:4px}
+.status-hero.off{background:var(--surface-2);border-color:transparent}
+.status-hero-ico{width:48px;height:48px;border-radius:16px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex:none}
+.status-hero.off .status-hero-ico{background:#fff;color:var(--muted)}
+.status-hero h2{font-size:16.5px;letter-spacing:-.02em;margin:0 0 5px}
+.status-hero p{font-size:12.5px;line-height:1.45;color:var(--muted);margin:0}
+/* MODALS / TOAST / ALERT */
+.modal-backdrop{position:absolute;inset:0;z-index:70;background:rgba(10,12,16,.48);display:flex;align-items:flex-end;justify-content:center;padding:10px;animation:fadeIn .16s ease}
+.sheet{width:100%;background:#fff;border-radius:28px;padding:20px 18px 18px;box-shadow:0 -10px 40px rgba(0,0,0,.22);animation:slideUp .25s cubic-bezier(.2,.8,.2,1)}
+.sheet h3{margin:0 0 8px;font-size:19px;line-height:1.2;letter-spacing:-.025em}
+.sheet p{margin:0 0 16px;font-size:13px;line-height:1.5;color:var(--muted)}
+.sheet-actions{display:flex;flex-direction:column;gap:8px}
+.sheet-center{align-self:center;border-radius:26px;padding:18px}
+.option-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.option-row:last-of-type{border-bottom:0}
+.option-radio{width:18px;height:18px;border-radius:50%;border:1.5px solid #c9c5bc;display:grid;place-items:center;flex:none}
+.option-row.selected .option-radio{border-color:var(--blue)}
+.option-row.selected .option-radio::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.toast-layer{position:absolute;inset:0;pointer-events:none;z-index:85}
+.toast{position:absolute;left:16px;right:16px;bottom:90px;background:rgba(20,20,20,.93);color:#fff;padding:12px 14px;border-radius:15px;font-size:12.5px;line-height:1.35;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.26);animation:toastIn .22s ease}
+.toast.no-nav{bottom:34px}
+.heads-up{position:absolute;top:52px;left:10px;right:10px;z-index:60;background:#fff;border-radius:22px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;box-shadow:0 18px 44px rgba(0,0,0,.25);animation:slideDown .34s cubic-bezier(.2,.8,.2,1)}
+.hu-ico{width:36px;height:36px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.hu-title{font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.hu-time{font-weight:600;color:var(--muted-2);font-size:10.5px}
+.hu-text{font-size:12px;line-height:1.4;color:#4a4741;margin:3px 0 0}
+.alert-panel{position:absolute;left:8px;right:8px;bottom:8px;height:33%;min-height:254px;max-height:300px;z-index:55;background:linear-gradient(160deg,#e23a2d,#cf2218);color:#fff;border-radius:28px;padding:19px 19px 17px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(110,18,8,.4);animation:slideUp .34s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.alert-panel::before{content:"";position:absolute;right:-36px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.09)}
+.ap-top{display:flex;align-items:center;gap:10px;position:relative}
+.ap-ico{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.17);display:grid;place-items:center;flex:none;animation:pulse 1.7s infinite}
+.ap-kicker{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;opacity:.86}
+.ap-title{font-size:23px;line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:8px 0 5px;position:relative}
+.ap-text{font-size:13px;line-height:1.43;margin:0;opacity:.95;position:relative;max-width:315px}
+.ap-btn{height:49px;border-radius:16px;border:0;background:#fff;color:#b42318;font:inherit;font-size:14.5px;font-weight:800;width:100%;cursor:pointer;position:relative}
+/* INSPECTOR */
+.inspector{position:sticky;top:20px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin;background:transparent;border:0;backdrop-filter:none}
+.insp-card{background:rgba(255,255,255,.8);border:1px solid rgba(21,21,21,.08);border-radius:20px;padding:16px;backdrop-filter:blur(12px)}
+.insp-kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);font-weight:800;margin-bottom:7px}
+.insp-title{font-size:19px;font-weight:800;letter-spacing:-.03em;margin:0 0 10px;line-height:1.15}
+.decision-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.decision-list li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.46;color:#4c4943}
+.decision-list li::before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.scenario-list{display:flex;flex-direction:column;gap:7px}
+.scenario-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 11px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.25;transition:.15s}
+.scenario-btn:hover{border-color:#cfcbc1;background:#fbfaf7}
+.scenario-btn .sub{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.scenario-btn .ic{color:var(--muted-2)}
+.order-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700}
+.order-item:last-child{border-bottom:0;padding-bottom:0}
+.order-item .oi-name{flex:1;min-width:0}
+.order-item .oi-btns{display:flex;gap:4px}
+.oi-btn{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0}
+.oi-btn:disabled{opacity:.28;cursor:not-allowed}
+.notes-area{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:10px 11px;font-size:12.5px;line-height:1.5;color:var(--ink);resize:vertical;outline:none}
+.notes-area:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.notes-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--muted-2)}
+.notes-meta .link-btn{font-size:11.5px}
+.helper-card{font-size:11.5px;line-height:1.5;color:var(--muted);background:rgba(255,255,255,.55);border:1px dashed rgba(21,21,21,.14);border-radius:16px;padding:12px 14px}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes slideDown{from{transform:translateY(-18px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastIn{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.82}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scan{0%,100%{top:54px}50%{top:306px}}
+@media (max-width:1180px){
+  .review-grid{grid-template-columns:1fr;gap:22px}
+  .stage{order:1}.sidebar{order:2;position:static;max-height:none;display:flex;flex-wrap:wrap;gap:2px;padding:12px}
+  .nav-group{width:100%;margin-top:8px}
+  .nav-item{width:auto;flex:0 1 auto;padding:8px 10px}
+  .inspector{order:3;position:static;max-height:none;overflow:visible}
+  .insp-card{background:rgba(255,255,255,.86)}
+}
+@media (max-width:520px){
+  .review-shell{padding:16px 10px 36px}
+  .phone{width:100%;max-width:410px;height:auto;aspect-ratio:410/864}
+  .phone-screen{border-radius:44px}
+}
+
+/* GRANDMA SIMPLIFICATIONS */
+.index-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.65);color:var(--blue);margin-bottom:9px}
+.index-card.warn .index-ico{background:var(--red-soft);color:var(--red)}
+.index-big{font-size:19px;font-weight:800;letter-spacing:-.025em;line-height:1.12;color:var(--blue)}
+.index-card.warn .index-big{color:var(--red)}
+.index-sub{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+.hero-title{font-size:24px;line-height:1.12;letter-spacing:-.03em;font-weight:800;color:var(--blue)}
+.hero-card.warn .hero-title{color:var(--red)}
+.advanced{margin-top:12px;border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden}
+.advanced summary{list-style:none;cursor:pointer;padding:14px 15px;font-size:13.5px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.advanced summary::-webkit-details-marker{display:none}
+.advanced summary::after{content:'+';font-size:20px;font-weight:600;color:var(--muted);line-height:1}
+.advanced[open] summary::after{content:'–'}
+.advanced .settings-pad{border-top:1px solid var(--line)}
+.advanced .settings-pad + .settings-pad{border-top:1px solid var(--line)}
+.alert-panel{height:36%;min-height:286px;max-height:330px;padding:18px 19px 17px}
+.hu-text{font-size:13.2px;line-height:1.4;font-weight:650;color:#4a4741}
+.ap-title{font-size:26px;margin:7px 0 6px}
+.ap-what{font-size:14.5px;line-height:1.4;margin:0 0 7px;opacity:.97;position:relative}
+.ap-what b,.ap-text b{font-weight:800}
+.ap-text{font-size:14.5px;line-height:1.4}
+.ap-btn{height:53px;font-size:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-threats" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.3-3.2 4-4.8 7.5-4.8s6.2 1.6 7.5 4.8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01M14 20v.01M17 20h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.8 2.7 17.1A1.8 1.8 0 0 0 4.3 19.8h15.4a1.8 1.8 0 0 0 1.6-2.7L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 16.5h.01"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.2h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 8.5h18C21 16 18 16 18 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8.5 8 8.7 8.7 0 0 1-3.4-.7L4 21l1.4-4.5A8 8 0 1 1 21 12Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-4L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.7 4L21 14"/><path d="M21 19v-5h-5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M18 10h.01M7 14h.01M18 14h.01M10 14h4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7 7.5 20h9L17.5 7"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.7h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 2 2"/><path d="m18.5 4.5 2 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><path d="M12 3v2M5.6 5.6 7 7M2 12h2M20 12h2M16.9 7l1.5-1.4"/><path d="M6 18v-4a6 6 0 0 1 12 0v4"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol>
+</svg>
+
+<div class="review-shell">
+  <header class="review-header">
+    <div class="brand">
+      <img src="logo.png" alt="Ишечка">
+      <div>
+        <div class="brand-name">Скам-Радар <span class="page-pill" style="margin-left:6px;vertical-align:middle">HTML-прототип</span></div>
+        <div class="brand-sub">Дизайн по созвону 09.12.2026 · кликабельный прототип для командного ревью</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="page-pill">2–3 цвета · спокойный минимализм</span>
+      <button class="page-btn" onclick="resetPrototype()">Сбросить состояние</button>
+    </div>
+  </header>
+  <div class="review-grid">
+    <aside class="panel sidebar" id="nav"></aside>
+    <main class="stage">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div id="app-root"></div>
+        </div>
+      </div>
+      <p class="stage-caption" id="stage-caption"></p>
+    </main>
+    <aside class="inspector" id="inspector"></aside>
+  </div>
+</div>
+
+<script>
+"use strict";
+const NAV = [
+  { group: 'Онбординг', items: [
+    { id: 'tutorial', num: '01', label: 'Туториал' },
+    { id: 'license', num: '02', label: 'Активация лицензии' },
+    { id: 'consents', num: '03', label: 'Согласия' },
+    { id: 'mode', num: '04', label: 'Режим защиты' },
+    { id: 'permissions', num: '05', label: 'Разрешения · spotlight' },
+    { id: 'onboard-keyboard', num: '06', label: 'Клавиатура · онбординг' },
+    { id: 'autostart', num: '07', label: 'Автозапуск' },
+    { id: 'done', num: '08', label: 'Готово' }
+  ]},
+  { group: 'Основное', items: [
+    { id: 'main', num: '09', label: 'Главный' },
+    { id: 'threats', num: '10', label: 'Угрозы' },
+    { id: 'settings', num: '11', label: 'Настройки' },
+    { id: 'profile', num: '12', label: 'Профиль' }
+  ]},
+  { group: 'Экраны и детали', items: [
+    { id: 'protection', num: '13', label: 'Защита · детали' },
+    { id: 'device', num: '14', label: 'Безопасность устройства' },
+    { id: 'qr', num: '15', label: 'Проверить QR-код' },
+    { id: 'qr-result', num: '16', label: 'Результат QR' },
+    { id: 'threat-detail', num: '17', label: 'Детали угрозы' },
+    { id: 'apps', num: '18', label: 'Приложения под защитой' },
+    { id: 'keyboard', num: '19', label: 'Защищённая клавиатура' },
+    { id: 'export', num: '20', label: 'Выписка данных' },
+    { id: 'education', num: '21', label: 'Обучение' },
+    { id: 'doc', num: '22', label: 'Документ' },
+    { id: 'about', num: '23', label: 'О приложении' },
+    { id: 'alert', num: '24', label: 'Предупреждение' }
+  ]}
+];
+
+const APP_GROUPS = [
+  ['msg', 'Мессенджеры и почта'],
+  ['sms', 'Сообщения'],
+  ['web', 'Браузеры'],
+  ['gov', 'Сервисы'],
+  ['banks', 'Банки и платежи']
+];
+const APPS = [
+  { id: 'max', name: 'Max', letter: 'M', group: 'msg', bank: false },
+  { id: 'gmail', name: 'Gmail', letter: 'G', group: 'msg', bank: false },
+  { id: 'yamail', name: 'Яндекс Почта', letter: 'Я', group: 'msg', bank: false },
+  { id: 'telegram', name: 'Telegram', letter: 'T', group: 'msg', bank: false },
+  { id: 'whatsapp', name: 'WhatsApp', letter: 'W', group: 'msg', bank: false },
+  { id: 'vk', name: 'VK', letter: 'V', group: 'msg', bank: false },
+  { id: 'sms-aosp', name: 'Сообщения Android', letter: 'С', group: 'sms', bank: false },
+  { id: 'sms-google', name: 'Сообщения Google', letter: 'G', group: 'sms', bank: false },
+  { id: 'sms-samsung', name: 'Сообщения Samsung', letter: 'S', group: 'sms', bank: false },
+  { id: 'chrome', name: 'Chrome', letter: 'C', group: 'web', bank: false },
+  { id: 'huawei', name: 'Huawei Browser', letter: 'H', group: 'web', bank: false },
+  { id: 'yabrowser', name: 'Яндекс Браузер', letter: 'Я', group: 'web', bank: false },
+  { id: 'gosuslugi', name: 'Госуслуги', letter: 'Г', group: 'gov', bank: false },
+  { id: 'sber', name: 'Сбербанк Онлайн', letter: 'С', group: 'banks', bank: true },
+  { id: 'vtb', name: 'ВТБ', letter: 'В', group: 'banks', bank: true },
+  { id: 'tinkoff', name: 'Тинькофф', letter: 'Т', group: 'banks', bank: true },
+  { id: 'alfa', name: 'Альфа-Банк', letter: 'А', group: 'banks', bank: true },
+  { id: 'yandex-id', name: 'Яндекс ID', letter: 'Я', group: 'banks', bank: true }
+];
+
+const CHECKS = [
+  { id: 'self', icon: 'shield', label: 'Скам-Радар установлен и работает', sub: 'Защита запущена, разрешения на месте', weight: 5, status: 'ok', fix: '' },
+  { id: 'lock', icon: 'lock', label: 'Блокировка экрана', sub: 'Телефон закрыт паролем или отпечатком', weight: 15, status: 'ok', fix: '' },
+  { id: 'patch', icon: 'refresh', label: 'Обновления безопасности', sub: 'Последнее обновление — больше 90 дней назад', weight: 15, status: 'warn', fix: 'Установите обновление безопасности телефона: Настройки → Обновление ПО → Проверить обновления. После установки вернитесь сюда и нажмите «Проверить снова».' },
+  { id: 'devmode', icon: 'settings', label: 'Режим разработчика', sub: 'Включён в настройках телефона', weight: 10, status: 'warn', fix: 'Если вы не пользуетесь режимом разработчика, выключите его: Настройки → Для разработчиков → Режим разработчика. Это лишний канал для атак.' },
+  { id: 'netdebug', icon: 'layers', label: 'Отладка по сети', sub: 'Разрешена отладка по сети', weight: 10, status: 'warn', fix: 'Выключите отладку по сети: Настройки → Для разработчиков → Отладка по сети. Она нужна только разработчикам при подключении к компьютеру.' },
+  { id: 'play', icon: 'shield', label: 'Защита Google Play', sub: 'Проверка приложений включена', weight: 10, status: 'ok', fix: '' },
+  { id: 'sideload', icon: 'download', label: 'Приложения из неизвестных источников', sub: 'Опасных приложений не найдено', weight: 10, status: 'ok', fix: '' },
+  { id: 'dangerous', icon: 'alert', label: 'Опасные приложения', sub: 'Не найдено', weight: 15, status: 'ok', fix: '' },
+  { id: 'root', icon: 'key', label: 'Права суперпользователя (root)', sub: 'Не обнаружены', weight: 10, status: 'ok', fix: '' }
+];
+
+const THREATS = [
+  { id: 'sms-code', title: 'Просят код из SMS', source: 'SMS', time: 'сегодня, 12:40',
+    body: 'Незнакомый номер прислал сообщение: «Ваш платёж отклонён. Сообщите код из SMS для отмены». Скорее всего, это мошенники.',
+    advice: 'Никому не сообщайте код из SMS. Если переживаете за платёж — позвоните в банк по номеру на карте.' },
+  { id: 'tg-link', title: 'Подозрительная ссылка в Telegram', source: 'Telegram', time: 'вчера, 18:05',
+    body: 'Собеседник прислал ссылку на сайт, похожий на «Госуслуги». Мы не переходили по ней и советуем вам не переходить.',
+    advice: 'Не открывайте ссылку. Зайдите в «Госуслуги» через официальное приложение или наберите адрес вручную.' }
+];
+
+const PERMS = [
+  { key: 'notifications', type: 'dialog', sysTitle: 'Уведомления', mock: 'Разрешить Скам-Радар отправлять уведомления?', mockSub: 'В том числе предупреждения о мошенниках', tipTitle: 'Уведомления', tipText: 'Чтобы я предупредила вас, даже если приложение закрыто. Например: «Вам пишет мошенник». Ничего лишнего я не присылаю.', btn: 'Разрешить' },
+  { key: 'accessibility', type: 'row', sysTitle: 'Специальные возможности', rowTitle: 'Скам-Радар', rowSub: 'Видеть экран', tipTitle: 'Видеть экран', tipText: 'Чтобы я замечала опасные сайты и сообщения на экране и предупреждала вас. Видео я не записываю и никуда не отправляю.', btn: 'Включить' },
+  { key: 'overlay', type: 'row', sysTitle: 'Поверх других приложений', rowTitle: 'Скам-Радар', rowSub: 'Красная панель поверх приложений', tipTitle: 'Красная панель поверх приложений', tipText: 'Чтобы большая красная панель появилась прямо поверх переписки и вы сразу увидели опасность.', btn: 'Разрешить' },
+  { key: 'sms', type: 'dialog', sysTitle: 'Сообщения', mock: 'Разрешить Скам-Радар читать SMS?', mockSub: 'Сообщения проверяются только на этом телефоне', tipTitle: 'Сообщения (SMS)', tipText: 'Чтобы я проверяла SMS от незнакомых номеров и предупреждала, если в них просят код или деньги. Текст SMS остаётся в телефоне.', btn: 'Разрешить' },
+  { key: 'battery', type: 'row', sysTitle: 'Батарея', rowTitle: 'Скам-Радар', rowSub: 'Работа в фоне', tipTitle: 'Работа в фоне', tipText: 'Чтобы защита работала весь день и не засыпала, пока вы пользуетесь другими приложениями.', btn: 'Выбрать «Без ограничений»' }
+];
+
+const QR_RESULTS = {
+  safe: { cls: 'safe', icon: 'check', title: 'Безопасно', domain: 'gosuslugi.ru',
+    text: 'Ссылка ведёт на официальный сайт «Госуслуги». Мы проверили её на телефоне, без перехода в интернет.', secondary: 'Проверить ещё QR' },
+  short: { cls: 'warn', icon: 'alert', title: 'Осторожно, ссылка сокращена', domain: 'bit.ly/3xK9pQ',
+    text: 'Мы не переходим в интернет и не можем проверить, что за этой ссылкой. Будьте внимательны.', secondary: 'Проверить другой QR' },
+  suspicious: { cls: 'warn', icon: 'alert', title: 'Подозрительно', domain: 'sberbank-pay.info',
+    text: 'Ссылка ведёт на незнакомый сайт. Мы не можем подтвердить, что он безопасен. Будьте внимательны.', secondary: 'Проверить другой QR' },
+  danger: { cls: 'danger', icon: 'alert-circle', title: 'Опасный QR-код', domain: 'sberbank-pay.ru',
+    text: 'Ссылка ведёт на сайт, который маскируется под банк. Не переходите по ней и никому не сообщайте коды из SMS.', secondary: 'Проверить другой QR' }
+};
+
+const DOCS = {
+  terms: { title: 'Пользовательское соглашение', paragraphs: [
+    'Скам-Радар помогает распознавать признаки мошенничества и предупреждает о них. Приложение не гарантирует защиту от всех видов обмана: наше дело — предупредить, а решение всегда остаётся за вами.',
+    'Приложение предоставляется «как есть». Мы стараемся, чтобы предупреждения были точными, но не исключаем ошибок и пропусков. Не используйте Скам-Радар как единственное средство защиты.',
+    'Запрещено использовать приложение для незаконных действий и вмешательства в работу чужих устройств. Лицензия действует на условиях, указанных при активации.'
+  ]},
+  privacy: { title: 'Политика конфиденциальности', paragraphs: [
+    'Скам-Радар не собирает персональные данные и не передаёт их третьим лицам. У приложения нет доступа в интернет: всё, что оно замечает, остаётся на устройстве.',
+    'Сообщения, экран и QR-коды анализируются локально. История угроз и настройки хранятся в зашифрованном виде только на этом телефоне. Логи удаляются через 24 часа.',
+    'Вы можете в любой момент удалить все данные в разделе «Профиль». Приложение вернётся к экрану активации, восстановить удалённое будет нельзя.'
+  ]},
+  consent: { title: 'Согласие на обработку данных (152-ФЗ)', paragraphs: [
+    'Я соглашаюсь на локальную обработку сообщений, изображений экрана и QR-кодов на своём устройстве для выявления признаков мошенничества.',
+    'Обработка выполняется исключительно на устройстве и не предполагает передачу данных на сервер или третьим лицам. Данные не покидают телефон: наружу уходит Ноль байт.',
+    'Согласие можно отозвать в любой момент, удалив все данные в разделе «Профиль».'
+  ]},
+  licenses: { title: 'Лицензии и сертификаты', paragraphs: [
+    'Приложение использует компоненты с открытым исходным кодом. Полный список лицензий включён в установочный пакет.',
+    'Шифрование и самозащита встроены в приложение и работают всегда — их нельзя выключить в настройках.'
+  ]}
+};
+
+function meta(title, decisions, scenarios, caption) { return { title, decisions, scenarios: scenarios || [], caption: caption || '' }; }
+
+const SCREEN_META = {
+  tutorial: meta('Туториал · 5 экранов', [
+    'Сначала туториал, потом онбординг с разрешениями, затем Главный.',
+    'Успокаивающий тон, без техноязыка: не пугать словами root, отладка, «доступ к данным».',
+    'Маскот «Ишечка» — маленькая ИИ-помощница, которая живёт в телефоне и защищает.',
+    'Пять экранов: знакомство → как работает → данные только у вас → как предупреждает → «давайте настроим».',
+    'Туториал подходит и ЛПР, и внуку, который ставит приложение бабушке.'
+  ], [
+    { label: 'Начать настройку заново', sub: 'Туториал → лицензия → согласия → режим → разрешения → автозапуск', action: 'startOnboarding()' }
+  ], 'Нажмите «Далее» или «Настроить защиту». В прототипе также можно прыгать по экранам слева.'),
+  license: meta('Активация лицензии', [
+    'Лицензия — обязательный шаг первого запуска: без ключа дальше не пускает.',
+    'Экран без кнопки «назад»: пользователь не может случайно пропустить активацию.',
+    'Проверка локальная, без интернета. После активации — переход к согласиям.'
+  ], [
+    { label: 'Показать активированную', sub: 'Ввести ключ и пройти дальше', action: 'fillKey()' }
+  ], 'Ключ уже подставлен для демо — нажмите «Активировать».'),
+  consents: meta('Согласия', [
+    'Три обязательных чекбокса: пользовательское соглашение, политика, согласие на локальную обработку (152-ФЗ).',
+    'Кнопка «Продолжить» неактивна, пока не отмечено всё.',
+    'Тексты документов открываются отдельным экраном, назад — к согласиям.'
+  ], [
+    { label: 'Отметить все пункты', sub: 'Демо-сценарий', action: 'acceptAllConsents()' }
+  ], 'Попробуйте нажать «Продолжить» без галочек — кнопка заблокирована.'),
+  mode: meta('Режим защиты', [
+    'Два понятных режима: Максимум (5 щитов) и Базовый (3 щита, бережнее к батарее).',
+    'Режим можно поменять позже в Настройках.',
+    'Никаких анкет «Расскажите о себе» — лишний шаг и лишние данные.'
+  ], [], 'Выберите режим и нажмите «Продолжить».'),
+  permissions: meta('Разрешения · spotlight', [
+    'Тёмный затемнённый экран, нужный элемент подсвечен — человек понимает, что именно нажимает.',
+    'Пять разрешений: уведомления, мониторинг экрана (accessibility), оверлей, SMS, работа в фоне (батарея).',
+    'Перед каждым разрешением — короткое объяснение простыми словами, зачем оно нужно.',
+    'После пяти разрешений — шаг с защищённой клавиатурой (необязательно), затем обязательный автозапуск.'
+  ], [
+    { label: 'Начать с первого разрешения', action: 'restartPermissions()' }
+  ], 'Нажимайте «Разрешить» в подсказке (или в подсвеченном системном окне).'),
+  'onboard-keyboard': meta('Клавиатура · онбординг', [
+    'Защищённая клавиатура по умолчанию выключена — это необязательная защита.',
+    'Предлагаем подключить её в первоначальной настройке, а не прячем внизу настроек.',
+    'Если пропустить — клавиатура останется в «Рекомендуем» на Главном и в «Настройках».',
+    'Вместе с клавиатурой автоматически включается предупреждение о вводе карты и кодов.'
+  ], [], 'Нажмите «Подключить клавиатуру», затем «Продолжить» — или пропустите шаг.'),
+  autostart: meta('Автозапуск — обязательный шаг', [
+    'Без автозапуска защита бессмысленна: после перезагрузки она не запустится.',
+    'Пока автозапуск не подтверждён, дальше не пускаем — кнопка «Продолжить» недоступна.',
+    'После перехода в настройки — ожидание/проверка 3 секунды, затем статус «подтверждён».',
+    'Кнопки «назад» и «пропустить» на этом шаге нет.'
+  ], [
+    { label: 'Повторить ожидание', sub: '3 секунды проверки', action: 'restartAutostart()' }
+  ], 'Нажмите «Включить автозапуск» и подождите 3 секунды — статус сменится на «подтверждён».'),
+  done: meta('Готово', [
+    'Финальный экран онбординга: защита включена, автозапуск подтверждён, данные остаются на телефоне.',
+    'Одна кнопка — «На главный». Дальше пользователь может забыть о приложении.'
+  ], [
+    { label: 'На главный', action: "finishOnboarding()" }
+  ], 'Поздравление и одна кнопка — и всё, дальше можно забыть.'),
+  main: meta('Главный', [
+    'Нижние вкладки: Главный / Угрозы / Настройки. Вкладки «Скан» больше нет.',
+    'Справа вверху — Профиль; шестерёнку убрали.',
+    'Два понятных статуса без баллов: «Под защитой» и «Безопасность устройства» — оба кликабельны.',
+    'Кнопка «Проверить QR-код». Блок «Приложения под защитой» с тумблерами. Блок «Рекомендуем».',
+    'Проверку обычных ссылок убрали — остаётся только QR.'
+  ], [
+    { label: 'Показать предупреждение', sub: 'Оверлей на треть экрана + push', action: 'showAlert()' },
+    { label: 'Показать экран «Угрозы»', action: "go('threats')" },
+    { label: 'Показать экран «Настройки»', action: "go('settings')" }
+  ], 'Тумблеры, карточки статусов, QR и рекомендации работают. Порядок блоков можно менять в панели справа.'),
+  threats: meta('Угрозы', [
+    'Сверху строка «Передано наружу: Ноль байт» — данные не покидают устройство.',
+    'Простой список: без фильтров, без цветовых градаций severity и без цветных бейджей.',
+    'Пустое состояние «Угроз не обнаружено».',
+    'Детали угрозы — простой текст: что случилось, источник, время и что делать.'
+  ], [
+    { label: 'Показать 2 угрозы', sub: 'Демо-данные', action: "setThreatsDemo('list')" },
+    { label: 'Пустое состояние', action: "setThreatsDemo('empty')" }
+  ], 'В прототипе список без фильтров и без цвета — как просили на созвоне.'),
+  settings: meta('Настройки', [
+    'Бывшие «Опции» переименованы в «Настройки». Всё настраиваемое — здесь.',
+    'Режим защиты и порог обнаружения спрятаны в свёрнутый блок «Дополнительно для опытных».',
+    'Порог обнаружения: только 3 положения — Низкий / Средний / Высокий. Непрерывный слайдер убрали.',
+    'Защищённая клавиатура + тумблер «Предупреждать о вводе карты и кодов» (включается автоматически).',
+    'Тумблер RASP/шифрования убран: шифрование и самозащита всегда включены. Анкеты нет.',
+    'Автозапуск обязателен и не отключается тумблером.'
+  ], [
+    { label: 'Показать настройку клавиатуры', sub: 'Клавиатура отключена → подключение', action: 'keyboardSetupDemo()' }
+  ], 'Покрутите переключатели каналов — статус защиты на Главном обновится.'),
+  profile: meta('Профиль', [
+    '«Мы о вас не знаем»: приложение не собирает и не передаёт данные, всё на устройстве.',
+    'Плашка «Передано наружу: Ноль байт».',
+    'Лицензия: статус, партнёр, срок, смена ключа.',
+    'Документы: соглашение, политика, согласие 152-ФЗ.',
+    '«О приложении»: версия, шифрование, логи 24 ч, правообладатель.',
+    'Внизу неброско — «Удалить данные» с полным сбросом к экрану активации.'
+  ], [
+    { label: 'Открыть смену ключа', sub: 'Экран лицензии', action: 'openLicenseChange()' },
+    { label: 'Показать удаление данных', sub: 'Полный сброс приложения', action: 'askReset()' }
+  ], 'Профиль в правом верхнем углу — здесь вся приватность, лицензия и документы.'),
+  protection: meta('Защита · подробности', [
+    'Первая карточка на Главном кликабельна и раскрывает каналы защиты.',
+    'Каналы: мониторинг экрана, оверлей, уведомления, SMS, работа в фоне, автозапуск.',
+    'Простые статусы «в порядке» / «требует внимания», без баллов и пугающих процентов.',
+    'Баллов нет: простой статус «Под защитой» или «Защита неполная» и понятная подсказка, что включить.'
+  ], [
+    { label: 'Выключить мониторинг экрана', sub: 'Статус станет «Защита неполная»', action: "setChannelDemo('screen')" },
+    { label: 'Вернуть все каналы', sub: 'Снова «Под защитой»', action: 'restoreChannels()' }
+  ], 'Выключите канал в Настройках — статус на Главном обновится.'),
+  device: meta('Безопасность устройства', [
+    'Вторая карточка на Главном кликабельна и раскрывает проверки устройства.',
+    'Первым пунктом — «Скам-Радар установлен и работает — в порядке».',
+    'Проверки: блокировка экрана, обновления безопасности, режим разработчика, отладка по сети, Google Play, неизвестные источники, опасные приложения, root.',
+    'Статусы простые: «в порядке» / «требует внимания». Замечание можно открыть и исправить.'
+  ], [
+    { label: 'Вернуть 3 замечания', sub: 'Статус «Есть замечания»', action: 'resetChecks()' },
+    { label: 'Исправить все проверки', sub: 'Статус «Телефон в порядке»', action: 'fixAllChecks()' }
+  ], 'Нажмите на строку «требует внимания» — покажем, как исправить, и обновим статус.'),
+  qr: meta('Проверить QR-код', [
+    'Осталась только проверка QR-кода. Ручную проверку обычных ссылок убрали.',
+    'Камера + сканер, проверка прямо на телефоне, без перехода в интернет.',
+    'Для сокращённых ссылок — честное предупреждение, что проверить адрес невозможно.',
+    'Автодетект QR с камеры/экрана — следующая итерация, прототип не усложняем.'
+  ], [
+    { label: 'Безопасный QR', sub: 'gosuslugi.ru', action: "setQrScenario('safe')" },
+    { label: 'Сокращённая ссылка', sub: 'bit.ly — осторожно', action: "setQrScenario('short')" },
+    { label: 'Подозрительный сайт', sub: 'незнакомый домен', action: "setQrScenario('suspicious')" },
+    { label: 'Опасный QR', sub: 'маскировка под банк', action: "setQrScenario('danger')" }
+  ], 'Нажмите на QR-код в камере (безопасный сценарий) или выберите исход справа.'),
+  'qr-result': meta('Результат QR-проверки', [
+    'Три понятных исхода: безопасно / подозрительно / опасный QR.',
+    'Сокращённая ссылка: «Мы не переходим в интернет и не можем проверить, что за ней. Будьте внимательны».',
+    'Ничего не открываем автоматически и не обещаем 100% защиты.'
+  ], [
+    { label: 'Безопасный QR', action: "setQrScenario('safe')" },
+    { label: 'Сокращённая ссылка', action: "setQrScenario('short')" },
+    { label: 'Подозрительный сайт', action: "setQrScenario('suspicious')" },
+    { label: 'Опасный QR', action: "setQrScenario('danger')" }
+  ], 'Один результат — один спокойный экран с понятным действием.'),
+  'threat-detail': meta('Детали угрозы', [
+    'Без цветных бейджей и технических severity — только простой текст.',
+    'Что случилось, источник, время и что делать — всё на одном экране.',
+    'Решение всегда за пользователем: «наше дело предупредить».'
+  ], [
+    { label: 'Угроза: код из SMS', action: "openThreat('sms-code')" },
+    { label: 'Угроза: ссылка в Telegram', action: "openThreat('tg-link')" }
+  ], 'Обычный текст без пугающих ярлыков.'),
+  apps: meta('Приложения под защитой', [
+    'По умолчанию: Max первым, Gmail, Яндекс.Почта, Telegram, WhatsApp, VK, системные SMS, браузеры, Госуслуги.',
+    'Банки (Сбер, ВТБ, Тинькофф, Альфа, Яндекс ID) — особо чувствительны: содержимое не читается.',
+    'При попытке отключить банк — дополнительное подтверждение «Вы точно уверены?».',
+    'Полный список с тумблерами; на Главном — короткий список + «Все приложения».'
+  ], [], 'Попробуйте выключить «Сбербанк Онлайн» — появится дополнительное подтверждение.'),
+  keyboard: meta('Защищённая клавиатура', [
+    'Настройка через системные настройки, как обычная клавиатура.',
+    'Тумблер «Предупреждать о вводе карты и кодов» включается автоматически вместе с клавиатурой.',
+    'Подсказка появляется, если вы вводите карту или код на подозрительном сайте.'
+  ], [
+    { label: 'Показать подключение', sub: 'Клавиатура выключена', action: 'keyboardSetupDemo()' }
+  ], 'Нажмите «Подключить клавиатуру», чтобы увидеть системный выбор.'),
+  export: meta('Выписка данных', [
+    'Только обезличенные данные: события, время, количество — без имён, номеров и текстов.',
+    'Файл сохраняется локально на устройстве и никуда не отправляется.',
+    'Без email и без сети — в приложении нет доступа в интернет.'
+  ], [], 'Никаких полей email и отправки на сервер.'),
+  education: meta('Обучение', [
+    'Короткие и понятные правила, без технических терминов.',
+    'Кандидат в блок «Рекомендуем» на Главном — старый экран обучения был недостижим.'
+  ], [], 'Три простых правила, которые можно показать бабушке.'),
+  doc: meta('Документ', [
+    'Пользовательское соглашение, политика конфиденциальности и согласие 152-ФЗ.',
+    'Открываются из согласий в онбординге и из Профиля.'
+  ], [], 'Демо-текст для прототипа; структура и заголовки — настоящие.'),
+  about: meta('О приложении', [
+    'Версия, правообладатель, лицензии и сертификаты.',
+    'Шифрование и самозащита всегда включены — это не настройка.',
+    'Логи удаляются через 24 часа; наружу уходит Ноль байт.'
+  ], [], 'Здесь рассказано про всегда включённые шифрование и самозащиту.'),
+  alert: meta('Предупреждение · оверлей + push', [
+    'Панель на нижнюю треть экрана — не полноэкранный scrim.',
+    'Тревожная красная, одна большая кнопка «Я вас услышал», без крестика.',
+    'Push-уведомление с тревожной иконкой тоже показываем.',
+    '«Наше дело предупредить» — пользователь закрывает панель одним нажатием.'
+  ], [
+    { label: 'Показать предупреждение', action: 'showAlert()' },
+    { label: 'Закрыть предупреждение', action: 'dismissAlert()' }
+  ], 'Нажмите «Я вас услышал» — панель и push закроются.')
+};
+
+function loadNotes() {
+  try { return JSON.parse(localStorage.getItem('sr-notes-v1') || '{}') || {}; } catch (e) { return {}; }
+}
+function loadHomeOrder() {
+  try {
+    const a = JSON.parse(localStorage.getItem('sr-home-order-v1') || 'null');
+    if (Array.isArray(a) && a.length === 4 && ['indices','qr','apps','recommend'].every(k => a.includes(k))) return a;
+  } catch (e) {}
+  return ['indices', 'qr', 'apps', 'recommend'];
+}
+
+function makeFreshState() {
+  return {
+    screen: 'main', tutorialStep: 0,
+    licenseCtx: 'onboarding', licenseInput: 'SN-7K4P-9M2X-DEMO', licenseChecked: false, licenseActive: true,
+    licenseKey: 'SN-7K4P-9M2X-DEMO', licensePartner: 'Демо', licenseUntil: '31.01.2027', licenseError: '',
+    consents: { terms: true, privacy: true, local: true },
+    mode: 'max', permissionStep: 0, autoStage: 'idle', autoCount: 3,
+    channels: { screen: true, overlay: true, notifications: true, sms: true, background: true }, autostart: true,
+    threshold: 'medium', elderly: false,
+    apps: Object.fromEntries(APPS.map(a => [a.id, true])),
+    checks: CHECKS.map(c => ({ ...c })),
+    threats: THREATS.map(t => ({ ...t })), threatsEmpty: false, threatDetailId: null,
+    qrResult: null, qrScanning: false,
+    keyboard: { connected: false, guard: false },
+    deviceScanning: false, exportSaved: false, exportFrom: 'settings',
+    overlay: false, push: false,
+    modal: null, docType: 'terms', docFrom: 'profile',
+    notes: loadNotes(), homeOrder: loadHomeOrder(),
+    _autoTimer: null, _qrTimer: null, _scanTimer: null
+  };
+}
+let state = makeFreshState();
+
+const $ = (sel, root = document) => root.querySelector(sel);
+function ic(name, size = 20) {
+  return `<svg class="ic" width="${size}" height="${size}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+function statusOk(txt = 'в порядке') { return `<span class="status-ok"><i class="dot"></i>${txt}</span>`; }
+function statusWarn(txt = 'требует внимания') { return `<span class="status-warn"><i class="dot"></i>${txt}</span>`; }
+function sw(on, onclick, label = '') {
+  return `<button role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${esc(label)}" class="switch ${on ? 'on' : ''}" onclick="${onclick}"></button>`;
+}
+function protIndex() {
+  const w = { screen: 25, overlay: 20, notifications: 15, sms: 15, background: 15 };
+  let s = 0;
+  for (const k in w) if (state.channels[k]) s += w[k];
+  if (state.autostart) s += 10;
+  return s;
+}
+function devIndex() { return state.checks.reduce((s, c) => s + (c.status === 'ok' ? c.weight : 0), 0); }
+function warnChecks() { return state.checks.filter(c => c.status === 'warn'); }
+function enabledAppsCount() { return APPS.filter(a => state.apps[a.id]).length; }
+function appById(id) { return APPS.find(a => a.id === id); }
+function threatById(id) { return state.threats.find(t => t.id === id) || THREATS.find(t => t.id === id); }
+const CHANNEL_DEFS = [
+  { key: 'screen', icon: 'eye', title: 'Мониторинг экрана', sub: 'Специальные возможности', short: 'Мониторинг экрана' },
+  { key: 'overlay', icon: 'layers', title: 'Предупреждения поверх приложений', sub: 'Красная панель поверх переписки', short: 'Оверлей' },
+  { key: 'notifications', icon: 'bell', title: 'Уведомления', sub: 'Предупреждения, когда приложение закрыто', short: 'Уведомления' },
+  { key: 'sms', icon: 'message', title: 'Чтение SMS', sub: 'Проверка сообщений от незнакомых номеров', short: 'SMS' },
+  { key: 'background', icon: 'battery', title: 'Работа в фоне', sub: 'Защита в других приложениях', short: 'Работа в фоне' }
+];
+const THRESHOLD_LABELS = { low: 'Низкий', medium: 'Средний', high: 'Высокий' };
+const THRESHOLD_HELP = { low: 'Реже беспокоит, но может пропустить подозрительное.', medium: 'Рекомендуем: баланс между точностью и спокойствием.', high: 'Строже реагирует, может чаще предупреждать.' };
+const HOME_ORDER_LABELS = { indices: 'Индексы защиты', qr: 'Проверить QR-код', apps: 'Приложения под защитой', recommend: 'Рекомендуем' };
+function statusbar() {
+  return `<div class="statusbar"><span>9:41</span><span class="sb-right">
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 11v-3M5 11V7M9 11V4M13 11V1"/></svg>
+    ${ic('battery', 23)}</span></div>`;
+}
+function topbar(title, opts = {}) {
+  return `<div class="topbar ${opts.detail ? 'detail' : ''}">
+    <div class="topbar-left">${opts.back ? `<button class="icon-btn plain" aria-label="Назад" onclick="${opts.back}">${ic('back', 21)}</button>` : ''}<div class="topbar-title">${esc(title)}</div></div>
+    ${opts.profile ? `<button class="icon-btn" aria-label="Профиль" onclick="go('profile')">${ic('user', 19)}</button>` : ''}
+  </div>`;
+}
+function bottomNav(active) {
+  const tabs = [['main', 'home', 'Главный'], ['threats', 'threats', 'Угрозы'], ['settings', 'settings', 'Настройки']];
+  return `<nav class="bottom-nav">${tabs.map(([id, icon, label]) => `<button class="nav-tab ${active === id ? 'active' : ''}" onclick="go('${id}')"><span class="nav-ico">${ic(icon, 21)}</span><span>${label}</span></button>`).join('')}</nav>`;
+}
+function obHeader(stepNum, backAction) {
+  const bars = [0, 1, 2, 3, 4, 5].map(i => `<i class="${i < stepNum ? 'on' : ''}"></i>`).join('');
+  return `<div class="ob-head">${backAction ? `<button class="icon-btn plain" aria-label="Назад" onclick="${backAction}">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars blue">${bars}</div><span class="ob-step">${stepNum} из 6</span></div>`;
+}
+function appRow(a) {
+  const on = !!state.apps[a.id];
+  return `<div class="row"><span class="app-ava ${a.bank ? 'bank' : ''}">${esc(a.letter)}</span><span class="row-main"><span class="row-title">${esc(a.name)}</span>${a.bank ? '<div class="row-sub">Банк · без чтения содержимого</div>' : ''}</span>${sw(on, `toggleApp('${a.id}')`, a.name)}</div>`;
+}
+let qrCache = null;
+function qrSvg() {
+  if (qrCache) return qrCache;
+  const n = 21, cells = [];
+  let seed = 20261209;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const finderPts = [[0, 0], [0, 14], [14, 0]];
+  const finder = (r, c) => {
+    for (const [fr, fc] of finderPts) {
+      if (r >= fr && r < fr + 7 && c >= fc && c < fc + 7) {
+        const rr = r - fr, cc = c - fc;
+        return rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
+      }
+    }
+    return null;
+  };
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const f = finder(r, c);
+    const on = f === null ? rnd() > 0.56 : f;
+    if (on) cells.push(`<rect x="${c}" y="${r}" width="1" height="1"/>`);
+  }
+  qrCache = `<svg viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#141414">${cells.join('')}</svg>`;
+  return qrCache;
+}
+
+/* ---------- TUTORIAL ---------- */
+function renderTutorial() {
+  const step = Math.max(0, Math.min(4, state.tutorialStep));
+  const steps = [
+    {
+      eyebrow: 'Знакомьтесь', h1: 'Привет! Я Ишечка',
+      lead: 'Я живу в вашем телефоне и помогаю защититься от мошенников. Если вам напишет плохой человек или попадётся опасный QR-код — я предупрежу и подскажу, что делать.',
+      visual: `<div class="tut-visual"><div class="halo"></div><img class="mascot" src="logo.png" alt="Ишечка"></div>`
+    },
+    {
+      eyebrow: 'Как я работаю', h1: 'Смотрю, что происходит',
+      lead: 'Я проверяю сообщения, экран и QR-коды прямо на телефоне. Если что-то выглядит подозрительно — подсвечиваю и говорю простыми словами.',
+      visual: `<div class="tut-visual"><div class="halo"></div><img class="mascot sm" src="logo.png" alt="Ишечка">
+        <div class="float-card fc-1"><span class="fc-ico">${ic('message', 15)}</span><span>Проверяю сообщения<small>прямо на телефоне</small></span></div>
+        <div class="float-card fc-2"><span class="fc-ico">${ic('eye', 15)}</span><span>Смотрю на экран<small>только с вашего разрешения</small></span></div></div>`
+    },
+    {
+      eyebrow: 'Приватность', h1: 'Ваши данные — только ваши',
+      lead: 'Всё зашифровано и хранится на этом телефоне. Я ничего не отправляю в интернет — наружу уходит Ноль байт.',
+      visual: `<div class="tut-visual"><div class="halo" style="width:270px;height:270px"></div><div class="data-card">
+        <div class="data-card-head">${ic('lock', 15)} Данные под замком</div>
+        <div class="data-line">${ic('check', 16)} Шифрование включено</div>
+        <div class="data-line">${ic('check', 16)} Хранятся только на телефоне</div>
+        <div class="data-line">${ic('check', 16)} Передано наружу: Ноль байт</div>
+      </div></div>`
+    },
+    {
+      eyebrow: 'Как я предупреждаю', h1: 'Спокойно и понятно',
+      lead: 'Если вам пишет мошенник, я покажу красную панель и пришлю уведомление. Никаких сложных слов — только что случилось и что делать.',
+      visual: `<div class="tut-visual"><div class="halo" style="width:270px;height:270px"></div><div class="warn-preview">
+        <div class="wp-top"><span class="wp-ico">${ic('alarm', 20)}</span><div><div class="wp-title">Вам пишет мошенник</div><div class="wp-sub">Скам-Радар · сейчас</div></div></div>
+        <div class="wp-body">В сообщении просят код из SMS. Никому его не сообщайте — даже если пишут от имени банка.</div>
+        <div class="wp-btn">Понятно</div>
+      </div></div>`
+    },
+    {
+      eyebrow: 'Почти готово', h1: 'Давайте всё настроим',
+      lead: 'Осталось включить несколько разрешений. Нажмите «Разрешить» — и дальше можно обо мне забыть. Я всё сделаю сама.',
+      visual: `<div class="tut-visual"><div class="halo"></div><img class="mascot sm" src="logo.png" alt="Ишечка"></div>`
+    }
+  ];
+  const s = steps[step];
+  const bars = [0, 1, 2, 3, 4].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+  return `<div class="tut-wrap">
+    <div class="tut-head">${step > 0 ? `<button class="icon-btn plain" aria-label="Назад" onclick="tutorialPrev()">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars">${bars}</div><span class="ob-step">${step + 1} из 5</span></div>
+    <div class="tut-scroll">
+      ${s.visual}
+      <div class="tut-copy"><div class="eyebrow">${s.eyebrow}</div><h1 class="app-h1" style="margin-top:8px">${s.h1}</h1><p class="lead">${s.lead}</p></div>
+    </div>
+    <div class="tut-footer">
+      ${step < 4 ? `<button class="btn btn-primary" onclick="tutorialNext()">Далее</button>` : `<button class="btn btn-primary" onclick="startOnboarding()">Настроить защиту</button>`}
+      <div class="tut-footnote">Данные не покидают устройство · Ноль байт наружу</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- ONBOARDING ---------- */
+function renderLicense() {
+  const isChange = state.licenseChange;
+  const header = isChange
+    ? topbar('Сменить ключ', { detail: true, back: "go('profile')" })
+    : obHeader(1, null);
+  const top = isChange ? `<div class="card-soft" style="margin-bottom:16px"><div class="eyebrow" style="margin-bottom:8px">Текущая лицензия</div><div style="display:flex;gap:11px;align-items:center"><span class="row-icon blue">${ic('key', 19)}</span><div class="row-main"><div class="row-title">Лицензия ${state.licenseActive ? 'активна' : 'не активна'}</div><div class="row-sub">Партнёр: ${esc(state.licensePartner)} · до ${esc(state.licenseUntil)}</div></div></div></div>` : '';
+  const status = state.licenseError
+    ? `<div class="license-status err">${ic('alert-circle', 19)}<div class="row-main"><div class="row-title">Не получилось</div><div class="row-sub">${esc(state.licenseError)}</div></div></div>`
+    : (state.licenseChecked && !isChange ? `<div class="license-status">${ic('check', 19)}<div class="row-main"><div class="row-title">Лицензия активна</div><div class="row-sub">Партнёр: ${esc(state.licensePartner)} · до ${esc(state.licenseUntil)}</div></div></div>` : '');
+  const footerBtn = isChange
+    ? `<button class="btn btn-primary" onclick="changeLicenseKey()">Сменить ключ</button><button class="btn btn-ghost" onclick="go('profile')">Отмена</button>`
+    : (state.licenseChecked
+      ? `<button class="btn btn-primary" onclick="go('consents')">Далее</button><button class="btn btn-ghost" onclick="licenseReset()">Изменить ключ</button>`
+      : `<button class="btn btn-primary" onclick="activateLicense()">Активировать</button>`);
+  const content = `${header}
+    <div class="ob-scroll">
+      ${top}
+      <div class="eyebrow">${isChange ? 'Лицензия' : 'Шаг 1 из 6'}</div>
+      <h1 class="app-h1" style="margin-top:8px">Код лицензии</h1>
+      <p class="lead">${isChange ? 'Введите новый код лицензии. Его дают там, где вы оформляли защиту: в банке, страховой компании или у продавца приложения.' : 'Код лицензии дают там, где вы оформляли защиту: в банке, страховой компании или у продавца приложения. Если кода нет — позвоните туда, где вам его обещали.'}</p>
+      <div style="margin-top:22px">
+        <div class="field-label">Код лицензии</div>
+        <input class="key-input" id="licenseInput" value="${esc(state.licenseInput)}" placeholder="SN-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" oninput="licenseTyping(this.value)">
+        ${status}
+        <div class="qr-hint">${ic('lock', 16)}<span>Лицензия проверяется на устройстве, без интернета.</span></div>
+      </div>
+    </div>
+    <div class="ob-footer">${footerBtn}</div>`;
+  return `<div class="ob-wrap">${content}</div>`;
+}
+function renderConsents() {
+  const defs = [
+    { key: 'terms', doc: 'terms', title: 'Пользовательское соглашение', sub: 'Как работает приложение и что оно не обещает 100% защиты' },
+    { key: 'privacy', doc: 'privacy', title: 'Политика конфиденциальности', sub: 'Мы не собираем и не передаём ваши данные' },
+    { key: 'local', doc: 'consent', title: 'Согласие на локальную обработку (152-ФЗ)', sub: 'Сообщения и экран анализируются только на этом телефоне' }
+  ];
+  const all = state.consents.terms && state.consents.privacy && state.consents.local;
+  return `<div class="ob-wrap">${obHeader(2, "go('license')")}
+    <div class="ob-scroll">
+      <div class="eyebrow">Шаг 2 из 6</div>
+      <h1 class="app-h1" style="margin-top:8px">Важные договорённости</h1>
+      <p class="lead">Отметьте все пункты — без этого мы не сможем продолжить.</p>
+      <div style="margin-top:20px">
+        ${defs.map(d => `<div class="check-card ${state.consents[d.key] ? 'checked' : ''}" role="button" tabindex="0" onclick="toggleConsent('${d.key}')">
+          <span class="checkbox">${ic('check', 14)}</span>
+          <span class="row-main"><span class="check-title">${d.title}</span><div class="check-sub">${d.sub}</div><button class="link-btn" style="margin-top:7px;font-size:12px" onclick="event.stopPropagation();openDoc('${d.doc}','consents')">Открыть</button></span>
+        </div>`).join('')}
+      </div>
+      <div class="qr-hint" style="margin-top:16px">${ic('lock', 16)}<span>Анализ идёт только на устройстве. Наружу уходит Ноль байт.</span></div>
+    </div>
+    <div class="ob-footer"><button class="btn btn-primary" ${all ? '' : 'disabled'} onclick="go('mode')">Продолжить</button></div>
+  </div>`;
+}
+function renderMode() {
+  const shieldIcons = n => Array.from({ length: n }).map(() => ic('shield', 17)).join('');
+  return `<div class="ob-wrap">${obHeader(3, "go('consents')")}
+    <div class="ob-scroll">
+      <div class="eyebrow">Шаг 3 из 6</div>
+      <h1 class="app-h1" style="margin-top:8px">Выберите режим защиты</h1>
+      <p class="lead">Потом его можно поменять в настройках.</p>
+      <div style="margin-top:20px">
+        <button class="choice-card ${state.mode === 'max' ? 'selected' : ''}" onclick="setMode('max')">
+          <span class="radio"></span>
+          <span class="row-main"><span class="choice-title">Максимум <span class="choice-chip">Рекомендуем</span></span>
+            <div class="choice-sub">5 щитов · полная защита. Проверяет экран, SMS, уведомления, оверлей и работу в фоне. Чуть больше расходует батарею.</div>
+            <div class="shield-row">${shieldIcons(5)}</div></span>
+        </button>
+        <button class="choice-card ${state.mode === 'basic' ? 'selected' : ''}" onclick="setMode('basic')">
+          <span class="radio"></span>
+          <span class="row-main"><span class="choice-title">Базовый</span>
+            <div class="choice-sub">3 щита · бережнее к батарее. Главные каналы защиты — если телефон должен работать дольше без подзарядки.</div>
+            <div class="shield-row">${shieldIcons(3)}</div></span>
+        </button>
+      </div>
+      <div class="helper-card" style="margin-top:16px">Режим можно изменить в любой момент в «Настройках».</div>
+    </div>
+    <div class="ob-footer"><button class="btn btn-primary" onclick="go('permissions')">Продолжить</button></div>
+  </div>`;
+}
+function renderPermissions() {
+  const idx = Math.max(0, Math.min(PERMS.length - 1, state.permissionStep));
+  const p = PERMS[idx];
+  let bg = '';
+  if (p.type === 'dialog') {
+    bg = `<div class="sys-head">${p.sysTitle}</div><div class="sys-sub">Системные настройки</div>
+      <div class="spot-dimmer"></div>
+      <div class="spot-target spot-dialog" style="width:auto;margin:28px 20px 0">
+        <h3>${esc(p.mock)}</h3><p>${esc(p.mockSub)}</p>
+        <div class="spot-dialog-actions"><button class="sys-dialog-btn deny" onclick="denyPermission()">Запретить</button><button class="sys-dialog-btn" onclick="grantPermission()">Разрешить</button></div>
+      </div>`;
+  } else {
+    let rows = '';
+    if (p.key === 'accessibility') {
+      rows = `<div class="sys-row"><span>Изучение касанием</span><span class="chev">${ic('chev', 17)}</span></div>
+        <div class="sys-row spot-target" onclick="grantPermission()" style="cursor:pointer"><span>${p.rowTitle}<small>${p.rowSub}</small></span><span class="sys-toggle"></span></div>
+        <div class="sys-row"><span>Автозаполнение</span><span class="chev">${ic('chev', 17)}</span></div>`;
+    } else if (p.key === 'overlay') {
+      rows = `<div class="sys-row"><span>Другие приложения</span><span class="chev">${ic('chev', 17)}</span></div>
+        <div class="sys-row spot-target" onclick="grantPermission()" style="cursor:pointer"><span>${p.rowTitle}<small>${p.rowSub}</small></span><span class="sys-toggle"></span></div>
+        <div class="sys-row"><span>Специальные возможности</span><span class="chev">${ic('chev', 17)}</span></div>`;
+    } else {
+      rows = `<div class="sys-row"><span>Оптимизация батареи</span><span class="chev">${ic('chev', 17)}</span></div>
+        <div class="sys-row spot-target" onclick="grantPermission()" style="cursor:pointer"><span>${p.rowTitle}<small>${p.rowSub}</small></span><span style="color:var(--blue);font-size:12px;font-weight:750">Без ограничений</span></div>
+        <div class="sys-row"><span>Ограничить</span><span class="chev">${ic('chev', 17)}</span></div>`;
+    }
+    bg = `<div class="sys-head">${p.sysTitle}</div><div class="sys-sub">Скам-Радар</div>
+      <div class="sys-list">${rows}</div><div class="spot-dimmer"></div>`;
+  }
+  return `<div class="screen-body flush"><div class="spot-screen">${bg}
+    <div class="spot-tip">
+      <div class="spot-tip-top"><span class="spot-count">Шаг 4 из 6 · Разрешение ${idx + 1} из ${PERMS.length}</span>${ic('shield', 18)}</div>
+      <h2>${esc(p.tipTitle)}</h2><p>${esc(p.tipText)}</p>
+      <button class="btn btn-primary" onclick="grantPermission()">${esc(p.btn)}</button>
+    </div>
+  </div></div>`;
+}
+function renderOnboardKeyboard() {
+  const k = state.keyboard;
+  return `<div class="ob-wrap">${obHeader(5, "go('permissions')")}
+    <div class="ob-scroll">
+      <div class="eyebrow">Шаг 5 из 6</div>
+      <h1 class="app-h1" style="margin-top:8px">Защищённая клавиатура</h1>
+      <p class="lead">Она предупредит, если вы вводите номер карты или код из SMS на подозрительном сайте. Это необязательно.</p>
+      <div class="status-hero ${k.connected ? '' : 'off'}" style="margin-top:20px">
+        <span class="status-hero-ico">${ic('keyboard', 24)}</span>
+        <div class="row-main">
+          <h2>${k.connected ? 'Клавиатура защищена' : 'Клавиатура не подключена'}</h2>
+          <p>${k.connected ? 'Предупреждения о вводе карты и кодов включены.' : 'По умолчанию она выключена. Подключите сейчас или в любой момент в «Настройках».'}</p>
+          ${!k.connected ? `<div style="margin-top:12px"><button class="btn btn-primary btn-sm" style="width:100%" onclick="openKeyboardSheet()">Подключить клавиатуру</button></div>` : ''}
+        </div>
+      </div>
+      <div class="helper-card" style="margin-top:14px">Работает как обычная клавиатура. Текст не отправляется в интернет.</div>
+    </div>
+    <div class="ob-footer"><button class="btn btn-primary" onclick="go('autostart')">Продолжить</button>${!k.connected ? '<div class="small" style="text-align:center;margin-top:10px">Можно подключить позже в «Настройках»</div>' : ''}</div>
+  </div>`;
+}
+function renderAutostart() {
+  const done = state.autoStage === 'done';
+  const waiting = state.autoStage === 'waiting';
+  let action = '';
+  if (state.autoStage === 'idle') {
+    action = `<button class="btn btn-primary" onclick="startAutostart()">Включить автозапуск</button>`;
+  } else if (waiting) {
+    const pct = Math.round(((3 - state.autoCount) / 3) * 100);
+    action = `<div class="auto-progress"><i id="autoBar" style="width:${pct}%"></i></div>
+      <div class="auto-status">${ic('refresh', 15)}<span>Проверяем настройки… <span id="autoCount">${state.autoCount}</span> с</span></div>
+      <button class="btn btn-secondary" id="autoBtn" disabled>Пока не подтверждён</button>`;
+  } else {
+    action = `<div class="auto-status" style="color:var(--green)">${ic('check', 16)}<span>Автозапуск подтверждён</span></div>
+      <button class="btn btn-primary" onclick="finishAutostart()">Продолжить</button>`;
+  }
+  const sub = waiting ? 'Проверяем настройки…' : (done ? 'Автозапуск включён' : 'Автозапуск приложений');
+  return `<div class="screen-body flush"><div class="spot-screen">
+    <div class="sys-head">Автозапуск</div><div class="sys-sub">Автозапуск приложений · Скам-Радар</div>
+    <div class="sys-list">
+      <div class="sys-row"><span>Другие приложения</span><span class="chev">${ic('chev', 17)}</span></div>
+      <div class="sys-row spot-target"><span>Скам-Радар<small>${sub}</small></span><span class="sys-toggle ${done ? 'on' : ''}"></span></div>
+      <div class="sys-row"><span>Системные приложения</span><span class="chev">${ic('chev', 17)}</span></div>
+    </div>
+    <div class="spot-dimmer"></div>
+    <div class="spot-tip">
+      <div class="spot-tip-top"><span class="spot-count">Шаг 6 из 6 · Автозапуск</span>${ic('shield', 18)}</div>
+      <h2>Автозапуск</h2>
+      <p>Без автозапуска защита выключается после перезагрузки телефона. Пожалуйста, включите его — без этого я не смогу защищать вас постоянно.</p>
+      ${action}
+      <p class="small" style="margin:12px 0 0">Без автозапуска дальше нельзя — кнопки «пропустить» нет.</p>
+    </div>
+  </div></div>`;
+}
+function renderDone() {
+  return `<div class="done-wrap">
+    <div class="done-scroll">
+      <div style="height:8px"></div>
+      <img class="mascot sm" src="logo.png" alt="Ишечка" style="max-height:190px">
+      <div class="eyebrow" style="margin-top:2px">Готово</div>
+      <h1 class="app-h1" style="margin-top:8px">Всё готово!</h1>
+      <p class="lead" style="max-width:290px">Я на связи и буду следить за порядком. Дальше можно обо мне забыть.</p>
+      <div class="done-list">
+        <div class="done-line">${ic('check', 18)} Защита включена</div>
+        <div class="done-line">${ic('check', 18)} Автозапуск подтверждён</div>
+        <div class="done-line">${ic('check', 18)} Данные остаются на телефоне</div>
+      </div>
+    </div>
+    <div class="ob-footer"><button class="btn btn-primary" onclick="finishOnboarding()">На главный</button></div>
+  </div>`;
+}
+
+/* ---------- HOME ---------- */
+function homeIndexCard(kind) {
+  const isProt = kind === 'protection';
+  const value = isProt ? protIndex() : devIndex();
+  const ok = value === 100;
+  const href = isProt ? "go('protection')" : "go('device')";
+  const label = isProt ? 'Защита' : 'Безопасность устройства';
+  const status = isProt ? (ok ? 'Под защитой' : 'Защита неполная') : (ok ? 'Телефон в порядке' : 'Есть замечания');
+  const wc = warnChecks().length;
+  const sub = isProt
+    ? (ok ? 'Все каналы работают' : 'Нужно включить защиту')
+    : (ok ? 'Все проверки пройдены' : `${wc} ${plural(wc, 'замечание', 'замечания', 'замечаний')}`);
+  const icon = ok ? 'shield' : 'alert';
+  return `<button class="index-card ${isProt && ok ? 'blue' : (!ok ? 'warn' : '')}" onclick="${href}">
+    <div class="index-label"><span>${label}</span>${ic('chev', 15)}</div>
+    <div><div class="index-ico">${ic(icon, 21)}</div><div class="index-big">${status}</div><div class="index-sub">${sub}</div></div>
+  </button>`;
+}
+function homeRecommendations() {
+  const recos = [];
+  if (protIndex() < 100) {
+    const off = CHANNEL_DEFS.filter(c => !state.channels[c.key]).map(c => c.short);
+    if (!state.autostart) off.push('Автозапуск');
+    recos.push({ icon: 'shield', red: true, title: 'Верните защиту', sub: 'Сейчас выключено: ' + off.join(', '), action: "go('protection')" });
+  }
+  const w = warnChecks();
+  if (w.length) recos.push({ icon: 'alert', red: true, title: 'Проверьте безопасность устройства', sub: `${w.length} ${plural(w.length, 'замечание', 'замечания', 'замечаний')} — можно исправить за пару минут`, action: "go('device')" });
+  if (!state.keyboard.connected || !state.keyboard.guard) {
+    recos.push({ icon: 'keyboard', title: 'Защитите ввод карты и кодов', sub: !state.keyboard.connected ? 'Подключите защищённую клавиатуру' : 'Включите предупреждения о вводе карты и кодов', action: "go('keyboard')" });
+  }
+  const offBanks = APPS.filter(a => a.bank && !state.apps[a.id]);
+  if (offBanks.length) recos.push({ icon: 'key', title: 'Защитите банковские приложения', sub: 'Без защиты: ' + offBanks.map(a => a.name).join(', '), action: "go('apps')" });
+  recos.push({ icon: 'book', title: 'Как распознать мошенников', sub: 'Короткое обучение — 3 простых правила', action: "go('education')" });
+  return recos.map(r => `<button class="reco-card" onclick="${r.action}"><span class="reco-icon ${r.red ? 'red' : ''}">${ic(r.icon, 18)}</span><span class="row-main"><span class="reco-title">${r.title}</span><div class="reco-sub">${r.sub}</div></span><span class="row-end">${ic('chev', 17)}</span></button>`).join('');
+}
+function homeBlock(key) {
+  if (key === 'indices') {
+    return `<div class="index-grid" style="margin-top:4px">${homeIndexCard('protection')}${homeIndexCard('device')}</div>`;
+  }
+  if (key === 'qr') {
+    return `<button class="qr-cta" style="margin-top:12px" onclick="go('qr')"><span class="qr-cta-ico">${ic('qr', 22)}</span><span class="qr-cta-main"><div class="qr-cta-title">Проверить QR-код</div><div class="qr-cta-sub">Камера · проверка на телефоне</div></span>${ic('chev', 19)}</button>`;
+  }
+  if (key === 'apps') {
+    const ids = ['max', 'sber', 'telegram', 'whatsapp', 'gosuslugi'];
+    const list = ids.map(id => appById(id)).filter(Boolean);
+    return `<div class="section-head"><h2>Приложения под защитой</h2><span class="plain-count">${enabledAppsCount()} из ${APPS.length}</span></div>
+      <div class="list-card">${list.map(appRow).join('')}
+        <button class="row click" onclick="go('apps')"><span class="row-main"><span class="row-title">Все приложения</span><div class="row-sub">${enabledAppsCount()} из ${APPS.length} под защитой</div></span><span class="row-end">${ic('chev', 18)}</span></button>
+      </div>`;
+  }
+  if (key === 'recommend') {
+    const html = homeRecommendations();
+    return `<div class="section-head"><h2>Рекомендуем</h2></div><div>${html}</div>`;
+  }
+  return '';
+}
+function renderHome() {
+  return `${topbar('Главный', { profile: true })}
+    <div class="screen-body">${state.homeOrder.map(homeBlock).join('')}</div>
+    ${bottomNav('main')}`;
+}
+
+/* ---------- PROTECTION / DEVICE ---------- */
+function renderProtection() {
+  const p = protIndex(), ok = p === 100;
+  const rows = CHANNEL_DEFS.map(c => {
+    const on = !!state.channels[c.key];
+    return `<button class="row click" onclick="go('settings')"><span class="row-icon ${on ? '' : 'red'}">${ic(c.icon, 19)}</span>
+      <span class="row-main"><span class="row-title">${c.title}</span><div class="row-sub">${c.sub}</div></span>
+      <span class="row-end">${on ? statusOk() : statusWarn()}${ic('chev', 16)}</span></button>`;
+  }).join('');
+  const autoRow = `<button class="row click" onclick="${state.autostart ? "toast('Автозапуск подтверждён')" : "go('autostart')"}"><span class="row-icon ${state.autostart ? '' : 'red'}">${ic('refresh', 19)}</span>
+    <span class="row-main"><span class="row-title">Автозапуск</span><div class="row-sub">Защита после перезагрузки</div></span>
+    <span class="row-end">${state.autostart ? statusOk() : statusWarn('не подтверждён')}${ic('chev', 16)}</span></button>`;
+  return `${topbar('Защита', { detail: true, back: "go('main')" })}
+    <div class="screen-body">
+      <div class="hero-card ${ok ? '' : 'warn'}">
+        <div><div class="hero-title">${ok ? 'Под защитой' : 'Защита неполная'}</div><div class="hero-label">${ok ? 'Все каналы включены' : 'Требует внимания'}</div>
+          <div class="hero-sub">${ok ? 'Все каналы защиты включены и работают.' : 'Часть каналов выключена — защита работает не полностью.'}</div></div>
+        <div class="hero-ring">${ic(ok ? 'shield' : 'alert', 28)}</div>
+      </div>
+      <div class="section-head"><h2>Каналы защиты</h2><span class="plain-count">${state.mode === 'max' ? 'Режим Максимум · 5 щитов' : 'Режим Базовый · 3 щита'}</span></div>
+      <div class="list-card">${rows}${autoRow}</div>
+      <div class="section-head"><h2>Что это значит</h2></div>
+      <div class="card-soft note-card">Здесь видно, какие каналы защиты включены. Если что-то выключено — я не смогу предупредить вас вовремя. Наше дело предупредить, а не обещать 100% защиты.</div>
+    </div>`;
+}
+function renderDevice() {
+  const d = devIndex();
+  const w = warnChecks();
+  const ok = w.length === 0;
+  const rows = state.checks.map(c => {
+    const good = c.status === 'ok';
+    const iconCls = c.id === 'self' ? 'blue' : (good ? '' : 'red');
+    const inner = `<span class="row-icon ${iconCls}">${ic(c.icon, 19)}</span>
+      <span class="row-main"><span class="row-title">${c.label}</span><div class="row-sub">${c.sub}</div></span>
+      <span class="row-end">${good ? statusOk() : statusWarn()}${good ? '' : ic('chev', 16)}</span>`;
+    return good
+      ? `<div class="row">${inner}</div>`
+      : `<button class="row click" onclick="openFix('${c.id}')">${inner}</button>`;
+  }).join('');
+  return `${topbar('Безопасность устройства', { detail: true, back: "go('main')" })}
+    <div class="screen-body">
+      <div class="hero-card ${ok ? '' : 'warn'}">
+        <div><div class="hero-title">${ok ? 'Телефон в порядке' : 'Есть замечания'}</div><div class="hero-label">${ok ? 'Все проверки пройдены' : 'Требует внимания'}</div>
+          <div class="hero-sub">${ok ? 'Все проверки пройдены. Телефон настроен безопасно.' : `${w.length} ${plural(w.length, 'замечание', 'замечания', 'замечаний')}. Это не опасно для телефона — просто можно сделать безопаснее.`}</div></div>
+        <div class="hero-ring">${ic(ok ? 'shield' : 'alert', 28)}</div>
+      </div>
+      <div class="section-head"><h2>Проверки устройства</h2></div>
+      <div class="list-card">${rows}</div>
+      <div style="margin-top:14px"><button class="btn btn-secondary" ${state.deviceScanning ? 'disabled' : ''} onclick="rescanDevice()">${state.deviceScanning ? 'Проверяем…' : `${ic('refresh', 18)}<span>Проверить снова</span>`}</button></div>
+      <p class="small" style="text-align:center;margin:12px 0 0">Проверка идёт только на этом телефоне.</p>
+    </div>`;
+}
+
+/* ---------- QR ---------- */
+function renderQr() {
+  return `${topbar('Проверить QR-код', { detail: true, back: "go('main')" })}
+    <div class="screen-body">
+      <button class="qr-camera" onclick="startQrScan('safe')" aria-label="Навести камеру на QR-код">
+        <div class="qr-grid-bg"></div>
+        <div class="qr-corner tl"></div><div class="qr-corner tr"></div><div class="qr-corner bl"></div><div class="qr-corner br"></div>
+        <div class="scanline"></div>
+        <div class="qr-plate">${qrSvg()}</div>
+        <div class="qr-scan-label">Наведите камеру на QR-код</div>
+        ${state.qrScanning ? `<div class="qr-checking"><span class="spinner"></span>Проверяем QR-код…</div>` : ''}
+      </button>
+      <h1 class="app-h1 sm" style="margin-top:18px">Наведите камеру на QR-код</h1>
+      <p class="lead">Проверим ссылку прямо на телефоне. Переходить в интернет не нужно.</p>
+      <div class="qr-hint">${ic('lock', 16)}<span>Камера не делает фото и не отправляет изображение наружу. Мы проверяем только ссылку.</span></div>
+    </div>`;
+}
+function renderQrResult() {
+  const r = QR_RESULTS[state.qrResult] || QR_RESULTS.safe;
+  return `${topbar('QR-код', { detail: true, back: "go('qr')" })}
+    <div class="screen-body">
+      <div class="result-wrap">
+        <div class="result-ico ${r.cls}">${ic(r.icon, 42)}</div>
+        <div class="eyebrow">QR-код проверен</div>
+        <h1 class="result-title">${r.title}</h1>
+        <div class="result-domain mono">${r.domain}</div>
+        <p class="result-text">${r.text}</p>
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="qrDone()">Понятно</button>
+          <button class="btn btn-secondary" onclick="go('qr')">${r.secondary}</button>
+        </div>
+        <div class="qr-hint" style="margin-top:18px">${ic('lock', 16)}<span>Мы не открываем ссылку и не переходим в интернет.</span></div>
+      </div>
+    </div>`;
+}
+
+/* ---------- THREATS ---------- */
+function renderThreats() {
+  const list = state.threatsEmpty ? [] : state.threats;
+  let content = '';
+  if (!list.length) {
+    content = `<div class="empty-state">
+      <img src="logo.png" alt="Ишечка">
+      <h2>Угроз не обнаружено</h2>
+      <p>Ишечка проверяет сообщения и экран. Если что-то заметит — сразу предупредит.</p>
+      <button class="btn btn-secondary" style="margin-top:20px;max-width:240px" onclick="go('qr')">${ic('qr', 18)}<span>Проверить QR-код</span></button>
+    </div>`;
+  } else {
+    const rows = list.map(t => `<button class="row click" onclick="openThreat('${t.id}')">
+      <span class="row-icon">${ic(t.source === 'SMS' ? 'message' : 'alert-circle', 19)}</span>
+      <span class="row-main"><span class="row-title">${t.title}</span><div class="row-sub">${t.source} · ${t.time}</div></span>
+      <span class="row-end">${ic('chev', 17)}</span></button>`).join('');
+    content = `<div class="section-head"><h2>Замечено</h2><span class="plain-count">${list.length} ${plural(list.length, 'событие', 'события', 'событий')}</span></div>
+      <div class="list-card">${rows}</div>
+      <p class="small" style="margin:14px 2px 0">Я предупреждаю, но решение всегда остаётся за вами.</p>`;
+  }
+  return `${topbar('Угрозы', { profile: true })}
+    <div class="screen-body">
+      <div class="privacy-strip"><span class="ps-ico">${ic('lock', 18)}</span><div><div class="ps-title">Передано наружу: Ноль байт</div><div class="ps-sub">Всё остаётся на этом телефоне</div></div></div>
+      ${content}
+    </div>
+    ${bottomNav('threats')}`;
+}
+function renderThreatDetail() {
+  const t = threatById(state.threatDetailId) || state.threats[0] || THREATS[0];
+  return `${topbar('Угроза', { detail: true, back: "go('threats')" })}
+    <div class="screen-body">
+      <div class="eyebrow">Что случилось</div>
+      <h1 class="app-h1" style="margin-top:8px">${t.title}</h1>
+      <div class="small" style="margin-top:9px">${t.source} · ${t.time}</div>
+      <div class="card" style="margin-top:18px"><div style="font-size:13.5px;line-height:1.55;color:#403d37">${t.body}</div></div>
+      <div class="section-head"><h2>Что делать</h2></div>
+      <div class="card-soft" style="display:flex;gap:11px;align-items:flex-start"><span class="row-icon" style="background:#fff">${ic('shield', 19)}</span><div style="font-size:13.5px;line-height:1.52;color:#403d37">${t.advice}</div></div>
+      <div style="margin-top:20px"><button class="btn btn-primary" onclick="ackThreat()">Ясно</button></div>
+    </div>`;
+}
+
+/* ---------- APPS ---------- */
+function renderApps() {
+  const groups = APP_GROUPS.map(([key, title]) => {
+    const apps = APPS.filter(a => a.group === key);
+    const on = apps.filter(a => state.apps[a.id]).length;
+    return `<div class="section-head"><h2>${title}</h2><span class="plain-count">${on} из ${apps.length}</span></div>
+      <div class="list-card">${apps.map(appRow).join('')}</div>`;
+  }).join('');
+  return `${topbar('Приложения под защитой', { detail: true, back: "go('settings')" })}
+    <div class="screen-body">
+      <p class="lead" style="margin-top:0">Я проверяю сообщения в этих приложениях. В банках — только предупреждаю, содержимое не читаю.</p>
+      <div class="badge-neutral" style="margin-top:12px">${enabledAppsCount()} из ${APPS.length} под защитой</div>
+      ${groups}
+    </div>`;
+}
+
+/* ---------- SETTINGS ---------- */
+function renderSettings() {
+  const modeHelp = state.mode === 'max' ? 'Максимум проверяет больше каналов и чуть сильнее расходует батарею.' : 'Базовый использует главные каналы и бережнее к батарее.';
+  const channelRows = CHANNEL_DEFS.map(c => {
+    const on = !!state.channels[c.key];
+    return `<div class="row"><span class="row-icon ${on ? '' : 'red'}">${ic(c.icon, 19)}</span>
+      <span class="row-main"><span class="row-title">${c.title}</span><div class="row-sub">${c.sub}</div></span>
+      ${sw(on, `toggleChannel('${c.key}')`, c.title)}</div>`;
+  }).join('');
+  const autoRow = `<div class="row"><span class="row-icon">${ic('refresh', 19)}</span>
+    <span class="row-main"><span class="row-title">Автозапуск</span><div class="row-sub">Защита после перезагрузки · обязателен</div></span>
+    <span class="row-end">${state.autostart ? statusOk('подтверждён') : `<button class="link-btn" onclick="go('autostart')">Настроить</button>`}</span></div>`;
+  return `${topbar('Настройки', { profile: true })}
+    <div class="screen-body">
+      <div class="settings-block">
+        <div class="settings-card">
+          <button class="row click" onclick="go('apps')">
+            <span class="row-icon">${ic('shield', 19)}</span><span class="row-main"><span class="row-title">Приложения под защитой</span><div class="row-sub">${enabledAppsCount()} из ${APPS.length} под защитой</div></span>
+            <span class="row-end"><span class="plain-count">${APPS.length}</span>${ic('chev', 17)}</span>
+          </button>
+          <button class="row click" onclick="go('keyboard')">
+            <span class="row-icon">${ic('keyboard', 19)}</span><span class="row-main"><span class="row-title">Защищённая клавиатура</span><div class="row-sub">${state.keyboard.connected ? 'Подключена' : 'Не подключена'}</div></span>
+            <span class="row-end">${ic('chev', 17)}</span>
+          </button>
+          <div class="settings-pad" style="border-top:1px solid var(--line)">
+            <div style="display:flex;align-items:flex-start;gap:12px">
+              <div class="row-main"><div class="row-title">Предупреждать о вводе карты и кодов</div><div class="row-sub">Работает вместе с защищённой клавиатурой</div></div>
+              ${sw(state.keyboard.guard, 'toggleKeyboardGuard()', 'Предупреждать о вводе карты и кодов')}
+            </div>
+          </div>
+          <div class="settings-pad" style="border-top:1px solid var(--line)">
+            <div style="display:flex;align-items:flex-start;gap:12px">
+              <div class="row-main"><div class="row-title">Режим для пожилых</div><div class="row-sub">Крупнее текст и проще подсказки</div></div>
+              ${sw(state.elderly, 'toggleElderly()', 'Режим для пожилых')}
+            </div>
+            ${state.elderly ? `<div class="elder-preview"><span class="preview-tag">Пример текста</span>Не сообщайте код из SMS.</div>` : ''}
+          </div>
+        </div>
+      </div>
+      <details class="advanced">
+        <summary>Дополнительно для опытных</summary>
+        <div class="settings-pad">
+          <div class="settings-label">Режим защиты <span class="small">${state.mode === 'max' ? '5 щитов' : '3 щита'}</span></div>
+          <div class="segmented">
+            <button class="seg-btn ${state.mode === 'max' ? 'active' : ''}" onclick="setMode('max')">Максимум<small>5 щитов</small></button>
+            <button class="seg-btn ${state.mode === 'basic' ? 'active' : ''}" onclick="setMode('basic')">Базовый<small>3 щита</small></button>
+          </div>
+          <div class="field-help">${modeHelp}</div>
+        </div>
+        <div class="settings-pad">
+          <div class="settings-label">Порог обнаружения <span class="small">${THRESHOLD_LABELS[state.threshold]}</span></div>
+          <div class="segmented">
+            ${['low', 'medium', 'high'].map(k => `<button class="seg-btn ${state.threshold === k ? 'active' : ''}" onclick="setThreshold('${k}')">${THRESHOLD_LABELS[k]}</button>`).join('')}
+          </div>
+          <div class="field-help">${THRESHOLD_HELP[state.threshold]}</div>
+        </div>
+      </details>
+      <div class="section-head"><h2>Каналы защиты</h2></div>
+      <div class="list-card">${channelRows}${autoRow}</div>
+      <div class="section-head"><h2>Данные</h2></div>
+      <div class="list-card">
+        <button class="row click" onclick="openExport('settings')"><span class="row-icon">${ic('download', 19)}</span><span class="row-main"><span class="row-title">Выписка данных</span><div class="row-sub">Обезличенные данные, только на этом устройстве</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+      </div>
+      <div class="section-head"><h2>Помощь</h2></div>
+      <div class="list-card">
+        <button class="row click" onclick="go('education')"><span class="row-icon">${ic('book', 19)}</span><span class="row-main"><span class="row-title">Обучение</span><div class="row-sub">Как распознать мошенников</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+      </div>
+      <div class="qr-hint" style="margin-top:16px">${ic('lock', 16)}<span>Шифрование и самозащита всегда включены. Это не настройка — выключить их нельзя.</span></div>
+    </div>
+    ${bottomNav('settings')}`;
+}
+
+/* ---------- PROFILE / DOCS / ABOUT ---------- */
+function renderProfile() {
+  const lic = state.licenseActive;
+  return `${topbar('Профиль', { detail: true, back: "go('main')" })}
+    <div class="screen-body">
+      <div class="privacy-hero">
+        <div class="privacy-hero-copy">
+          <div class="eyebrow">Приватность</div>
+          <h1>Мы о вас не знаем</h1>
+          <p>Скам-Радар не собирает личные данные и ничего не отправляет в интернет. Всё, что я замечаю, остаётся на этом телефоне.</p>
+          <div class="zero-pill"><i class="dot"></i>Передано наружу: Ноль байт</div>
+        </div>
+        <img src="logo.png" alt="Ишечка">
+      </div>
+      <div class="section-head"><h2>Лицензия</h2></div>
+      <div class="list-card">
+        <button class="row click" onclick="openLicenseChange()"><span class="row-icon blue">${ic('key', 19)}</span><span class="row-main"><span class="row-title">Лицензия ${lic ? 'активна' : 'не активна'}</span><div class="row-sub">Партнёр: ${esc(state.licensePartner)} · до ${esc(state.licenseUntil)}</div></span><span class="row-end">${lic ? statusOk('активна') : statusWarn('не активна')}${ic('chev', 16)}</span></button>
+      </div>
+      <div class="section-head"><h2>Документы</h2></div>
+      <div class="list-card profile-links">
+        <button class="row click" onclick="openDoc('terms','profile')"><span class="row-icon">${ic('file', 19)}</span><span class="row-main"><span class="row-title">Пользовательское соглашение</span><div class="row-sub">Условия использования</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+        <button class="row click" onclick="openDoc('privacy','profile')"><span class="row-icon">${ic('lock', 19)}</span><span class="row-main"><span class="row-title">Политика конфиденциальности</span><div class="row-sub">Как мы бережём данные</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+        <button class="row click" onclick="openDoc('consent','profile')"><span class="row-icon">${ic('file', 19)}</span><span class="row-main"><span class="row-title">Согласие на обработку данных (152-ФЗ)</span><div class="row-sub">Локальная обработка на устройстве</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+      </div>
+      <div class="section-head"><h2>Данные</h2></div>
+      <div class="list-card">
+        <button class="row click" onclick="openExport('profile')"><span class="row-icon">${ic('download', 19)}</span><span class="row-main"><span class="row-title">Выписка данных</span><div class="row-sub">Обезличенные данные, локально</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+      </div>
+      <div class="section-head"><h2>О приложении</h2></div>
+      <div class="list-card">
+        <button class="row click" onclick="go('about')"><span class="row-icon">${ic('info', 19)}</span><span class="row-main"><span class="row-title">О приложении</span><div class="row-sub">Версия 1.3.0 · шифрование · Ноль байт</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+      </div>
+      <button class="delete-link" onclick="askReset()"><span>Удалить данные и сбросить приложение</span>${ic('trash', 16)}</button>
+      <p class="small" style="margin:2px 2px 0">Полное удаление без возможности восстановления. Приложение вернётся к экрану активации.</p>
+    </div>`;
+}
+function renderExport() {
+  return `${topbar('Выписка данных', { detail: true, back: `go('${state.exportFrom || 'settings'}')` })}
+    <div class="screen-body">
+      <div class="eyebrow">Данные</div>
+      <h1 class="app-h1" style="margin-top:8px">Только обезличенные данные</h1>
+      <p class="lead">В выписке нет имён, номеров и текстов сообщений — только события и время. Файл сохраняется на телефоне и никуда не отправляется.</p>
+      <div class="list-card" style="margin-top:18px">
+        <div class="row"><span class="row-main"><span class="row-title">Событий</span></span><span class="row-end" style="color:var(--ink);font-weight:750">4</span></div>
+        <div class="row"><span class="row-main"><span class="row-title">Угроз</span></span><span class="row-end" style="color:var(--ink);font-weight:750">${state.threatsEmpty ? 0 : state.threats.length}</span></div>
+        <div class="row"><span class="row-main"><span class="row-title">Приложений под защитой</span></span><span class="row-end" style="color:var(--ink);font-weight:750">${enabledAppsCount()}</span></div>
+        <div class="row"><span class="row-main"><span class="row-title">Передано наружу</span></span><span class="row-end">${statusOk('Ноль байт')}</span></div>
+      </div>
+      <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveExport()">${ic('download', 18)}<span>Сохранить выписку на устройство</span></button></div>
+      ${state.exportSaved ? `<div class="license-status"><span class="row-icon blue">${ic('check', 19)}</span><div class="row-main"><div class="row-title">Выписка сохранена</div><div class="row-sub">Файл лежит на устройстве. Ничего не отправлено в интернет.</div></div></div>` : ''}
+      <div class="qr-hint" style="margin-top:16px">${ic('lock', 16)}<span>Без email и без отправки на сервер — в приложении нет доступа в интернет.</span></div>
+    </div>`;
+}
+function renderEducation() {
+  const rules = [
+    ['Код из SMS — только вам', 'Банк, госуслуги и курьер никогда не просят назвать код из сообщения. Если просят — это мошенник.'],
+    ['«Безопасный счёт» не существует', 'Настоящий банк не просит перевести деньги «на безопасный счёт» и не пугает потерей всех средств по телефону.'],
+    ['Проверяйте QR-код перед оплатой', 'Я проверю QR-код на телефоне. Если ссылка сокращена или сайт незнакомый — лучше отказаться от оплаты.']
+  ];
+  return `${topbar('Обучение', { detail: true, back: "go('main')" })}
+    <div class="screen-body">
+      <div class="eyebrow">3 простых правила</div>
+      <h1 class="app-h1" style="margin-top:8px">Как не попасться на уловки</h1>
+      <p class="lead">Коротко и без технических слов.</p>
+      <div style="margin-top:20px">
+        ${rules.map((r, i) => `<div class="card" style="margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;padding:15px"><span class="app-ava" style="border-radius:50%">${i + 1}</span><div><div class="row-title" style="font-size:14px;margin-bottom:5px">${r[0]}</div><div style="font-size:12.5px;line-height:1.5;color:var(--muted)">${r[1]}</div></div></div>`).join('')}
+      </div>
+    </div>`;
+}
+function renderDoc() {
+  const d = DOCS[state.docType] || DOCS.terms;
+  return `${topbar('Документ', { detail: true, back: `go('${state.docFrom || 'profile'}')` })}
+    <div class="screen-body">
+      <div class="eyebrow">Редакция от 09.12.2026</div>
+      <h1 class="app-h1" style="margin-top:8px;font-size:24px">${d.title}</h1>
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+        ${d.paragraphs.map(p => `<p style="margin:0;font-size:13.5px;line-height:1.58;color:#45423c">${p}</p>`).join('')}
+      </div>
+      <div class="helper-card" style="margin-top:20px">Демо-текст для прототипа. В приложении здесь будет полный юридический документ.</div>
+    </div>`;
+}
+function renderAbout() {
+  return `${topbar('О приложении', { detail: true, back: "go('profile')" })}
+    <div class="screen-body">
+      <div class="about-logo"><img src="logo.png" alt="Ишечка"><div class="about-title">Скам-Радар</div><div class="about-ver">Версия 1.3.0</div></div>
+      <p class="lead" style="text-align:center;margin-top:0">Помогаю защититься от мошенников. Не обещаю 100% защиты — моё дело предупредить.</p>
+      <div class="list-card" style="margin-top:18px">
+        <div class="row"><span class="row-icon blue">${ic('lock', 19)}</span><span class="row-main"><span class="row-title">Шифрование данных</span><div class="row-sub">Всегда включено, это не настройка</div></span><span class="row-end">${statusOk('всегда')}</span></div>
+        <div class="row"><span class="row-icon blue">${ic('shield', 19)}</span><span class="row-main"><span class="row-title">Самозащита приложения</span><div class="row-sub">Всегда включена, её нельзя выключить</div></span><span class="row-end">${statusOk('всегда')}</span></div>
+        <div class="row"><span class="row-icon">${ic('clock', 19)}</span><span class="row-main"><span class="row-title">Логи</span><div class="row-sub">Удаляются через 24 часа</div></span></div>
+        <div class="row"><span class="row-icon">${ic('lock', 19)}</span><span class="row-main"><span class="row-title">Передано наружу</span><div class="row-sub">Данные не покидают устройство</div></span><span class="row-end" style="color:var(--green);font-weight:750">Ноль байт</span></div>
+        <div class="row"><span class="row-icon">${ic('user', 19)}</span><span class="row-main"><span class="row-title">Правообладатель</span><div class="row-sub">Скам-Радар · 2026</div></span></div>
+        <button class="row click" onclick="openDoc('licenses','about')"><span class="row-icon">${ic('file', 19)}</span><span class="row-main"><span class="row-title">Лицензии и сертификаты</span><div class="row-sub">Компоненты с открытым кодом</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+      </div>
+    </div>`;
+}
+
+/* ---------- KEYBOARD ---------- */
+function renderKeyboard() {
+  const k = state.keyboard;
+  return `${topbar('Защищённая клавиатура', { detail: true, back: "go('settings')" })}
+    <div class="screen-body">
+      <div class="status-hero ${k.connected ? '' : 'off'}">
+        <span class="status-hero-ico">${ic('keyboard', 24)}</span>
+        <div class="row-main">
+          <h2>${k.connected ? 'Клавиатура защищена' : 'Клавиатура не подключена'}</h2>
+          <p>${k.connected ? 'Я предупрежу, если вы вводите данные карты или код из SMS на подозрительном сайте.' : 'Подключите её, чтобы я могла предупреждать о вводе карты и кодов на подозрительных сайтах.'}</p>
+          ${k.connected ? `<div style="margin-top:9px">${statusOk('подключена')}</div>` : `<div style="margin-top:12px"><button class="btn btn-primary btn-sm" style="width:100%" onclick="openKeyboardSheet()">Подключить клавиатуру</button></div>`}
+        </div>
+      </div>
+      <div class="section-head"><h2>Предупреждения</h2></div>
+      <div class="list-card">
+        <div class="row"><span class="row-icon ${k.guard ? 'blue' : ''}">${ic('alert', 19)}</span>
+          <span class="row-main"><span class="row-title">Предупреждать о вводе карты и кодов</span><div class="row-sub">${k.connected ? 'Включается автоматически вместе с клавиатурой' : 'Сначала подключите клавиатуру'}</div></span>
+          ${sw(k.guard, 'toggleKeyboardGuard()', 'Предупреждать о вводе карты и кодов')}</div>
+      </div>
+      ${k.connected ? `<div style="margin-top:14px"><button class="btn btn-secondary" onclick="openKeyboardSheet()">${ic('settings', 18)}<span>Открыть системные настройки</span></button></div>` : ''}
+      <div class="qr-hint" style="margin-top:16px">${ic('lock', 16)}<span>Клавиатура работает как обычная, но подсвечивает опасный ввод. Текст не отправляется в интернет.</span></div>
+    </div>`;
+}
+
+/* ---------- OVERLAY / MODALS ---------- */
+function renderOverlayHtml() {
+  if (!state.overlay) return '';
+  const push = state.push ? `<div class="heads-up"><span class="hu-ico">${ic('alarm', 20)}</span><div class="row-main"><div class="hu-title"><span>Скам-Радар</span><span class="hu-time">сейчас</span></div><div class="hu-text">Вам пишет мошенник! Не сообщайте код из SMS.</div></div></div>` : '';
+  return `${push}<div class="alert-panel">
+    <div><div class="ap-top"><span class="ap-ico">${ic('alarm', 22)}</span><span class="ap-kicker">Скам-Радар предупреждает</span></div>
+      <div class="ap-title">Вам пишет мошенник</div>
+      <p class="ap-what"><b>Что случилось:</b> в SMS просят код из банка.</p>
+      <p class="ap-text"><b>Что делать:</b> никому не сообщайте код — даже если пишут от имени банка.</p></div>
+    <button class="ap-btn" onclick="dismissAlert()">Я вас услышал</button>
+  </div>`;
+}
+function renderModalHtml() {
+  const m = state.modal;
+  if (!m) return '';
+  if (m.type === 'bank') {
+    const a = appById(m.appId);
+    return `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="sheet">
+      <h3>Отключить защиту банка?</h3>
+      <p>Вы точно уверены, что не хотите проверять «${esc(a ? a.name : 'банк')}»? Мошенники часто представляются банком — без защиты я не смогу предупредить вас в этом приложении.</p>
+      <div class="sheet-actions"><button class="btn btn-primary" onclick="closeModal()">Оставить защиту</button><button class="btn btn-secondary" style="color:var(--red)" onclick="confirmBankOff('${m.appId}')">Всё равно отключить</button></div>
+    </div></div>`;
+  }
+  if (m.type === 'reset') {
+    return `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="sheet">
+      <h3>Удалить все данные?</h3>
+      <p>Приложение вернётся к экрану активации. Угрозы, настройки и лицензия на этом телефоне будут удалены без возможности восстановления.</p>
+      <div class="sheet-actions"><button class="btn btn-danger" onclick="confirmReset()">${ic('trash', 18)}<span>Удалить всё</span></button><button class="btn btn-secondary" onclick="closeModal()">Отмена</button></div>
+    </div></div>`;
+  }
+  if (m.type === 'fix') {
+    const c = state.checks.find(x => x.id === m.id);
+    if (!c) return '';
+    return `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="sheet">
+      <h3>${c.label}</h3><p>${c.fix}</p>
+      <div class="sheet-actions"><button class="btn btn-primary" onclick="fixCheck('${c.id}')">${ic('refresh', 18)}<span>Проверить снова</span></button><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>
+    </div></div>`;
+  }
+  if (m.type === 'keyboard') {
+    const connected = state.keyboard.connected;
+    return `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="sheet sheet-center" style="width:calc(100% - 28px)">
+      <div class="eyebrow" style="margin-bottom:6px">Системные настройки</div>
+      <h3>${connected ? 'Клавиатура подключена' : 'Выберите клавиатуру'}</h3>
+      <p>${connected ? 'Скам-Радар выбрана клавиатурой по умолчанию. Предупреждения о вводе карты и кодов включены.' : 'Найдите «Скам-Радар» в списке и выберите её. Предупреждения о карте и кодах включатся автоматически.'}</p>
+      <div class="option-row selected"><span>Скам-Радар · защищённая</span><span class="option-radio"></span></div>
+      <div class="option-row"><span>Системная клавиатура</span><span class="option-radio"></span></div>
+      <div class="sheet-actions" style="margin-top:14px">${connected
+        ? `<button class="btn btn-primary" onclick="closeModal()">Готово</button>`
+        : `<button class="btn btn-primary" onclick="connectKeyboard()">Подключить</button><button class="btn btn-secondary" onclick="closeModal()">Отмена</button>`}</div>
+    </div></div>`;
+  }
+  return '';
+}
+
+/* ---------- PHONE ROUTER ---------- */
+function screenHtml() {
+  switch (state.screen) {
+    case 'tutorial': return renderTutorial();
+    case 'license': return renderLicense();
+    case 'consents': return renderConsents();
+    case 'mode': return renderMode();
+    case 'permissions': return renderPermissions();
+    case 'onboard-keyboard': return renderOnboardKeyboard();
+    case 'autostart': return renderAutostart();
+    case 'done': return renderDone();
+    case 'main': return renderHome();
+    case 'threats': return renderThreats();
+    case 'settings': return renderSettings();
+    case 'profile': return renderProfile();
+    case 'protection': return renderProtection();
+    case 'device': return renderDevice();
+    case 'qr': return renderQr();
+    case 'qr-result': return renderQrResult();
+    case 'threat-detail': return renderThreatDetail();
+    case 'apps': return renderApps();
+    case 'keyboard': return renderKeyboard();
+    case 'export': return renderExport();
+    case 'education': return renderEducation();
+    case 'doc': return renderDoc();
+    case 'about': return renderAbout();
+    default: return renderHome();
+  }
+}
+function renderPhone(keepScroll = false) {
+  const root = $('#app-root');
+  const prevScrollEl = root.querySelector('.screen-body, .tut-scroll, .ob-scroll, .done-scroll');
+  const prevScroll = prevScrollEl ? prevScrollEl.scrollTop : 0;
+  const prevScreen = state.screen;
+  const prevKey = prevScreen + ':' + (prevScrollEl ? prevScrollEl.className : '');
+  root.innerHTML = `${statusbar()}<div class="app-shell">${screenHtml()}</div>${renderOverlayHtml()}${renderModalHtml()}`;
+  if (keepScroll) {
+    const el = root.querySelector('.screen-body, .tut-scroll, .ob-scroll, .done-scroll');
+    if (el) el.scrollTop = prevScroll;
+  }
+}
+function activeNavId() { return state.overlay ? 'alert' : state.screen; }
+function noteKey() { return state.overlay ? 'alert' : state.screen; }
+function renderNav() {
+  const active = activeNavId();
+  $('#nav').innerHTML = NAV.map(g => `<div class="nav-group">${g.group}</div>${g.items.map(it => `<button class="nav-item ${active === it.id ? 'active' : ''}" onclick="navTo('${it.id}')"><span class="nav-num">${it.num}</span><span>${it.label}</span></button>`).join('')}`).join('');
+}
+function renderInspector() {
+  const active = activeNavId();
+  const m = SCREEN_META[active] || SCREEN_META.main;
+  const key = noteKey();
+  const scenarios = m.scenarios.length
+    ? `<div class="insp-card"><div class="insp-kicker">Проверить в прототипе</div><div class="scenario-list">${m.scenarios.map(s => `<button class="scenario-btn" onclick="${s.action}"><span>${s.label}${s.sub ? `<span class="sub">${s.sub}</span>` : ''}</span>${ic('chev', 15)}</button>`).join('')}</div></div>`
+    : '';
+  const orderCard = (active === 'main' && !state.overlay) ? `<div class="insp-card"><div class="insp-kicker">Порядок блоков на Главном</div>${state.homeOrder.map((k, i) => `<div class="order-item"><span class="oi-name">${HOME_ORDER_LABELS[k]}</span><span class="oi-btns"><button class="oi-btn" aria-label="Выше" ${i === 0 ? 'disabled' : ''} onclick="moveHomeBlock('${k}',-1)">${ic('up', 15)}</button><button class="oi-btn" aria-label="Ниже" ${i === state.homeOrder.length - 1 ? 'disabled' : ''} onclick="moveHomeBlock('${k}',1)">${ic('down', 15)}</button></span></div>`).join('')}<div class="small" style="margin-top:9px;line-height:1.4">Двигайте блоки ↑ ↓ — так команда может показать, что куда переставить. Порядок сохраняется в браузере.</div></div>` : '';
+  $('#inspector').innerHTML = `
+    <div class="insp-card"><div class="insp-kicker">Экран</div><h2 class="insp-title">${m.title}</h2><ul class="decision-list">${m.decisions.map(d => `<li>${d}</li>`).join('')}</ul></div>
+    ${scenarios}${orderCard}
+    <div class="insp-card"><div class="insp-kicker">Заметки команды</div><textarea id="notesArea" class="notes-area" placeholder="Например: «этот блок сюда», «убрать лишнее», «переставить»…" oninput="saveNote(this.value)"></textarea><div class="notes-meta"><span id="notesState">${state.notes[key] ? 'Сохранено' : 'Пусто'}</span><button class="link-btn" onclick="downloadNotes()">Скачать все заметки .md</button></div></div>
+    <div class="helper-card">${m.caption || 'Кликайте по элементам внутри телефона — всё интерактивно. Заметки сохраняются в браузере.'}</div>`;
+  const ta = $('#notesArea');
+  if (ta) ta.value = state.notes[key] || '';
+}
+function updateCaption() {
+  const active = activeNavId();
+  const m = SCREEN_META[active] || SCREEN_META.main;
+  $('#stage-caption').textContent = m.caption || 'Кликайте по элементам внутри телефона — всё интерактивно. Заметки и сценарии — справа.';
+}
+function renderAll(keepScroll = false) {
+  renderPhone(keepScroll);
+  renderNav();
+  renderInspector();
+  updateCaption();
+}
+function clearTimers() {
+  if (state._autoTimer) { clearInterval(state._autoTimer); state._autoTimer = null; }
+  if (state._qrTimer) { clearTimeout(state._qrTimer); state._qrTimer = null; }
+  if (state._scanTimer) { clearTimeout(state._scanTimer); state._scanTimer = null; }
+}
+function toast(text) {
+  const root = $('#app-root');
+  if (!root) return;
+  const old = root.querySelector('.toast');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = text;
+  root.appendChild(el);
+  setTimeout(() => { if (el.parentNode) el.remove(); }, 2400);
+}
+function go(id) {
+  clearTimers();
+  state.screen = id;
+  state.modal = null;
+  state.overlay = false;
+  state.push = false;
+  state.qrScanning = false;
+  state.deviceScanning = false;
+  renderAll(false);
+}
+function navTo(id) {
+  if (id === 'alert') { showAlert(); return; }
+  if (id === 'license') {
+    state.licenseChange = false; state.licenseChecked = false; state.licenseError = '';
+    state.licenseInput = 'SN-7K4P-9M2X-DEMO';
+    state.consents = { terms: false, privacy: false, local: false };
+    state.permissionStep = 0;
+  }
+  if (id === 'consents') state.consents = { terms: false, privacy: false, local: false };
+  if (id === 'permissions') state.permissionStep = 0;
+  if (id === 'onboard-keyboard') state.keyboard = { connected: false, guard: false };
+  if (id === 'autostart') { state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false; }
+  if (id === 'done') { state.autostart = true; state.autoStage = 'done'; }
+  if (id === 'qr') state.qrScanning = false;
+  if (id === 'qr-result' && !state.qrResult) state.qrResult = 'safe';
+  if (id === 'threat-detail' && !state.threatDetailId) {
+    state.threatDetailId = 'sms-code';
+    if (state.threatsEmpty) {
+      state.threatsEmpty = false;
+      if (!state.threats.length) state.threats = THREATS.map(t => ({ ...t }));
+    }
+  }
+  if (id === 'doc') { state.docType = 'terms'; state.docFrom = 'profile'; }
+  if (id === 'export') state.exportFrom = 'settings';
+  go(id);
+}
+
+function openDoc(type, from) {
+  state.docType = type;
+  state.docFrom = from || 'profile';
+  go('doc');
+}
+
+/* --- Tutorial & onboarding --- */
+function tutorialNext() {
+  if (state.tutorialStep < 4) { state.tutorialStep++; renderAll(false); }
+}
+function tutorialPrev() {
+  if (state.tutorialStep > 0) { state.tutorialStep--; renderAll(false); }
+}
+function startOnboarding() {
+  clearTimers();
+  state.obOnboarding = true;
+  state.licenseChange = false; state.licenseChecked = false; state.licenseError = '';
+  state.licenseInput = 'SN-7K4P-9M2X-DEMO';
+  state.consents = { terms: false, privacy: false, local: false };
+  state.mode = 'max';
+  state.permissionStep = 0;
+  state.keyboard = { connected: false, guard: false };
+  state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false;
+  state.overlay = false; state.push = false; state.modal = null;
+  state.screen = 'license';
+  renderAll(false);
+}
+function licenseTyping(v) { state.licenseInput = v; if (state.licenseError) state.licenseError = ''; }
+function activateLicense() {
+  const v = (state.licenseInput || '').trim().toUpperCase();
+  if (v.length < 8) {
+    state.licenseError = 'Ключ слишком короткий. Проверьте, что ввели его целиком.';
+    renderAll(true);
+    return;
+  }
+  state.licenseInput = v;
+  state.licenseKey = v;
+  state.licenseActive = true;
+  state.licenseChecked = true;
+  state.licenseError = '';
+  renderAll(true);
+  toast('Лицензия активирована');
+}
+function licenseReset() { state.licenseChecked = false; state.licenseError = ''; renderAll(true); }
+function fillKey() {
+  state.screen = 'license'; state.licenseChange = false; state.licenseError = '';
+  state.licenseInput = 'SN-7K4P-9M2X-DEMO';
+  activateLicense();
+}
+function openLicenseChange() {
+  state.licenseChange = true; state.licenseChecked = false; state.licenseError = '';
+  state.licenseInput = '';
+  go('license');
+}
+function changeLicenseKey() {
+  const v = (state.licenseInput || '').trim().toUpperCase();
+  if (v.length < 8) { state.licenseError = 'Ключ слишком короткий. Проверьте, что ввели его целиком.'; renderAll(true); return; }
+  state.licenseKey = v; state.licenseActive = true; state.licenseChange = false; state.licenseError = '';
+  go('profile');
+  toast('Ключ обновлён');
+}
+function toggleConsent(key) {
+  state.consents[key] = !state.consents[key];
+  renderAll(true);
+}
+function acceptAllConsents() {
+  state.consents = { terms: true, privacy: true, local: true };
+  renderAll(true);
+}
+function setMode(m) {
+  state.mode = m;
+  renderAll(true);
+  if (state.screen === 'settings') toast(m === 'max' ? 'Режим «Максимум»: 5 щитов' : 'Режим «Базовый»: 3 щита');
+}
+function grantPermission() {
+  if (state.permissionStep < PERMS.length - 1) {
+    state.permissionStep++;
+    renderAll(true);
+  } else {
+    state.permissionStep = 0;
+    state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false;
+    state.screen = 'onboard-keyboard';
+    renderAll(false);
+    toast('Дальше — защищённая клавиатура');
+  }
+}
+function denyPermission() {
+  toast('Без этого разрешения защита не сможет работать. Нажмите «Разрешить», чтобы продолжить.');
+}
+function restartPermissions() {
+  state.permissionStep = 0;
+  state.screen = 'permissions';
+  renderAll(false);
+}
+function startAutostart() {
+  if (state.autoStage === 'waiting') return;
+  clearTimers();
+  state.autoStage = 'waiting';
+  state.autoCount = 3;
+  renderAll(true);
+  state._autoTimer = setInterval(() => {
+    state.autoCount--;
+    if (state.autoCount > 0) {
+      const c = $('#autoCount'); if (c) c.textContent = state.autoCount;
+      const bar = $('#autoBar'); if (bar) bar.style.width = Math.round(((3 - state.autoCount) / 3) * 100) + '%';
+    } else {
+      clearInterval(state._autoTimer); state._autoTimer = null;
+      state.autoStage = 'done'; state.autostart = true;
+      if (state.screen === 'autostart') { renderAll(true); toast('Автозапуск подтверждён'); }
+    }
+  }, 1000);
+}
+function finishAutostart() {
+  if (state.autoStage !== 'done') return;
+  state.autostart = true;
+  state.screen = 'done';
+  renderAll(false);
+}
+function restartAutostart() {
+  clearTimers();
+  state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false; state.screen = 'autostart';
+  renderAll(false);
+}
+function finishOnboarding() {
+  state.autostart = true; state.autoStage = 'done';
+  go('main');
+  toast('Защита включена');
+}
+
+/* --- Home / protection / device --- */
+function toggleChannel(key) {
+  state.channels[key] = !state.channels[key];
+  const c = CHANNEL_DEFS.find(x => x.key === key);
+  renderAll(true);
+  toast(`${c ? c.short : 'Канал'}: ${state.channels[key] ? 'включено' : 'выключено'}`);
+}
+function setChannelDemo(key) {
+  state.channels[key] = false;
+  state.overlay = false; state.push = false; state.modal = null;
+  state.screen = 'protection';
+  renderAll(false);
+  const c = CHANNEL_DEFS.find(x => x.key === key);
+  toast(`${c ? c.short : 'Канал'} выключен — защита неполная`);
+}
+function restoreChannels() {
+  CHANNEL_DEFS.forEach(c => { state.channels[c.key] = true; });
+  state.autostart = true;
+  renderAll(true);
+  toast('Все каналы защиты включены');
+}
+function toggleApp(id) {
+  const a = appById(id);
+  if (!a) return;
+  if (state.apps[id] && a.bank) {
+    state.modal = { type: 'bank', appId: id };
+    renderPhone(true);
+    return;
+  }
+  state.apps[id] = !state.apps[id];
+  renderAll(true);
+  toast(`${a.name}: ${state.apps[id] ? 'под защитой' : 'без защиты'}`);
+}
+function closeModal() {
+  state.modal = null;
+  renderAll(true);
+}
+function confirmBankOff(id) {
+  state.apps[id] = false;
+  state.modal = null;
+  renderAll(true);
+  const a = appById(id);
+  toast(`${a ? a.name : 'Банк'}: защита отключена`);
+}
+function openFix(id) {
+  const c = state.checks.find(x => x.id === id);
+  if (!c || c.status !== 'warn') return;
+  state.modal = { type: 'fix', id };
+  renderPhone(true);
+}
+function fixCheck(id) {
+  const c = state.checks.find(x => x.id === id);
+  if (!c) return;
+  c.status = 'ok';
+  if (id === 'patch') c.sub = 'Обновление безопасности установлено';
+  if (id === 'devmode') c.sub = 'Режим разработчика выключен';
+  if (id === 'netdebug') c.sub = 'Отладка по сети выключена';
+  state.modal = null;
+  renderAll(true);
+  toast(`${c.label}: в порядке`);
+}
+function resetChecks() {
+  state.checks = CHECKS.map(c => ({ ...c }));
+  renderAll(true);
+  toast('Возвращены 3 замечания');
+}
+function fixAllChecks() {
+  state.checks.forEach(c => {
+    if (c.status === 'warn') {
+      c.status = 'ok';
+      if (c.id === 'patch') c.sub = 'Обновление безопасности установлено';
+      if (c.id === 'devmode') c.sub = 'Режим разработчика выключен';
+      if (c.id === 'netdebug') c.sub = 'Отладка по сети выключена';
+    }
+  });
+  state.modal = null;
+  renderAll(true);
+  toast('Все проверки в порядке');
+}
+function rescanDevice() {
+  if (state.deviceScanning) return;
+  state.deviceScanning = true;
+  renderAll(true);
+  clearTimeout(state._scanTimer);
+  state._scanTimer = setTimeout(() => {
+    state._scanTimer = null;
+    state.deviceScanning = false;
+    if (state.screen === 'device') {
+      renderAll(true);
+      const w = warnChecks().length;
+      toast(w ? `Проверка завершена: ${w} ${plural(w, 'замечание', 'замечания', 'замечаний')}` : 'Проверка завершена: всё в порядке');
+    }
+  }, 900);
+}
+
+/* --- QR --- */
+function startQrScan(kind) {
+  if (state.qrScanning) return;
+  clearTimers();
+  state.modal = null; state.overlay = false; state.push = false;
+  state.screen = 'qr'; state.qrScanning = true; state.qrResult = null;
+  renderAll(false);
+  state._qrTimer = setTimeout(() => {
+    state._qrTimer = null;
+    state.qrScanning = false;
+    state.qrResult = kind || 'safe';
+    state.screen = 'qr-result';
+    renderAll(false);
+  }, 750);
+}
+function setQrScenario(kind) { startQrScan(kind); }
+function qrDone() {
+  state.qrScanning = false; state.qrResult = null;
+  go('main');
+}
+
+/* --- Threats --- */
+function setThreatsDemo(mode) {
+  if (mode === 'empty') {
+    state.threatsEmpty = true;
+  } else {
+    state.threatsEmpty = false;
+    if (!state.threats.length) state.threats = THREATS.map(t => ({ ...t }));
+  }
+  if (state.screen !== 'threats' || state.overlay) {
+    state.overlay = false; state.push = false; state.modal = null;
+    state.screen = 'threats';
+    renderAll(false);
+  } else {
+    renderAll(true);
+  }
+}
+function openThreat(id) {
+  state.threatDetailId = id;
+  if (state.threatsEmpty || !state.threats.length) {
+    state.threatsEmpty = false;
+    if (!state.threats.length) state.threats = THREATS.map(t => ({ ...t }));
+  }
+  go('threat-detail');
+}
+function ackThreat() { go('threats'); }
+
+/* --- Settings / keyboard / export --- */
+function setThreshold(k) {
+  state.threshold = k;
+  renderAll(true);
+  if (state.screen === 'settings') toast('Порог обнаружения: ' + THRESHOLD_LABELS[k]);
+}
+function toggleKeyboardGuard() {
+  if (!state.keyboard.connected) {
+    toast('Сначала подключите защищённую клавиатуру');
+    return;
+  }
+  state.keyboard.guard = !state.keyboard.guard;
+  renderAll(true);
+  toast(state.keyboard.guard ? 'Предупреждения о карте и кодах включены' : 'Предупреждения о карте и кодах выключены');
+}
+function toggleElderly() {
+  state.elderly = !state.elderly;
+  renderAll(true);
+  toast(state.elderly ? 'Режим для пожилых включён' : 'Режим для пожилых выключен');
+}
+function openKeyboardSheet() {
+  state.modal = { type: 'keyboard' };
+  renderPhone(true);
+}
+function connectKeyboard() {
+  state.keyboard = { connected: true, guard: true };
+  state.modal = null;
+  renderAll(true);
+  toast('Клавиатура подключена. Предупреждения о карте и кодах включены');
+}
+function keyboardSetupDemo() {
+  clearTimers();
+  state.keyboard = { connected: false, guard: false };
+  state.modal = null; state.overlay = false; state.push = false;
+  state.screen = 'keyboard';
+  renderAll(false);
+}
+function openExport(from) {
+  state.exportFrom = from || 'settings';
+  state.exportSaved = false;
+  go('export');
+}
+function saveExport() {
+  state.exportSaved = true;
+  renderAll(true);
+  toast('Выписка сохранена на устройстве (демо)');
+}
+
+/* --- Profile reset & prototype reset --- */
+function askReset() {
+  state.modal = { type: 'reset' };
+  renderPhone(true);
+}
+function confirmReset() {
+  clearTimers();
+  const notes = state.notes;
+  localStorage.removeItem('sr-home-order-v1');
+  state = makeFreshState();
+  state.notes = notes;
+  state.homeOrder = ['indices', 'qr', 'apps', 'recommend'];
+  state.licenseActive = false; state.licenseChecked = false; state.licenseChange = false;
+  state.licenseInput = ''; state.licenseError = ''; state.licenseKey = '';
+  state.consents = { terms: false, privacy: false, local: false };
+  state.threats = []; state.threatsEmpty = true;
+  state.checks = CHECKS.map(c => ({ ...c }));
+  state.apps = Object.fromEntries(APPS.map(a => [a.id, true]));
+  state.channels = { screen: true, overlay: true, notifications: true, sms: true, background: true };
+  state.autostart = false; state.autoStage = 'idle'; state.permissionStep = 0;
+  state.keyboard = { connected: true, guard: true };
+  state.overlay = false; state.push = false; state.modal = null;
+  state.screen = 'license';
+  renderAll(false);
+  toast('Данные удалены. Активируйте приложение заново.');
+}
+function resetPrototype() {
+  clearTimers();
+  const notes = state.notes;
+  localStorage.removeItem('sr-home-order-v1');
+  state = makeFreshState();
+  state.notes = notes;
+  state.homeOrder = ['indices', 'qr', 'apps', 'recommend'];
+  renderAll(false);
+  toast('Состояние прототипа сброшено');
+}
+
+/* --- Alert overlay --- */
+function showAlert() {
+  clearTimers();
+  state.modal = null;
+  state.screen = 'main';
+  state.overlay = true;
+  state.push = true;
+  renderAll(false);
+}
+function dismissAlert() {
+  state.overlay = false; state.push = false;
+  renderAll(true);
+  toast('Предупреждение закрыто');
+}
+
+/* --- Home order & notes --- */
+function moveHomeBlock(key, dir) {
+  const i = state.homeOrder.indexOf(key);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= state.homeOrder.length) return;
+  const arr = [...state.homeOrder];
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  state.homeOrder = arr;
+  localStorage.setItem('sr-home-order-v1', JSON.stringify(arr));
+  renderAll(true);
+}
+let noteTimer = null;
+function saveNote(v) {
+  const key = noteKey();
+  if (v && v.trim()) state.notes[key] = v; else delete state.notes[key];
+  try { localStorage.setItem('sr-notes-v1', JSON.stringify(state.notes)); } catch (e) {}
+  const el = $('#notesState');
+  if (el) el.textContent = v && v.trim() ? 'Сохранено' : 'Пусто';
+}
+function downloadNotes() {
+  const lines = ['# Скам-Радар — заметки к прототипу', ''];
+  const orderLine = 'Порядок блоков Главного: ' + state.homeOrder.map(k => HOME_ORDER_LABELS[k]).join(' → ');
+  lines.push(orderLine, '');
+  let count = 0;
+  NAV.forEach(g => g.items.forEach(it => {
+    const n = state.notes[it.id];
+    if (n && n.trim()) {
+      lines.push(`## ${it.num} · ${(SCREEN_META[it.id] && SCREEN_META[it.id].title) || it.label}`, '', n.trim(), '');
+      count++;
+    }
+  }));
+  const text = count ? lines.join('\n') : lines.join('\n') + 'Заметок пока нет.';
+  const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'skam-radar-zametki.md';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  toast('Заметки скачаны в файл .md');
+}
+
+/* --- global keys & init --- */
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && state.modal) { closeModal(); return; }
+  if (e.key === 'Enter' && state.screen === 'license') {
+    if (state.licenseChange) changeLicenseKey();
+    else if (state.licenseChecked) go('consents');
+    else activateLicense();
+  }
+});
+renderAll(false);
+</script>
+</body>
+</html>
