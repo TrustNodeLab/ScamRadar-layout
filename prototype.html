@@ -1128,12 +1128,12 @@ function homeIndexCard(kind) {
   const value = isProt ? protIndex() : devIndex();
   const ok = value === 100;
   const href = isProt ? "go('protection')" : "go('device')";
-  const label = isProt ? 'Защита от мошенников' : 'Безопасность устройства';
+  const label = isProt ? 'Защита' : 'Безопасность устройства';
   const status = isProt ? (ok ? 'Под защитой' : 'Защита неполная') : (ok ? 'Телефон в порядке' : 'Есть замечания');
   const wc = warnChecks().length;
   const sub = isProt
-    ? (ok ? 'Следит за экраном и SMS' : 'Нужно включить защиту')
-    : (ok ? 'Настройки телефона в порядке' : `${wc} ${plural(wc, 'замечание', 'замечания', 'замечаний')} в настройках`);
+    ? (ok ? 'Все каналы работают' : 'Нужно включить защиту')
+    : (ok ? 'Все проверки пройдены' : `${wc} ${plural(wc, 'замечание', 'замечания', 'замечаний')}`);
   const icon = ok ? 'shield' : 'alert';
   return `<button class="index-card ${isProt && ok ? 'blue' : (!ok ? 'warn' : '')}" onclick="${href}">
     <div class="index-label"><span>${label}</span>${ic('chev', 15)}</div>
@@ -1159,9 +1159,7 @@ function homeRecommendations() {
 }
 function homeBlock(key) {
   if (key === 'indices') {
-    return `<div class="index-grid" style="margin-top:4px">${homeIndexCard('protection')}${homeIndexCard('device')}</div>
-      <p class="small" style="margin:10px 2px 0;line-height:1.45">Первая карточка — защита от мошенников. Вторая — порядок в настройках телефона.</p>
-      <p class="small" style="margin:8px 2px 0;line-height:1.45">Защита работает в пределах возможностей приложения и не гарантирует безопасность от всех мошенников.</p>`;
+    return `<div class="index-grid" style="margin-top:4px">${homeIndexCard('protection')}${homeIndexCard('device')}</div>`;
   }
   if (key === 'qr') {
     return `<button class="qr-cta" style="margin-top:12px" onclick="go('qr')"><span class="qr-cta-ico">${ic('qr', 22)}</span><span class="qr-cta-main"><div class="qr-cta-title">Проверить QR-код</div><div class="qr-cta-sub">Камера · проверка на телефоне</div></span>${ic('chev', 19)}</button>`;
