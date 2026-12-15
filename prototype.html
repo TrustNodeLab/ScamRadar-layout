@@ -508,30 +508,29 @@ const NAV = [
     { id: 'tutorial', num: '01', label: 'Туториал' },
     { id: 'license', num: '02', label: 'Активация лицензии' },
     { id: 'consents', num: '03', label: 'Согласия' },
-    { id: 'mode', num: '04', label: 'Режим защиты' },
-    { id: 'permissions', num: '05', label: 'Разрешения · spotlight' },
-    { id: 'autostart', num: '06', label: 'Клавиатура и автозапуск' },
-    { id: 'done', num: '07', label: 'Готово' }
+    { id: 'permissions', num: '04', label: 'Разрешения · spotlight' },
+    { id: 'autostart', num: '05', label: 'Клавиатура и автозапуск' },
+    { id: 'done', num: '06', label: 'Готово' }
   ]},
   { group: 'Основное', items: [
-    { id: 'main', num: '08', label: 'Главный' },
-    { id: 'threats', num: '09', label: 'Угрозы' },
-    { id: 'settings', num: '10', label: 'Настройки' },
-    { id: 'profile', num: '11', label: 'Профиль' }
+    { id: 'main', num: '07', label: 'Главный' },
+    { id: 'threats', num: '08', label: 'Угрозы' },
+    { id: 'settings', num: '09', label: 'Настройки' },
+    { id: 'profile', num: '10', label: 'Профиль' }
   ]},
   { group: 'Экраны и детали', items: [
-    { id: 'protection', num: '12', label: 'Защита · детали' },
-    { id: 'device', num: '13', label: 'Безопасность устройства' },
-    { id: 'qr', num: '14', label: 'Проверить QR-код' },
-    { id: 'qr-result', num: '15', label: 'Результат QR' },
-    { id: 'threat-detail', num: '16', label: 'Детали угрозы' },
-    { id: 'apps', num: '17', label: 'Приложения под защитой' },
-    { id: 'keyboard', num: '18', label: 'Защищённая клавиатура' },
-    { id: 'export', num: '19', label: 'Выписка данных' },
-    { id: 'education', num: '20', label: 'Обучение' },
-    { id: 'doc', num: '21', label: 'Документ' },
-    { id: 'about', num: '22', label: 'О приложении' },
-    { id: 'alert', num: '23', label: 'Предупреждение' }
+    { id: 'protection', num: '11', label: 'Защита · детали' },
+    { id: 'device', num: '12', label: 'Безопасность устройства' },
+    { id: 'qr', num: '13', label: 'Проверить QR-код' },
+    { id: 'qr-result', num: '14', label: 'Результат QR' },
+    { id: 'threat-detail', num: '15', label: 'Детали угрозы' },
+    { id: 'apps', num: '16', label: 'Приложения под защитой' },
+    { id: 'keyboard', num: '17', label: 'Защищённая клавиатура' },
+    { id: 'export', num: '18', label: 'Выписка данных' },
+    { id: 'education', num: '19', label: 'Обучение' },
+    { id: 'doc', num: '20', label: 'Документ' },
+    { id: 'about', num: '21', label: 'О приложении' },
+    { id: 'alert', num: '22', label: 'Предупреждение' }
   ]}
 ];
 
@@ -616,7 +615,7 @@ const DOCS = {
   ]},
   consent: { title: 'Согласие на обработку данных (152-ФЗ)', paragraphs: [
     'Я соглашаюсь на локальную обработку сообщений, изображений экрана и QR-кодов на своём устройстве для выявления признаков мошенничества.',
-    'Обработка выполняется исключительно на устройстве и не предполагает передачу данных на сервер или третьим лицам. Данные не покидают телефон: наружу уходит Ноль байт.',
+    'Обработка выполняется исключительно на устройстве и не предполагает передачу данных на сервер или третьим лицам. Данные не покидают телефон: наружу уходит Ноль байт — личные данные не отправляются с телефона.',
     'Согласие можно отозвать в любой момент, удалив все данные в разделе «Профиль».'
   ]},
   licenses: { title: 'Лицензии и сертификаты', paragraphs: [
@@ -628,14 +627,13 @@ const DOCS = {
 function meta(title, decisions, scenarios, caption) { return { title, decisions, scenarios: scenarios || [], caption: caption || '' }; }
 
 const SCREEN_META = {
-  tutorial: meta('Туториал · 5 экранов', [
-    'Сначала туториал, потом онбординг с разрешениями, затем Главный.',
+  tutorial: meta('Туториал · 3 экрана', [
+    'Короткий туториал из 3 экранов: знакомство → как работает и бережёт данные → как предупреждает и что дальше.',
     'Успокаивающий тон, без техноязыка: не пугать словами root, отладка, «доступ к данным».',
     'Маскот «Ишечка» — маленькая ИИ-помощница, которая живёт в телефоне и защищает.',
-    'Пять экранов: знакомство → как работает → данные только у вас → как предупреждает → «давайте настроим».',
-    'Туториал подходит и ЛПР, и внуку, который ставит приложение бабушке.'
+    'Работа и приватность объединены в один экран: «Ноль байт» с расшифровкой «Личные данные не отправляются с телефона».'
   ], [
-    { label: 'Начать настройку заново', sub: 'Туториал → лицензия → согласия → режим → разрешения → автозапуск', action: 'startOnboarding()' }
+    { label: 'Начать настройку заново', sub: 'Туториал → лицензия → согласия → разрешения → автозапуск', action: 'startOnboarding()' }
   ], 'Нажмите «Далее» или «Настроить защиту». В прототипе также можно прыгать по экранам слева.'),
   license: meta('Активация лицензии', [
     'Лицензия — обязательный шаг первого запуска: без ключа дальше не пускает.',
@@ -651,11 +649,6 @@ const SCREEN_META = {
   ], [
     { label: 'Отметить все пункты', sub: 'Демо-сценарий', action: 'acceptAllConsents()' }
   ], 'Попробуйте нажать «Продолжить» без галочек — кнопка заблокирована.'),
-  mode: meta('Режим защиты', [
-    'Два понятных режима: Максимум (5 щитов) и Базовый (3 щита, бережнее к батарее).',
-    'Режим можно поменять позже в Настройках.',
-    'Никаких анкет «Расскажите о себе» — лишний шаг и лишние данные.'
-  ], [], 'Выберите режим и нажмите «Продолжить».'),
   permissions: meta('Разрешения · spotlight', [
     'Тёмный затемнённый экран, нужный элемент подсвечен — человек понимает, что именно нажимает.',
     'Пять разрешений: уведомления, мониторинг экрана (accessibility), оверлей, SMS, работа в фоне (батарея).',
@@ -681,16 +674,17 @@ const SCREEN_META = {
   main: meta('Главный', [
     'Нижние вкладки: Главный / Угрозы / Настройки. Вкладки «Скан» больше нет.',
     'Справа вверху — Профиль; шестерёнку убрали.',
-    'Два понятных статуса без баллов: «Под защитой» и «Безопасность устройства» — оба кликабельны.',
+    'Два статуса без баллов: «Защита от мошенников» и «Безопасность устройства» — оба кликабельны, разница объяснена подсказкой.',
     'Кнопка «Проверить QR-код». Блок «Приложения под защитой» с тумблерами. Блок «Рекомендуем».',
-    'Проверку обычных ссылок убрали — остаётся только QR.'
+    'Проверку обычных ссылок убрали — остаётся только QR.',
+    'Прямо на Главном — честная оговорка: защита работает в пределах возможностей приложения и не гарантирует безопасность от всех мошенников.'
   ], [
     { label: 'Показать предупреждение', sub: 'Оверлей на треть экрана + push', action: 'showAlert()' },
     { label: 'Показать экран «Угрозы»', action: "go('threats')" },
     { label: 'Показать экран «Настройки»', action: "go('settings')" }
   ], 'Тумблеры, карточки статусов, QR и рекомендации работают. Порядок блоков можно менять в панели справа.'),
   threats: meta('Угрозы', [
-    'Сверху строка «Передано наружу: Ноль байт» — данные не покидают устройство.',
+    'Сверху строка «Передано наружу: Ноль байт» и расшифровка «Личные данные не отправляются с телефона».',
     'Простой список: без фильтров, без цветовых градаций severity и без цветных бейджей.',
     'Пустое состояние «Угроз не обнаружено».',
     'Детали угрозы — простой текст: что случилось, источник, время и что делать.'
@@ -700,7 +694,7 @@ const SCREEN_META = {
   ], 'В прототипе список без фильтров и без цвета — как просили на созвоне.'),
   settings: meta('Настройки', [
     'Бывшие «Опции» переименованы в «Настройки». Всё настраиваемое — здесь.',
-    'Режим защиты и порог обнаружения спрятаны в свёрнутый блок «Дополнительно для опытных».',
+    'Сложные параметры спрятаны в свёрнутый блок «Дополнительно для опытных» — там только порог обнаружения. Режимов «Базовый/Максимум» больше нет: все каналы обязательны.',
     'Порог обнаружения: только 3 положения — Низкий / Средний / Высокий. Непрерывный слайдер убрали.',
     'Защищённая клавиатура + тумблер «Предупреждать о вводе карты и кодов» (включается автоматически).',
     'Тумблер RASP/шифрования убран: шифрование и самозащита всегда включены. Анкеты нет.',
@@ -710,7 +704,7 @@ const SCREEN_META = {
   ], 'Покрутите переключатели каналов — статус защиты на Главном обновится.'),
   profile: meta('Профиль', [
     '«Мы о вас не знаем»: приложение не собирает и не передаёт данные, всё на устройстве.',
-    'Плашка «Передано наружу: Ноль байт».',
+    'Плашка «Передано наружу: Ноль байт» с расшифровкой «Личные данные не отправляются с телефона».',
     'Лицензия: статус, партнёр, срок, смена ключа.',
     'Документы: соглашение, политика, согласие 152-ФЗ.',
     '«О приложении»: версия, шифрование, логи 24 ч, правообладатель.',
@@ -768,10 +762,10 @@ const SCREEN_META = {
   ], 'Обычный текст без пугающих ярлыков.'),
   apps: meta('Приложения под защитой', [
     'По умолчанию: Max первым, Gmail, Яндекс.Почта, Telegram, WhatsApp, VK, системные SMS, браузеры, Госуслуги.',
-    'Банки (Сбер, ВТБ, Тинькофф, Альфа, Яндекс ID) — особо чувствительны: содержимое не читается.',
-    'При попытке отключить банк — дополнительное подтверждение «Вы точно уверены?».',
-    'Полный список с тумблерами; на Главном — короткий список + «Все приложения».'
-  ], [], 'Попробуйте выключить «Сбербанк Онлайн» — появится дополнительное подтверждение.'),
+    'Банки (Сбер, ВТБ, Тинькофф, Альфа, Яндекс ID) защищены всегда — отключить нельзя, переключателя у них нет.',
+    'Остальные приложения отключаются только после подтверждения — случайно важную защиту не выключить.',
+    'Полный список; на Главном — короткий список + «Все приложения».'
+  ], [], 'Попробуйте переключить Telegram — появится подтверждение. Банки отключить нельзя.'),
   keyboard: meta('Защищённая клавиатура', [
     'Настройка через системные настройки, как обычная клавиатура.',
     'Тумблер «Предупреждать о вводе карты и кодов» включается автоматически вместе с клавиатурой.',
@@ -790,12 +784,12 @@ const SCREEN_META = {
   ], [], 'Три простых правила, которые можно показать бабушке.'),
   doc: meta('Документ', [
     'Пользовательское соглашение, политика конфиденциальности и согласие 152-ФЗ.',
-    'Открываются из согласий в онбординге и из Профиля.'
+    'Открываются из согласий в онбординге и из Профиля. В согласии «Ноль байт» расшифрован простыми словами.'
   ], [], 'Демо-текст для прототипа; структура и заголовки — настоящие.'),
   about: meta('О приложении', [
     'Версия, правообладатель, лицензии и сертификаты.',
     'Шифрование и самозащита всегда включены — это не настройка.',
-    'Логи удаляются через 24 часа; наружу уходит Ноль байт.'
+    'Логи удаляются через 24 часа; наружу уходит Ноль байт — личные данные не отправляются с телефона.'
   ], [], 'Здесь рассказано про всегда включённые шифрование и самозащиту.'),
   alert: meta('Предупреждение · оверлей + push', [
     'Панель на нижнюю треть экрана — не полноэкранный scrim.',
@@ -825,7 +819,7 @@ function makeFreshState() {
     licenseCtx: 'onboarding', licenseInput: 'SN-7K4P-9M2X-DEMO', licenseChecked: false, licenseActive: true,
     licenseKey: 'SN-7K4P-9M2X-DEMO', licensePartner: 'Демо', licenseUntil: '31.01.2027', licenseError: '',
     consents: { terms: true, privacy: true, local: true },
-    mode: 'max', permissionStep: 0, autoStage: 'idle', autoCount: 3,
+    permissionStep: 0, autoStage: 'idle', autoCount: 3,
     channels: { screen: true, overlay: true, notifications: true, sms: true, background: true }, autostart: true,
     threshold: 'medium', elderly: false,
     apps: Object.fromEntries(APPS.map(a => [a.id, true])),
@@ -881,7 +875,7 @@ const CHANNEL_DEFS = [
 ];
 const THRESHOLD_LABELS = { low: 'Низкий', medium: 'Средний', high: 'Высокий' };
 const THRESHOLD_HELP = { low: 'Реже беспокоит, но может пропустить подозрительное.', medium: 'Рекомендуем: баланс между точностью и спокойствием.', high: 'Строже реагирует, может чаще предупреждать.' };
-const HOME_ORDER_LABELS = { indices: 'Индексы защиты', qr: 'Проверить QR-код', apps: 'Приложения под защитой', recommend: 'Рекомендуем' };
+const HOME_ORDER_LABELS = { indices: 'Статусы защиты', qr: 'Проверить QR-код', apps: 'Приложения под защитой', recommend: 'Рекомендуем' };
 function statusbar() {
   return `<div class="statusbar"><span>9:41</span><span class="sb-right">
     <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 11v-3M5 11V7M9 11V4M13 11V1"/></svg>
@@ -898,12 +892,15 @@ function bottomNav(active) {
   return `<nav class="bottom-nav">${tabs.map(([id, icon, label]) => `<button class="nav-tab ${active === id ? 'active' : ''}" onclick="go('${id}')"><span class="nav-ico">${ic(icon, 21)}</span><span>${label}</span></button>`).join('')}</nav>`;
 }
 function obHeader(stepNum, backAction) {
-  const bars = [0, 1, 2, 3, 4].map(i => `<i class="${i < stepNum ? 'on' : ''}"></i>`).join('');
-  return `<div class="ob-head">${backAction ? `<button class="icon-btn plain" aria-label="Назад" onclick="${backAction}">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars blue">${bars}</div><span class="ob-step">${stepNum} из 5</span></div>`;
+  const bars = [0, 1, 2, 3].map(i => `<i class="${i < stepNum ? 'on' : ''}"></i>`).join('');
+  return `<div class="ob-head">${backAction ? `<button class="icon-btn plain" aria-label="Назад" onclick="${backAction}">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars blue">${bars}</div><span class="ob-step">${stepNum} из 4</span></div>`;
 }
 function appRow(a) {
   const on = !!state.apps[a.id];
-  return `<div class="row"><span class="app-ava ${a.bank ? 'bank' : ''}">${esc(a.letter)}</span><span class="row-main"><span class="row-title">${esc(a.name)}</span>${a.bank ? '<div class="row-sub">Банк · без чтения содержимого</div>' : ''}</span>${sw(on, `toggleApp('${a.id}')`, a.name)}</div>`;
+  const right = a.bank
+    ? `<span class="row-end" style="display:inline-flex;align-items:center;gap:5px;color:var(--green);font-weight:750;font-size:11.5px;white-space:nowrap">${ic('lock', 14)}Всегда</span>`
+    : sw(on, `toggleApp('${a.id}')`, a.name);
+  return `<div class="row"><span class="app-ava ${a.bank ? 'bank' : ''}">${esc(a.letter)}</span><span class="row-main"><span class="row-title">${esc(a.name)}</span>${a.bank ? '<div class="row-sub">Банк · всегда под защитой, отключить нельзя</div>' : ''}</span>${right}</div>`;
 }
 let qrCache = null;
 function qrSvg() {
@@ -932,7 +929,7 @@ function qrSvg() {
 
 /* ---------- TUTORIAL ---------- */
 function renderTutorial() {
-  const step = Math.max(0, Math.min(4, state.tutorialStep));
+  const step = Math.max(0, Math.min(2, state.tutorialStep));
   const steps = [
     {
       eyebrow: 'Знакомьтесь', h1: 'Привет! Я Ишечка',
@@ -940,53 +937,42 @@ function renderTutorial() {
       visual: `<div class="tut-visual"><div class="halo"></div><img class="mascot" src="logo.png" alt="Ишечка"></div>`
     },
     {
-      eyebrow: 'Как я работаю', h1: 'Смотрю, что происходит',
-      lead: 'Я проверяю сообщения, экран и QR-коды прямо на телефоне. Если что-то выглядит подозрительно — подсвечиваю и говорю простыми словами.',
-      visual: `<div class="tut-visual"><div class="halo"></div><img class="mascot sm" src="logo.png" alt="Ишечка">
-        <div class="float-card fc-1"><span class="fc-ico">${ic('message', 15)}</span><span>Проверяю сообщения<small>прямо на телефоне</small></span></div>
-        <div class="float-card fc-2"><span class="fc-ico">${ic('eye', 15)}</span><span>Смотрю на экран<small>только с вашего разрешения</small></span></div></div>`
-    },
-    {
-      eyebrow: 'Приватность', h1: 'Ваши данные — только ваши',
-      lead: 'Всё зашифровано и хранится на этом телефоне. Я ничего не отправляю в интернет — наружу уходит Ноль байт.',
+      eyebrow: 'Как я работаю и берегу данные', h1: 'Помогаю и не читаю лишнего',
+      lead: 'Я проверяю сообщения, экран и QR-коды прямо на телефоне. Всё зашифровано и остаётся у вас: личные данные не отправляются с телефона — наружу уходит Ноль байт.',
       visual: `<div class="tut-visual"><div class="halo" style="width:270px;height:270px"></div><div class="data-card">
         <div class="data-card-head">${ic('lock', 15)} Данные под замком</div>
-        <div class="data-line">${ic('check', 16)} Шифрование включено</div>
-        <div class="data-line">${ic('check', 16)} Хранятся только на телефоне</div>
+        <div class="data-line">${ic('check', 16)} Проверяю сообщения и экран на телефоне</div>
+        <div class="data-line">${ic('check', 16)} Всё зашифровано</div>
+        <div class="data-line">${ic('check', 16)} Личные данные не отправляются с телефона</div>
         <div class="data-line">${ic('check', 16)} Передано наружу: Ноль байт</div>
       </div></div>`
     },
     {
-      eyebrow: 'Как я предупреждаю', h1: 'Спокойно и понятно',
-      lead: 'Если вам пишет мошенник, я покажу красную панель и пришлю уведомление. Никаких сложных слов — только что случилось и что делать.',
+      eyebrow: 'Если пишет мошенник', h1: 'Я предупрежу и подскажу',
+      lead: 'Покажу красную панель и пришлю уведомление — что случилось и что делать. Осталось включить несколько разрешений: нажмите «Разрешить» — и дальше можно обо мне забыть.',
       visual: `<div class="tut-visual"><div class="halo" style="width:270px;height:270px"></div><div class="warn-preview">
         <div class="wp-top"><span class="wp-ico">${ic('alarm', 20)}</span><div><div class="wp-title">Вам пишет мошенник</div><div class="wp-sub">Скам-Радар · сейчас</div></div></div>
-        <div class="wp-body">В сообщении просят код из SMS. Никому его не сообщайте — даже если пишут от имени банка.</div>
-        <div class="wp-btn">Понятно</div>
+        <div class="wp-body"><b>Что случилось:</b> в SMS просят код из банка.<br><b>Что делать:</b> никому не сообщайте код.</div>
+        <div class="wp-btn">Я вас услышал</div>
       </div></div>`
-    },
-    {
-      eyebrow: 'Почти готово', h1: 'Давайте всё настроим',
-      lead: 'Осталось включить несколько разрешений. Нажмите «Разрешить» — и дальше можно обо мне забыть. Я всё сделаю сама.',
-      visual: `<div class="tut-visual"><div class="halo"></div><img class="mascot sm" src="logo.png" alt="Ишечка"></div>`
     }
   ];
   const s = steps[step];
-  const bars = [0, 1, 2, 3, 4].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+  const bars = [0, 1, 2].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
   return `<div class="tut-wrap">
-    <div class="tut-head">${step > 0 ? `<button class="icon-btn plain" aria-label="Назад" onclick="tutorialPrev()">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars">${bars}</div><span class="ob-step">${step + 1} из 5</span></div>
+    <div class="tut-head">${step > 0 ? `<button class="icon-btn plain" aria-label="Назад" onclick="tutorialPrev()">${ic('back', 21)}</button>` : '<span style="width:34px;flex:none"></span>'}<div class="progress-bars">${bars}</div><span class="ob-step">${step + 1} из 3</span></div>
     <div class="tut-scroll">
       ${s.visual}
       <div class="tut-copy"><div class="eyebrow">${s.eyebrow}</div><h1 class="app-h1" style="margin-top:8px">${s.h1}</h1><p class="lead">${s.lead}</p></div>
     </div>
     <div class="tut-footer">
-      ${step < 4 ? `<button class="btn btn-primary" onclick="tutorialNext()">Далее</button>` : `<button class="btn btn-primary" onclick="startOnboarding()">Настроить защиту</button>`}
-      <div class="tut-footnote">Данные не покидают устройство · Ноль байт наружу</div>
+      ${step < 2 ? `<button class="btn btn-primary" onclick="tutorialNext()">Далее</button>` : `<button class="btn btn-primary" onclick="startOnboarding()">Настроить защиту</button>`}
+      <div class="tut-footnote">Личные данные не отправляются с телефона · Ноль байт наружу</div>
     </div>
   </div>`;
 }
 
-/* ---------- ONBOARDING ---------- */
+
 function renderLicense() {
   const isChange = state.licenseChange;
   const header = isChange
@@ -1004,7 +990,7 @@ function renderLicense() {
   const content = `${header}
     <div class="ob-scroll">
       ${top}
-      <div class="eyebrow">${isChange ? 'Лицензия' : 'Шаг 1 из 5'}</div>
+      <div class="eyebrow">${isChange ? 'Лицензия' : 'Шаг 1 из 4'}</div>
       <h1 class="app-h1" style="margin-top:8px">Код лицензии</h1>
       <p class="lead">${isChange ? 'Введите новый код лицензии. Его дают там, где вы оформляли защиту: в банке, страховой компании или у продавца приложения.' : 'Код лицензии дают там, где вы оформляли защиту: в банке, страховой компании или у продавца приложения. Если кода нет — позвоните туда, где вам его обещали.'}</p>
       <div style="margin-top:22px">
@@ -1026,7 +1012,7 @@ function renderConsents() {
   const all = state.consents.terms && state.consents.privacy && state.consents.local;
   return `<div class="ob-wrap">${obHeader(2, "go('license')")}
     <div class="ob-scroll">
-      <div class="eyebrow">Шаг 2 из 5</div>
+      <div class="eyebrow">Шаг 2 из 4</div>
       <h1 class="app-h1" style="margin-top:8px">Важные договорённости</h1>
       <p class="lead">Отметьте все пункты — без этого мы не сможем продолжить.</p>
       <div style="margin-top:20px">
@@ -1035,37 +1021,12 @@ function renderConsents() {
           <span class="row-main"><span class="check-title">${d.title}</span><div class="check-sub">${d.sub}</div><button class="link-btn" style="margin-top:7px;font-size:12px" onclick="event.stopPropagation();openDoc('${d.doc}','consents')">Открыть</button></span>
         </div>`).join('')}
       </div>
-      <div class="qr-hint" style="margin-top:16px">${ic('lock', 16)}<span>Анализ идёт только на устройстве. Наружу уходит Ноль байт.</span></div>
+      <div class="qr-hint" style="margin-top:16px">${ic('lock', 16)}<span>Анализ идёт только на устройстве. Наружу уходит Ноль байт — личные данные не отправляются с телефона.</span></div>
     </div>
-    <div class="ob-footer"><button class="btn btn-primary" ${all ? '' : 'disabled'} onclick="go('mode')">Продолжить</button></div>
+    <div class="ob-footer"><button class="btn btn-primary" ${all ? '' : 'disabled'} onclick="go('permissions')">Продолжить</button></div>
   </div>`;
 }
-function renderMode() {
-  const shieldIcons = n => Array.from({ length: n }).map(() => ic('shield', 17)).join('');
-  return `<div class="ob-wrap">${obHeader(3, "go('consents')")}
-    <div class="ob-scroll">
-      <div class="eyebrow">Шаг 3 из 5</div>
-      <h1 class="app-h1" style="margin-top:8px">Выберите режим защиты</h1>
-      <p class="lead">Потом его можно поменять в настройках.</p>
-      <div style="margin-top:20px">
-        <button class="choice-card ${state.mode === 'max' ? 'selected' : ''}" onclick="setMode('max')">
-          <span class="radio"></span>
-          <span class="row-main"><span class="choice-title">Максимум <span class="choice-chip">Рекомендуем</span></span>
-            <div class="choice-sub">5 щитов · полная защита. Проверяет экран, SMS, уведомления, оверлей и работу в фоне. Чуть больше расходует батарею.</div>
-            <div class="shield-row">${shieldIcons(5)}</div></span>
-        </button>
-        <button class="choice-card ${state.mode === 'basic' ? 'selected' : ''}" onclick="setMode('basic')">
-          <span class="radio"></span>
-          <span class="row-main"><span class="choice-title">Базовый</span>
-            <div class="choice-sub">3 щита · бережнее к батарее. Главные каналы защиты — если телефон должен работать дольше без подзарядки.</div>
-            <div class="shield-row">${shieldIcons(3)}</div></span>
-        </button>
-      </div>
-      <div class="helper-card" style="margin-top:16px">Режим можно изменить в любой момент в «Настройках».</div>
-    </div>
-    <div class="ob-footer"><button class="btn btn-primary" onclick="go('permissions')">Продолжить</button></div>
-  </div>`;
-}
+
 function renderPermissions() {
   const idx = Math.max(0, Math.min(PERMS.length - 1, state.permissionStep));
   const p = PERMS[idx];
@@ -1097,7 +1058,7 @@ function renderPermissions() {
   }
   return `<div class="screen-body flush"><div class="spot-screen">${bg}
     <div class="spot-tip">
-      <div class="spot-tip-top"><span class="spot-count">Шаг 4 из 5 · Разрешение ${idx + 1} из ${PERMS.length}</span>${ic('shield', 18)}</div>
+      <div class="spot-tip-top"><span class="spot-count">Шаг 3 из 4 · Разрешение ${idx + 1} из ${PERMS.length}</span>${ic('shield', 18)}</div>
       <h2>${esc(p.tipTitle)}</h2><p>${esc(p.tipText)}</p>
       <button class="btn btn-primary" onclick="grantPermission()">${esc(p.btn)}</button>
     </div>
@@ -1108,19 +1069,16 @@ function renderAutostart() {
   const done = state.autoStage === 'done';
   const waiting = state.autoStage === 'waiting';
   let autoAction = '';
-  if (state.autoStage === 'idle') {
-    autoAction = `<button class="btn btn-primary btn-sm" style="width:100%" onclick="startAutostart()">Включить автозапуск</button>`;
-  } else if (waiting) {
+  if (waiting) {
     const pct = Math.round(((3 - state.autoCount) / 3) * 100);
     autoAction = `<div class="auto-progress"><i id="autoBar" style="width:${pct}%"></i></div>
-      <div class="auto-status">${ic('refresh', 15)}<span>Проверяем настройки… <span id="autoCount">${state.autoCount}</span> с</span></div>
-      <button class="btn btn-secondary btn-sm" id="autoBtn" style="width:100%" disabled>Пока не подтверждён</button>`;
+      <div class="auto-status">${ic('refresh', 15)}<span>Проверяем настройки… <span id="autoCount">${state.autoCount}</span> с</span></div>`;
   } else {
-    autoAction = `<div class="auto-status" style="color:var(--green)">${ic('check', 16)}<span>Автозапуск подтверждён</span></div>`;
+    autoAction = `<div class="auto-status" style="color:${done ? 'var(--green)' : 'var(--muted)'}">${ic(done ? 'check' : 'shield', 16)}<span>${done ? 'Автозапуск подтверждён' : 'Обязательно для использования'}</span></div>`;
   }
-  return `<div class="ob-wrap">${obHeader(5, null)}
+  return `<div class="ob-wrap">${obHeader(4, null)}
     <div class="ob-scroll">
-      <div class="eyebrow">Шаг 5 из 5</div>
+      <div class="eyebrow">Шаг 4 из 4</div>
       <h1 class="app-h1" style="margin-top:8px">Последние две настройки</h1>
       <p class="lead">Клавиатура — по желанию. Автозапуск — обязателен для использования: без него защита не запустится после перезагрузки телефона.</p>
       <div class="status-hero ${k.connected ? '' : 'off'}" style="margin-top:18px">
@@ -1128,7 +1086,7 @@ function renderAutostart() {
         <div class="row-main">
           <h2>Защищённая клавиатура</h2>
           <p>${k.connected ? 'Подключена. Предупреждения о вводе карты и кодов включены.' : 'Необязательно. Предупредит, если вы вводите карту или код на подозрительном сайте.'}</p>
-          ${!k.connected ? `<div style="margin-top:12px"><button class="btn btn-primary btn-sm" style="width:100%" onclick="openKeyboardSheet()">Подключить клавиатуру</button></div>` : ''}
+          <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span class="small">${k.connected ? 'Клавиатура подключена' : 'Подключить клавиатуру'}</span>${sw(k.connected, "toggleOnboardKeyboard()", "Защищённая клавиатура")}</div>
         </div>
       </div>
       <div class="status-hero ${done ? '' : 'off'}" style="margin-top:12px">
@@ -1137,6 +1095,7 @@ function renderAutostart() {
           <h2>Автозапуск</h2>
           <p>${done ? 'Подтверждён. Защита запустится сама после перезагрузки.' : 'Обязательно для использования. Без него защита выключится после перезагрузки телефона.'}</p>
           ${autoAction ? `<div style="margin-top:12px">${autoAction}</div>` : ''}
+          <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span class="small">${done ? 'Включён' : 'Выключен'}</span>${sw(done, "toggleOnboardAutostart()", "Автозапуск")}</div>
         </div>
       </div>
       <div class="helper-card" style="margin-top:12px">Клавиатуру можно подключить позже в «Настройках». Без автозапуска приложением пользоваться нельзя — кнопки «пропустить» нет.</div>
@@ -1157,6 +1116,7 @@ function renderDone() {
         <div class="done-line">${ic('check', 18)} Автозапуск подтверждён</div>
         <div class="done-line">${ic('check', 18)} Данные остаются на телефоне</div>
       </div>
+      <p class="small" style="margin:14px 0 0;text-align:center;line-height:1.45">Защита работает в пределах возможностей приложения и не гарантирует безопасность от всех мошенников.</p>
     </div>
     <div class="ob-footer"><button class="btn btn-primary" onclick="finishOnboarding()">На главный</button></div>
   </div>`;
@@ -1168,12 +1128,12 @@ function homeIndexCard(kind) {
   const value = isProt ? protIndex() : devIndex();
   const ok = value === 100;
   const href = isProt ? "go('protection')" : "go('device')";
-  const label = isProt ? 'Защита' : 'Безопасность устройства';
+  const label = isProt ? 'Защита от мошенников' : 'Безопасность устройства';
   const status = isProt ? (ok ? 'Под защитой' : 'Защита неполная') : (ok ? 'Телефон в порядке' : 'Есть замечания');
   const wc = warnChecks().length;
   const sub = isProt
-    ? (ok ? 'Все каналы работают' : 'Нужно включить защиту')
-    : (ok ? 'Все проверки пройдены' : `${wc} ${plural(wc, 'замечание', 'замечания', 'замечаний')}`);
+    ? (ok ? 'Следит за экраном и SMS' : 'Нужно включить защиту')
+    : (ok ? 'Настройки телефона в порядке' : `${wc} ${plural(wc, 'замечание', 'замечания', 'замечаний')} в настройках`);
   const icon = ok ? 'shield' : 'alert';
   return `<button class="index-card ${isProt && ok ? 'blue' : (!ok ? 'warn' : '')}" onclick="${href}">
     <div class="index-label"><span>${label}</span>${ic('chev', 15)}</div>
@@ -1199,7 +1159,9 @@ function homeRecommendations() {
 }
 function homeBlock(key) {
   if (key === 'indices') {
-    return `<div class="index-grid" style="margin-top:4px">${homeIndexCard('protection')}${homeIndexCard('device')}</div>`;
+    return `<div class="index-grid" style="margin-top:4px">${homeIndexCard('protection')}${homeIndexCard('device')}</div>
+      <p class="small" style="margin:10px 2px 0;line-height:1.45">Первая карточка — защита от мошенников. Вторая — порядок в настройках телефона.</p>
+      <p class="small" style="margin:8px 2px 0;line-height:1.45">Защита работает в пределах возможностей приложения и не гарантирует безопасность от всех мошенников.</p>`;
   }
   if (key === 'qr') {
     return `<button class="qr-cta" style="margin-top:12px" onclick="go('qr')"><span class="qr-cta-ico">${ic('qr', 22)}</span><span class="qr-cta-main"><div class="qr-cta-title">Проверить QR-код</div><div class="qr-cta-sub">Камера · проверка на телефоне</div></span>${ic('chev', 19)}</button>`;
@@ -1243,10 +1205,10 @@ function renderProtection() {
           <div class="hero-sub">${ok ? 'Все каналы защиты включены и работают.' : 'Часть каналов выключена — защита работает не полностью.'}</div></div>
         <div class="hero-ring">${ic(ok ? 'shield' : 'alert', 28)}</div>
       </div>
-      <div class="section-head"><h2>Каналы защиты</h2><span class="plain-count">${state.mode === 'max' ? 'Режим Максимум · 5 щитов' : 'Режим Базовый · 3 щита'}</span></div>
+      <div class="section-head"><h2>Каналы защиты</h2><span class="plain-count">Все обязательны</span></div>
       <div class="list-card">${rows}${autoRow}</div>
       <div class="section-head"><h2>Что это значит</h2></div>
-      <div class="card-soft note-card">Здесь видно, какие каналы защиты включены. Если что-то выключено — я не смогу предупредить вас вовремя. Наше дело предупредить, а не обещать 100% защиты.</div>
+      <div class="card-soft note-card">Здесь видно, какие каналы защиты включены. Если что-то выключено — я не смогу предупредить вас вовремя. Защита работает в пределах возможностей приложения и не гарантирует безопасность от всех мошенников.</div>
     </div>`;
 }
 function renderDevice() {
@@ -1335,7 +1297,7 @@ function renderThreats() {
   }
   return `${topbar('Угрозы', { profile: true })}
     <div class="screen-body">
-      <div class="privacy-strip"><span class="ps-ico">${ic('lock', 18)}</span><div><div class="ps-title">Передано наружу: Ноль байт</div><div class="ps-sub">Всё остаётся на этом телефоне</div></div></div>
+      <div class="privacy-strip"><span class="ps-ico">${ic('lock', 18)}</span><div><div class="ps-title">Передано наружу: Ноль байт</div><div class="ps-sub">Личные данные не отправляются с телефона</div></div></div>
       ${content}
     </div>
     ${bottomNav('threats')}`;
@@ -1364,7 +1326,7 @@ function renderApps() {
   }).join('');
   return `${topbar('Приложения под защитой', { detail: true, back: "go('settings')" })}
     <div class="screen-body">
-      <p class="lead" style="margin-top:0">Я проверяю сообщения в этих приложениях. В банках — только предупреждаю, содержимое не читаю.</p>
+      <p class="lead" style="margin-top:0">Я проверяю сообщения в этих приложениях. Банки защищены всегда — отключить их нельзя. Остальные приложения выключаются только после подтверждения, чтобы случайно не лишиться защиты.</p>
       <div class="badge-neutral" style="margin-top:12px">${enabledAppsCount()} из ${APPS.length} под защитой</div>
       ${groups}
     </div>`;
@@ -1372,7 +1334,6 @@ function renderApps() {
 
 /* ---------- SETTINGS ---------- */
 function renderSettings() {
-  const modeHelp = state.mode === 'max' ? 'Максимум проверяет больше каналов и чуть сильнее расходует батарею.' : 'Базовый использует главные каналы и бережнее к батарее.';
   const channelRows = CHANNEL_DEFS.map(c => {
     const on = !!state.channels[c.key];
     return `<div class="row"><span class="row-icon ${on ? '' : 'red'}">${ic(c.icon, 19)}</span>
@@ -1412,14 +1373,6 @@ function renderSettings() {
       <details class="advanced">
         <summary>Дополнительно для опытных</summary>
         <div class="settings-pad">
-          <div class="settings-label">Режим защиты <span class="small">${state.mode === 'max' ? '5 щитов' : '3 щита'}</span></div>
-          <div class="segmented">
-            <button class="seg-btn ${state.mode === 'max' ? 'active' : ''}" onclick="setMode('max')">Максимум<small>5 щитов</small></button>
-            <button class="seg-btn ${state.mode === 'basic' ? 'active' : ''}" onclick="setMode('basic')">Базовый<small>3 щита</small></button>
-          </div>
-          <div class="field-help">${modeHelp}</div>
-        </div>
-        <div class="settings-pad">
           <div class="settings-label">Порог обнаружения <span class="small">${THRESHOLD_LABELS[state.threshold]}</span></div>
           <div class="segmented">
             ${['low', 'medium', 'high'].map(k => `<button class="seg-btn ${state.threshold === k ? 'active' : ''}" onclick="setThreshold('${k}')">${THRESHOLD_LABELS[k]}</button>`).join('')}
@@ -1453,6 +1406,7 @@ function renderProfile() {
           <h1>Мы о вас не знаем</h1>
           <p>Скам-Радар не собирает личные данные и ничего не отправляет в интернет. Всё, что я замечаю, остаётся на этом телефоне.</p>
           <div class="zero-pill"><i class="dot"></i>Передано наружу: Ноль байт</div>
+          <div class="small" style="margin-top:8px;color:var(--muted);line-height:1.4">Личные данные не отправляются с телефона</div>
         </div>
         <img src="logo.png" alt="Ишечка">
       </div>
@@ -1472,7 +1426,7 @@ function renderProfile() {
       </div>
       <div class="section-head"><h2>О приложении</h2></div>
       <div class="list-card">
-        <button class="row click" onclick="go('about')"><span class="row-icon">${ic('info', 19)}</span><span class="row-main"><span class="row-title">О приложении</span><div class="row-sub">Версия 1.3.0 · шифрование · Ноль байт</div></span><span class="row-end">${ic('chev', 17)}</span></button>
+        <button class="row click" onclick="go('about')"><span class="row-icon">${ic('info', 19)}</span><span class="row-main"><span class="row-title">О приложении</span><div class="row-sub">Версия 1.3.0 · личные данные не отправляются</div></span><span class="row-end">${ic('chev', 17)}</span></button>
       </div>
       <button class="delete-link" onclick="askReset()"><span>Удалить данные и сбросить приложение</span>${ic('trash', 16)}</button>
       <p class="small" style="margin:2px 2px 0">Полное удаление без возможности восстановления. Приложение вернётся к экрану активации.</p>
@@ -1488,7 +1442,7 @@ function renderExport() {
         <div class="row"><span class="row-main"><span class="row-title">Событий</span></span><span class="row-end" style="color:var(--ink);font-weight:750">4</span></div>
         <div class="row"><span class="row-main"><span class="row-title">Угроз</span></span><span class="row-end" style="color:var(--ink);font-weight:750">${state.threatsEmpty ? 0 : state.threats.length}</span></div>
         <div class="row"><span class="row-main"><span class="row-title">Приложений под защитой</span></span><span class="row-end" style="color:var(--ink);font-weight:750">${enabledAppsCount()}</span></div>
-        <div class="row"><span class="row-main"><span class="row-title">Передано наружу</span></span><span class="row-end">${statusOk('Ноль байт')}</span></div>
+        <div class="row"><span class="row-main"><span class="row-title">Передано наружу</span><div class="row-sub">Личные данные не отправляются с телефона</div></span><span class="row-end">${statusOk('Ноль байт')}</span></div>
       </div>
       <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveExport()">${ic('download', 18)}<span>Сохранить выписку на устройство</span></button></div>
       ${state.exportSaved ? `<div class="license-status"><span class="row-icon blue">${ic('check', 19)}</span><div class="row-main"><div class="row-title">Выписка сохранена</div><div class="row-sub">Файл лежит на устройстве. Ничего не отправлено в интернет.</div></div></div>` : ''}
@@ -1532,7 +1486,7 @@ function renderAbout() {
         <div class="row"><span class="row-icon blue">${ic('lock', 19)}</span><span class="row-main"><span class="row-title">Шифрование данных</span><div class="row-sub">Всегда включено, это не настройка</div></span><span class="row-end">${statusOk('всегда')}</span></div>
         <div class="row"><span class="row-icon blue">${ic('shield', 19)}</span><span class="row-main"><span class="row-title">Самозащита приложения</span><div class="row-sub">Всегда включена, её нельзя выключить</div></span><span class="row-end">${statusOk('всегда')}</span></div>
         <div class="row"><span class="row-icon">${ic('clock', 19)}</span><span class="row-main"><span class="row-title">Логи</span><div class="row-sub">Удаляются через 24 часа</div></span></div>
-        <div class="row"><span class="row-icon">${ic('lock', 19)}</span><span class="row-main"><span class="row-title">Передано наружу</span><div class="row-sub">Данные не покидают устройство</div></span><span class="row-end" style="color:var(--green);font-weight:750">Ноль байт</span></div>
+        <div class="row"><span class="row-icon">${ic('lock', 19)}</span><span class="row-main"><span class="row-title">Передано наружу</span><div class="row-sub">Личные данные не отправляются с телефона</div></span><span class="row-end" style="color:var(--green);font-weight:750">Ноль байт</span></div>
         <div class="row"><span class="row-icon">${ic('user', 19)}</span><span class="row-main"><span class="row-title">Правообладатель</span><div class="row-sub">Скам-Радар · 2026</div></span></div>
         <button class="row click" onclick="openDoc('licenses','about')"><span class="row-icon">${ic('file', 19)}</span><span class="row-main"><span class="row-title">Лицензии и сертификаты</span><div class="row-sub">Компоненты с открытым кодом</div></span><span class="row-end">${ic('chev', 17)}</span></button>
       </div>
@@ -1578,12 +1532,12 @@ function renderOverlayHtml() {
 function renderModalHtml() {
   const m = state.modal;
   if (!m) return '';
-  if (m.type === 'bank') {
+  if (m.type === 'appOff') {
     const a = appById(m.appId);
     return `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="sheet">
-      <h3>Отключить защиту банка?</h3>
-      <p>Вы точно уверены, что не хотите проверять «${esc(a ? a.name : 'банк')}»? Мошенники часто представляются банком — без защиты я не смогу предупредить вас в этом приложении.</p>
-      <div class="sheet-actions"><button class="btn btn-primary" onclick="closeModal()">Оставить защиту</button><button class="btn btn-secondary" style="color:var(--red)" onclick="confirmBankOff('${m.appId}')">Всё равно отключить</button></div>
+      <h3>Отключить защиту приложения?</h3>
+      <p>Вы уверены, что хотите отключить «${esc(a ? a.name : 'приложение')}»? Я перестану проверять его сообщения, и предупреждение может не прийти.</p>
+      <div class="sheet-actions"><button class="btn btn-primary" onclick="closeModal()">Оставить защиту</button><button class="btn btn-secondary" style="color:var(--red)" onclick="confirmAppOff('${m.appId}')">Всё равно отключить</button></div>
     </div></div>`;
   }
   if (m.type === 'reset') {
@@ -1623,7 +1577,6 @@ function screenHtml() {
     case 'tutorial': return renderTutorial();
     case 'license': return renderLicense();
     case 'consents': return renderConsents();
-    case 'mode': return renderMode();
     case 'permissions': return renderPermissions();
     case 'autostart': return renderAutostart();
     case 'done': return renderDone();
@@ -1730,7 +1683,7 @@ function go(id) {
 }
 function navTo(id) {
   if (id === 'alert') { showAlert(); return; }
-  const ONBOARDING_PREVIEW = ['tutorial', 'license', 'consents', 'mode', 'permissions', 'autostart', 'done'];
+  const ONBOARDING_PREVIEW = ['tutorial', 'license', 'consents', 'permissions', 'autostart', 'done'];
   if (!ONBOARDING_PREVIEW.includes(id) && !state.autostart) { state.autostart = true; state.autoStage = 'done'; }
   if (id === 'license') {
     state.licenseChange = false; state.licenseChecked = false; state.licenseError = '';
@@ -1764,7 +1717,7 @@ function openDoc(type, from) {
 
 /* --- Tutorial & onboarding --- */
 function tutorialNext() {
-  if (state.tutorialStep < 4) { state.tutorialStep++; renderAll(false); }
+  if (state.tutorialStep < 2) { state.tutorialStep++; renderAll(false); }
 }
 function tutorialPrev() {
   if (state.tutorialStep > 0) { state.tutorialStep--; renderAll(false); }
@@ -1775,7 +1728,6 @@ function startOnboarding() {
   state.licenseChange = false; state.licenseChecked = false; state.licenseError = '';
   state.licenseInput = 'SN-7K4P-9M2X-DEMO';
   state.consents = { terms: false, privacy: false, local: false };
-  state.mode = 'max';
   state.permissionStep = 0;
   state.keyboard = { connected: false, guard: false };
   state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false;
@@ -1825,11 +1777,6 @@ function acceptAllConsents() {
   state.consents = { terms: true, privacy: true, local: true };
   renderAll(true);
 }
-function setMode(m) {
-  state.mode = m;
-  renderAll(true);
-  if (state.screen === 'settings') toast(m === 'max' ? 'Режим «Максимум»: 5 щитов' : 'Режим «Базовый»: 3 щита');
-}
 function grantPermission() {
   if (state.permissionStep < PERMS.length - 1) {
     state.permissionStep++;
@@ -1874,6 +1821,16 @@ function finishAutostart() {
   state.screen = 'done';
   renderAll(false);
 }
+function toggleOnboardKeyboard() {
+  state.keyboard = state.keyboard.connected ? { connected: false, guard: false } : { connected: true, guard: true };
+  renderAll(true);
+  toast(state.keyboard.connected ? 'Клавиатура подключена. Предупреждения о карте и кодах включены' : 'Клавиатура отключена');
+}
+function toggleOnboardAutostart() {
+  if (state.autoStage === 'waiting') { toast('Проверяем настройки…'); return; }
+  if (state.autoStage === 'done') { toast('Автозапуск обязателен для использования — выключить нельзя'); return; }
+  startAutostart();
+}
 function restartAutostart() {
   clearTimers();
   state.autoStage = 'idle'; state.autoCount = 3; state.autostart = false; state.screen = 'autostart';
@@ -1914,26 +1871,29 @@ function restoreChannels() {
 function toggleApp(id) {
   const a = appById(id);
   if (!a) return;
-  if (state.apps[id] && a.bank) {
-    state.modal = { type: 'bank', appId: id };
+  if (a.bank) { toast('Банк защищён всегда — отключить нельзя'); return; }
+  if (state.apps[id]) {
+    state.modal = { type: 'appOff', appId: id };
     renderPhone(true);
     return;
   }
-  state.apps[id] = !state.apps[id];
+  state.apps[id] = true;
   renderAll(true);
-  toast(`${a.name}: ${state.apps[id] ? 'под защитой' : 'без защиты'}`);
+  toast(`${a.name}: под защитой`);
 }
 function closeModal() {
   state.modal = null;
   renderAll(true);
 }
-function confirmBankOff(id) {
+function confirmAppOff(id) {
+  const a = appById(id);
+  if (!a || a.bank) return;
   state.apps[id] = false;
   state.modal = null;
   renderAll(true);
-  const a = appById(id);
-  toast(`${a ? a.name : 'Банк'}: защита отключена`);
+  toast(`${a.name}: защита отключена`);
 }
+function confirmBankOff(id) { confirmAppOff(id); }
 function openFix(id) {
   const c = state.checks.find(x => x.id === id);
   if (!c || c.status !== 'warn') return;

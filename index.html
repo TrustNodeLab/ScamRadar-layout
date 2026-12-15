@@ -30,17 +30,16 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <sc-if value="{{ is.tut }}" hint-placeholder-val="{{ true }}">
 <div style="position: absolute; inset: 0">
 <div style="position: absolute; top: 24px; left: 24px; right: 24px; height: 28px; display: flex; align-items: center; justify-content: space-between">
-<span style="font-size: 14px; font-weight: 600; color: #77736b">Обучение · {{ tutN }} из 5</span>
+<span style="font-size: 14px; font-weight: 600; color: #77736b">Обучение · {{ tutN }} из 3</span>
 <div aria-hidden="true" style="display: flex; align-items: center; gap: 6px">
 <span style="height: 6px; border-radius: 3px; width: {{ d1.w }}px; background: {{ d1.bg }}"></span>
 <span style="height: 6px; border-radius: 3px; width: {{ d2.w }}px; background: {{ d2.bg }}"></span>
 <span style="height: 6px; border-radius: 3px; width: {{ d3.w }}px; background: {{ d3.bg }}"></span>
-<span style="height: 6px; border-radius: 3px; width: {{ d4.w }}px; background: {{ d4.bg }}"></span>
-<span style="height: 6px; border-radius: 3px; width: {{ d5.w }}px; background: {{ d5.bg }}"></span>
 </div>
 </div>
 
-<sc-if value="{{ is.tut1 }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ is.tut1 }}"
+ hint-placeholder-val="{{ true }}">
 <div style="position: absolute; top: 92px; left: 24px; right: 24px">
 <div style="height: 320px; display: flex; align-items: center; justify-content: center">
 <img src="{{ logo }}" alt="Ишечка — помощник Скам-Радар" style="width: 224px; height: 224px; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(31,91,255,.16))">
@@ -61,8 +60,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </div>
 <img src="{{ logo }}" alt="" style="position: absolute; left: 184px; top: 172px; width: 126px; height: 126px; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(31,91,255,.18))">
 </div>
-<h1 style="letter-spacing: -0.03em; margin: 28px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">В телефоне поселится маленький помощник</h1>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Это умная программа. Она тихо живёт в телефоне и присматривает за перепиской. От вас ничего не требуется.</p>
+<h1 style="letter-spacing: -0.03em; margin: 28px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Помощник рядом и бережёт ваши данные</h1>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Он проверяет сообщения, экран и QR-коды прямо в телефоне. Всё зашифровано и остаётся у вас: личные данные не отправляются с телефона. Наружу уходит Ноль байт.</p>
 </div>
 </sc-if>
 
@@ -79,27 +78,13 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </div>
 </div>
 <h1 style="letter-spacing: -0.03em; margin: 28px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Если пишет мошенник, помощник предупредит</h1>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">На экране появится такое сообщение. Увидели его - остановитесь: никому не называйте коды и не переводите деньги.</p>
-</div>
-</sc-if>
-
-<sc-if value="{{ is.tut4 }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; top: 92px; left: 24px; right: 24px">
-<div style="height: 320px; display: flex; align-items: center">
-<div style="width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 24px; padding: 28px 20px; text-align: center">
-<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1f5bff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
-<div style="margin-top: 8px; font-size: 64px; line-height: 72px; font-weight: 800">Ноль байт</div>
-<div style="margin-top: 4px; font-size: 16px; line-height: 22px; color: #77736b">отправлено из телефона наружу</div>
-</div>
-</div>
-<h1 style="letter-spacing: -0.03em; margin: 28px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Ваши данные остаются в телефоне</h1>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Приложение ничего не отправляет в интернет. Всё, что видит помощник, зашифровано и стирается само.</p>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">На экране появится такое сообщение. Увидели его — остановитесь: никому не называйте коды и не переводите деньги. Дальше осталось включить разрешения.</p>
 </div>
 </sc-if>
 
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; gap: 12px">
 <button onClick="{{ go.tutBack }}" style="width: 104px; height: 56px; border: 1.5px solid #1f5bff; border-radius: 18px; background: #FFFFFF; color: #1f5bff; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer; display: {{ tutBackDisplay }}">Назад</button>
-<button onClick="{{ go.tutNext }}" style="flex: 1; height: 56px; border: 0; border-radius: 18px; background: #1f5bff; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Дальше</button>
+<button onClick="{{ go.tutNext }}" style="flex: 1; height: 56px; border: 0; border-radius: 18px; background: #1f5bff; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{ tutNextLabel }}</button>
 </div>
 </div>
 </sc-if>
@@ -108,7 +93,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <div style="position: absolute; inset: 0; padding: 24px; box-sizing: border-box">
 <div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 1 из 4</div>
 <h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Согласие на обработку данных</h1>
-<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Чтобы вас защищать, помощник читает экран выбранных приложений. Всё обрабатывается внутри телефона и никуда не передаётся.</p>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Чтобы вас защищать, помощник читает экран выбранных приложений. Всё обрабатывается внутри телефона и никуда не передаётся: личные данные не отправляются с телефона — наружу уходит Ноль байт.</p>
 <div style="margin-top: 24px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 4px 16px">
 <button onClick="{{ go.docPolicy }}" style="width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 8px 0; font-family: inherit; font-size: 16px; line-height: 22px; color: #151515; text-align: left; cursor: pointer"><span style="flex: 1">Политика конфиденциальности</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#99958c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 <button onClick="{{ go.docTerms }}" style="width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; border: 0; border-top: 1px solid #e8e5de; background: transparent; padding: 8px 0; font-family: inherit; font-size: 16px; line-height: 22px; color: #151515; text-align: left; cursor: pointer"><span style="flex: 1">Пользовательское соглашение</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#99958c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
@@ -168,20 +153,20 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <div style="height: 28px; font-size: 14px; line-height: 28px; font-weight: 600; color: #77736b">Настройка · шаг 4 из 4</div>
 <h1 style="letter-spacing: -0.03em; margin: 20px 0 0; font-size: 28px; line-height: 34px; font-weight: 800">Последние две настройки</h1>
 <p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Клавиатура — по желанию. Автозапуск обязателен для использования: без него защита не запустится после перезагрузки.</p>
-<div style="margin-top: 18px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<button onClick="{{ go.onboardKbOn }}" style="margin-top: 18px; width: 100%; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #151515; text-align: left; cursor: pointer">
 <div style="flex: 1; min-width: 0">
 <div style="font-size: 16px; line-height: 22px; font-weight: 600">Защищённая клавиатура</div>
 <div style="font-size: 13px; line-height: 18px; color: #77736b">{{ onboardKbNote }}</div>
 </div>
-<button onClick="{{ go.onboardKbOn }}" style="width: 112px; height: 44px; flex-shrink: 0; border: 0; border-radius: 22px; background: {{ onboardKbBtnBg }}; color: {{ onboardKbBtnFg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ onboardKbBtn }}</button>
-</div>
-<div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 48px; height: 28px; flex-shrink: 0; box-sizing: border-box; border: 0; border-radius: 14px; background: {{ kbSw.track }}; display: flex; align-items: center; justify-content: {{ kbSw.side }}; padding: 0 3px"><span style="width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 1px 3px rgba(25, 22, 15, 0.25); background: {{ kbSw.knob }}"></span></span>
+</button>
+<button onClick="{{ go.autoOn }}" style="margin-top: 12px; width: 100%; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px; font-family: inherit; color: #151515; text-align: left; cursor: pointer">
 <div style="flex: 1; min-width: 0">
 <div style="font-size: 16px; line-height: 22px; font-weight: 600">Автозапуск</div>
 <div style="font-size: 13px; line-height: 18px; color: #77736b">{{ autoNote }}</div>
 </div>
-<button onClick="{{ go.autoOn }}" style="width: 112px; height: 44px; flex-shrink: 0; border: 0; border-radius: 22px; background: {{ autoBtn.bg }}; color: {{ autoBtn.fg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{ autoBtn.label }}</button>
-</div>
+<span aria-hidden="true" style="width: 48px; height: 28px; flex-shrink: 0; box-sizing: border-box; border: 0; border-radius: 14px; background: {{ autoSw.track }}; display: flex; align-items: center; justify-content: {{ autoSw.side }}; padding: 0 3px"><span style="width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 1px 3px rgba(25, 22, 15, 0.25); background: {{ autoSw.knob }}"></span></span>
+</button>
 <div style="margin-top: 12px; font-size: 13px; line-height: 18px; color: #77736b">Клавиатуру можно подключить позже в разделе «Настройки». Без автозапуска приложением пользоваться нельзя.</div>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px">
 <div style="min-height: 44px; padding-bottom: 12px; font-size: 14px; line-height: 22px; font-weight: 600; text-align: center">{{ autoHint }}</div>
@@ -197,6 +182,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </div>
 <h1 style="letter-spacing: -0.03em; margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Готово. Телефон под защитой</h1>
 <p style="margin: 12px 0 0; font-size: 17px; line-height: 26px">Приложение можно закрыть и забыть про него. Помощник работает сам и предупредит, если заметит мошенника.</p>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 18px; color: #77736b">Защита работает в пределах возможностей приложения и не гарантирует безопасность от всех мошенников.</p>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px">
 <button onClick="{{ go.home }}" style="width: 100%; height: 56px; border: 0; border-radius: 18px; background: #1f5bff; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">На главный экран</button>
 </div>
@@ -213,9 +199,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <button onClick="{{ go.profile }}" aria-label="Профиль" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #FFFFFF; color: #151515; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"></path></svg></button>
 </div>
 
-<div style="margin-top: 16px; height: 56px">
+<div style="margin-top: 16px">
 <h1 style="letter-spacing: -0.03em; margin: 0; font-size: 26px; line-height: 32px; font-weight: 800">Телефон под защитой</h1>
 <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #77736b">Сегодня угроз: {{ threatCount }}</p>
+<p style="margin: 4px 0 0; font-size: 12.5px; line-height: 17px; color: #77736b">Защита работает в пределах возможностей приложения и не гарантирует безопасность от всех мошенников.</p>
 </div>
 
 <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
@@ -225,7 +212,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#99958c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
 </span>
 <span style="display: block">
-<span style="display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: #77736b">Защита</span>
+<span style="display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: #77736b">Защита от мошенников</span>
 <span style="display: block; margin-top: 2px; font-size: 17px; line-height: 21px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; color: {{ protectStatusFg }}">{{ protectStatus }}</span>
 <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #77736b">{{ protectSub }}</span>
 </span>
@@ -236,12 +223,13 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#99958c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
 </span>
 <span style="display: block">
-<span style="display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: #77736b">Безопасность телефона</span>
+<span style="display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: #77736b">Безопасность устройства</span>
 <span style="display: block; margin-top: 2px; font-size: 17px; line-height: 21px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; color: {{ deviceStatusFg }}">{{ deviceStatus }}</span>
 <span style="display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: #77736b">{{ deviceSub }}</span>
 </span>
 </button>
 </div>
+<p style="margin: 8px 4px 0; font-size: 12.5px; line-height: 17px; color: #77736b">Первая карточка — защита от мошенников. Вторая — порядок в настройках телефона.</p>
 
 <button onClick="{{ go.qr }}" style="margin-top: 16px; width: 100%; height: 60px; border: 0; border-radius: 18px; background: #1f5bff; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"></path><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"></path></svg><span>Проверить QR-код</span></button>
 
@@ -285,7 +273,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <div style="margin-top: 16px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px">
 <div style="font-size: 14px; line-height: 20px; color: #77736b">Отправлено данных наружу</div>
 <div style="margin-top: 2px; font-size: 32px; line-height: 38px; font-weight: 800">Ноль байт</div>
-<div style="margin-top: 4px; font-size: 14px; line-height: 20px">Данные никогда не покидают телефон</div>
+<div style="margin-top: 4px; font-size: 14px; line-height: 20px">Личные данные не отправляются с телефона</div>
 </div>
 
 <sc-if value="{{ is.noThreats }}" hint-placeholder-val="{{ false }}">
@@ -340,15 +328,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </div>
 
 <details style="margin-top: 12px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; overflow: hidden">
-<summary style="cursor: pointer; list-style: none; padding: 16px; font-size: 16px; line-height: 22px; font-weight: 600; display: flex; justify-content: space-between; align-items: center">Дополнительно для опытных<span style="font-size: 13px; color: #77736b">режим и порог</span></summary>
-<div style="border-top: 1px solid #e8e5de; padding: 16px">
-<div style="font-size: 16px; line-height: 22px; font-weight: 600">Режим защиты</div>
-<div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #77736b">Максимум - полная защита. Базовый - экономит батарею.</div>
-<div style="margin-top: 12px; display: flex; gap: 4px; background: #f0eee8; border-radius: 14px; padding: 4px">
-<button onClick="{{ go.modeMax }}" aria-pressed="{{ modeMax.on }}" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: {{ modeMax.bg }}; color: {{ modeMax.fg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Максимум</button>
-<button onClick="{{ go.modeBase }}" aria-pressed="{{ modeBase.on }}" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: {{ modeBase.bg }}; color: {{ modeBase.fg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Базовый</button>
-</div>
-</div>
+<summary style="cursor: pointer; list-style: none; padding: 16px; font-size: 16px; line-height: 22px; font-weight: 600; display: flex; justify-content: space-between; align-items: center">Дополнительно для опытных<span style="font-size: 13px; color: #77736b">порог обнаружения</span></summary>
 <div style="border-top: 1px solid #e8e5de; padding: 16px">
 <div style="font-size: 16px; line-height: 22px; font-weight: 600">Порог обнаружения</div>
 <div style="margin-top: 2px; font-size: 13px; line-height: 18px; color: #77736b">Высокий - помощник замечает больше. Низкий - реже беспокоит.</div>
@@ -481,13 +461,12 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </button>
 </sc-for>
 </div>
-<div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px">
+<div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; min-width: 0">
 <h2 style="letter-spacing: -0.02em; margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">Банковские приложения</h2>
-<p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #77736b">По умолчанию не проверяются: так сохраняется приватность. Вы точно уверены, что не хотите их проверять?</p>
-<div style="margin-top: 12px; display: flex; gap: 4px; background: #f0eee8; border-radius: 14px; padding: 4px">
-<button onClick="{{ go.banksOff }}" aria-pressed="{{ banksOff.on }}" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: {{ banksOff.bg }}; color: {{ banksOff.fg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Не проверять</button>
-<button onClick="{{ go.banksOn }}" aria-pressed="{{ banksOn.on }}" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: {{ banksOn.bg }}; color: {{ banksOn.fg }}; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Проверять</button>
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: #77736b">Защищены всегда — отключить нельзя. Содержимое не читается.</p>
 </div>
+<span aria-hidden="true" style="width: 48px; height: 28px; flex-shrink: 0; box-sizing: border-box; border: 0; border-radius: 14px; background: #1f8a4c; display: flex; align-items: center; justify-content: flex-end; padding: 0 3px"><span style="width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 1px 3px rgba(25, 22, 15, 0.25); background: #FFFFFF"></span></span>
 </div>
 </div>
 </sc-if>
@@ -527,7 +506,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 16px">
 <div style="font-size: 14px; line-height: 20px; color: #77736b">Отправлено данных наружу</div>
 <div style="margin-top: 2px; font-size: 32px; line-height: 38px; font-weight: 800">Ноль байт</div>
-<div style="margin-top: 4px; font-size: 14px; line-height: 20px">Данные никогда не покидают телефон</div>
+<div style="margin-top: 4px; font-size: 14px; line-height: 20px">Личные данные не отправляются с телефона</div>
 </div>
 <label for="user-name" style="display: block; margin: 16px 4px 0; font-size: 14px; line-height: 20px; font-weight: 600">Как к вам обращаться</label>
 <input id="user-name" type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="Имя хранится только в телефоне" style="display: block; width: 100%; box-sizing: border-box; height: 52px; margin-top: 8px; border: 0; border-radius: 18px; background: #FFFFFF; padding: 0 16px; font-family: inherit; font-size: 16px; color: #151515">
@@ -557,6 +536,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 <img src="{{ logo }}" alt="Ишечка" style="width: 124px; height: 124px; object-fit: contain; filter: drop-shadow(0 16px 24px rgba(31,91,255,.14))">
 <div style="margin-top: 8px; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -0.03em">Скам-Радар</div>
 <div style="margin-top: 2px; font-size: 14px; line-height: 20px; color: #77736b">Версия 1.3.0</div>
+<div style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #77736b">Личные данные не отправляются с телефона · наружу уходит Ноль байт</div>
 </div>
 <div style="margin-top: 0; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 4px 16px">
 <sc-for list="{{ docs }}" as="doc" hint-placeholder-count="4">
@@ -631,21 +611,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </nav>
 </sc-if>
 
-<sc-if value="{{ is.tut5 }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20">
-<div aria-hidden="true" style="position: absolute; left: {{ tip.x }}px; top: {{ tip.y }}px; width: {{ tip.w }}px; height: {{ tip.h }}px; border-radius: {{ tip.r }}px; box-shadow: 0 0 0 2000px rgba(25, 22, 15, 0.78)"></div>
-<div style="position: absolute; left: 20px; right: 20px; top: {{ tip.top }}; bottom: {{ tip.bottom }}; background: #FFFFFF; border: 1px solid #e8e5de; border-radius: 22px; padding: 18px">
-<div style="font-size: 13px; line-height: 18px; font-weight: 600; color: #77736b">Обучение · 5 из 5 · подсказка {{ tip.n }} из 5</div>
-<h1 style="letter-spacing: -0.03em; margin: 8px 0 0; font-size: 19px; line-height: 24px; font-weight: 800">{{ tip.title }}</h1>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 22px">{{ tip.text }}</p>
-<div style="margin-top: 14px; display: flex; gap: 10px">
-<button onClick="{{ go.tipBack }}" style="width: 96px; height: 48px; border: 1.5px solid #1f5bff; border-radius: 14px; background: #FFFFFF; color: #1f5bff; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Назад</button>
-<button onClick="{{ go.tipNext }}" style="flex: 1; height: 48px; border: 0; border-radius: 14px; background: #1f5bff; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{ tip.next }}</button>
-</div>
-</div>
-</div>
-</sc-if>
-
 <sc-if value="{{ is.resetSheet }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; background: rgba(25, 22, 15, 0.6)">
 <div role="alertdialog" aria-labelledby="reset-title" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 24px 24px 28px">
@@ -657,7 +622,17 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}
 </div>
 </sc-if>
 
+<sc-if value="{{ is.appSheet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; background: rgba(25, 22, 15, 0.6)">
+<div role="alertdialog" aria-labelledby="app-off-title" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 24px 24px 28px">
+<h2 id="app-off-title" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800">Отключить защиту приложения?</h2>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 24px">Вы уверены, что хотите отключить «{{ confirmAppName }}»? Помощник перестанет проверять его сообщения и может не предупредить о мошеннике.</p>
+<button onClick="{{ go.appStay }}" style="margin-top: 20px; width: 100%; height: 56px; border: 0; border-radius: 18px; background: #1f5bff; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Оставить защиту</button>
+<button onClick="{{ go.appOff }}" style="margin-top: 10px; width: 100%; height: 56px; border: 1.5px solid #d92d20; border-radius: 18px; background: #FFFFFF; color: #d92d20; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Всё равно отключить</button>
 </div>
+</div>
+</sc-if>
+
 </template>
 <script>
 (function () {
@@ -678,7 +653,7 @@ class Component extends DCLogic {
 renderVals() {
   const s = this.state || {};
   const start = this.props.start ?? 'tut1';
-  const PRE = ['tut1', 'tut2', 'tut3', 'tut4', 'tut5', 'consent', 'license', 'perms', 'autostart'];
+  const PRE = ['tut1', 'tut2', 'tut3', 'consent', 'license', 'perms', 'autostart'];
   const fresh = s.fresh ?? PRE.includes(start);
   const screen = s.screen ?? start;
   const stack = s.stack ?? [];
@@ -696,19 +671,9 @@ renderVals() {
   const cta = (on) => ({ bg: on ? ACC : '#e8e5de', fg: on ? WHITE : '#77736b' });
 
   // Туториал
-  const tutN = { tut1: 1, tut2: 2, tut3: 3, tut4: 4, tut5: 5 }[screen] ?? 0;
+  const tutN = { tut1: 1, tut2: 2, tut3: 3 }[screen] ?? 0;
   const dot = (i) => ({ w: i === tutN ? 22 : 6, bg: i <= tutN ? ACC : '#dcd9d2' });
-  const TIPS = [
-    { title: 'Два статуса', text: 'Показывают, всё ли в порядке с защитой и с телефоном. Нажмите, чтобы увидеть подробности.', x: 14, y: 150, w: 362, h: 176, r: 26, top: '342px', bottom: 'auto' },
-    { title: 'Проверка QR-кода', text: 'Наведите камеру на любой QR-код, и помощник проверит, куда он ведёт.', x: 14, y: 330, w: 362, h: 72, r: 24, top: '418px', bottom: 'auto' },
-    { title: 'Приложения под защитой', text: 'Здесь видно, за какими приложениями присматривает помощник. Любое можно выключить и включить.', x: 14, y: 406, w: 362, h: 352, r: 26, top: 'auto', bottom: '454px' },
-    { title: 'Профиль', text: 'Здесь сведения о приложении, выписка данных и сброс.', x: 316, y: 14, w: 60, h: 60, r: 30, top: '90px', bottom: 'auto' },
-    { title: 'Угрозы и настройки', text: 'В «Угрозах» хранится всё, что заметил помощник. В «Настройках» защиту можно подстроить под себя.', x: 0, y: 768, w: 390, h: 76, r: 0, top: 'auto', bottom: '96px' }
-  ];
-  const tipI = Math.min(Number(s.tip ?? this.props.tip ?? 0), 4);
-  const tip = Object.assign({}, TIPS[tipI], { n: tipI + 1, next: tipI === 4 ? 'Включить защиту' : 'Дальше' });
 
-  // Разрешения
   const PERMS = [
     { id: 'screen', title: 'Видеть экран', sub: 'Чтобы замечать сообщения мошенников', why: 'Чтобы помощник видел, что открыто на экране, и предупредил, если там обман или мошенники.', how: 'В настройках телефона: Специальные возможности → Скам-Радар → Включить.', btn: 'Разрешить' },
     { id: 'overlay', title: 'Показывать предупреждения', sub: 'Поверх других приложений', why: 'Чтобы красная панель с предупреждением появилась прямо поверх переписки или другого приложения.', how: 'В настройках телефона: Поверх других приложений → Скам-Радар → Разрешить.', btn: 'Разрешить' },
@@ -758,7 +723,7 @@ renderVals() {
   const statusAuto = screen === 'tut5' ? true : autoOn;
   const allChannels = statusPermCount === 5 && statusAuto;
   const protectStatus = allChannels ? 'Под защитой' : 'Защита неполная';
-  const protectSub = allChannels ? 'Все каналы работают' : 'Нужно включить защиту';
+  const protectSub = allChannels ? 'Следит за экраном и SMS' : 'Нужно включить защиту';
   const protectStatusLong = allChannels ? 'Защита включена' : 'Защита неполная';
   const protectSubLong = allChannels ? 'Все каналы защиты работают.' : 'Включите все пункты ниже, чтобы защита работала полностью.';
   const DEVICE = [
@@ -787,8 +752,8 @@ renderVals() {
   const deviceWarn = DEVICE.filter((r) => !r.ok).length;
   const deviceStatus = deviceWarn ? 'Есть замечания' : 'Телефон в порядке';
   const deviceSub = deviceWarn
-    ? deviceWarn + ' ' + (deviceWarn === 1 ? 'замечание' : (deviceWarn >= 2 && deviceWarn <= 4 ? 'замечания' : 'замечаний'))
-    : 'Все проверки пройдены';
+    ? deviceWarn + ' ' + (deviceWarn === 1 ? 'замечание' : (deviceWarn >= 2 && deviceWarn <= 4 ? 'замечания' : 'замечаний')) + ' в настройках'
+    : 'Настройки телефона в порядке';
   const deviceStatusLong = deviceWarn ? 'Есть замечания' : 'Телефон в порядке';
   const deviceSubLong = deviceWarn ? 'Можно исправить за пару минут.' : 'Все проверки пройдены.';
 
@@ -810,7 +775,7 @@ renderVals() {
   const appState = s.apps ?? {};
   const appRow = (a) => {
     const on = appState[a.id] ?? a.def;
-    return { id: a.id, name: a.name, def: a.def, letter: a.name.charAt(0), on: on, sw: sw(on), toggle: () => set({ apps: Object.assign({}, appState, { [a.id]: !on }) }) };
+    return { id: a.id, name: a.name, def: a.def, letter: a.name.charAt(0), on: on, sw: sw(on), toggle: () => (on ? set({ confirmApp: a.id }) : set({ apps: Object.assign({}, appState, { [a.id]: true }) })) };
   };
   const withLines = (list) => list.map((a, i) => Object.assign({}, a, { line: i === 0 ? 'transparent' : LINE }));
   const appRows = APPS.map(appRow);
@@ -819,12 +784,10 @@ renderVals() {
   const appsOn = appRows.filter((a) => a.on).length;
 
   // Настройки
-  const mode = s.mode ?? 'max';
   const thr = s.thr ?? 'mid';
   const cardWarnOn = s.cardWarn ?? true;
   const elderlyOn = s.elderly ?? false;
   const kbOn = s.keyboard ?? false;
-  const banks = s.banks ?? 'off';
   const qr = s.qr ?? 'idle';
   const scans = s.scans ?? 0;
   const code = s.code ?? '';
@@ -847,10 +810,8 @@ renderVals() {
     threat: nav('threat'),
     alert: nav('alert'),
     alertOk: to('threats', { threat: true }),
-    tutNext: to('tut' + (tutN + 1), { tip: 0 }),
+    tutNext: () => (screen === 'tut3' ? to('consent')() : to('tut' + (tutN + 1))()),
     tutBack: tutN > 1 ? to('tut' + (tutN - 1)) : () => {},
-    tipNext: tipI < 4 ? () => set({ tip: tipI + 1 }) : to('consent'),
-    tipBack: tipI > 0 ? () => set({ tip: tipI - 1 }) : to('tut4'),
     docPolicy: nav('doc', { doc: 'Политика конфиденциальности' }),
     docTerms: nav('doc', { doc: 'Пользовательское соглашение' }),
     license: to('license'),
@@ -858,18 +819,16 @@ renderVals() {
     activate: () => (code.trim() ? set({ screen: 'perms', stack: [] }) : set({ codeErr: true })),
     enablePerm: () => { if (curPerm) curPerm.enable(); },
     permsNext: () => (allPerms ? set({ screen: 'autostart', stack: [], permHint: false }) : set({ permHint: true })),
-    onboardKbOn: () => set({ keyboard: true }),
-    autoOn: () => set({ autostart: true, autoHint: false }),
+    onboardKbOn: () => set({ keyboard: !kbOn }),
+    autoOn: () => set({ autostart: !autoOn, autoHint: false }),
     autoNext: () => (autoOn ? set({ screen: 'done', stack: [] }) : set({ autoHint: true })),
-    modeMax: () => set({ mode: 'max' }),
-    modeBase: () => set({ mode: 'base' }),
     thrLow: () => set({ thr: 'low' }),
     thrMid: () => set({ thr: 'mid' }),
     thrHigh: () => set({ thr: 'high' }),
     cardWarn: () => set({ cardWarn: !cardWarnOn }),
     elderly: () => set({ elderly: !elderlyOn }),
-    banksOn: () => set({ banks: 'on' }),
-    banksOff: () => set({ banks: 'off' }),
+    appStay: () => set({ confirmApp: '' }),
+    appOff: () => set({ apps: Object.assign({}, appState, { [s.confirmApp]: false }), confirmApp: '' }),
     kbAction: kbOn ? back : () => set({ keyboard: true }),
     scan: () => set({ qr: scans % 2 === 0 ? 'bad' : 'ok', scans: scans + 1 }),
     scanAgain: () => set({ qr: 'idle' }),
@@ -877,25 +836,23 @@ renderVals() {
     replay: to('tut1'),
     resetAsk: () => set({ confirmReset: true }),
     resetCancel: () => set({ confirmReset: false }),
-    resetDo: () => set({ screen: 'tut1', stack: [], fresh: true, perms: {}, autostart: false, permHint: false, autoHint: false, code: '', codeErr: false, apps: {}, threat: false, keyboard: false, confirmReset: false, tip: 0, name: '', exported: false, qr: 'idle', scans: 0, banks: 'off', mode: 'max', thr: 'mid', cardWarn: true, elderly: false })
+    resetDo: () => set({ screen: 'tut1', stack: [], fresh: true, perms: {}, autostart: false, permHint: false, autoHint: false, code: '', codeErr: false, apps: {}, threat: false, keyboard: false, confirmReset: false, tip: 0, name: '', exported: false, qr: 'idle', scans: 0, thr: 'mid', cardWarn: true, elderly: false })
   };
 
   const is = {
-    tut: tutN >= 1 && tutN <= 4,
+    tut: tutN >= 1 && tutN <= 3,
     tut1: screen === 'tut1',
     tut2: screen === 'tut2',
     tut3: screen === 'tut3',
-    tut4: screen === 'tut4',
-    tut5: screen === 'tut5',
     consent: screen === 'consent',
     license: screen === 'license',
     perms: screen === 'perms',
     autostart: screen === 'autostart',
     done: screen === 'done',
-    home: screen === 'home' || screen === 'tut5',
+    home: screen === 'home',
     threats: screen === 'threats',
     settings: screen === 'settings',
-    tabs: ['home', 'threats', 'settings', 'tut5'].includes(screen),
+    tabs: ['home', 'threats', 'settings'].includes(screen),
     scoreProtect: screen === 'scoreProtect',
     scoreDevice: screen === 'scoreDevice',
     qr: screen === 'qr',
@@ -912,7 +869,8 @@ renderVals() {
     noThreats: !hasThreat,
     hasThreats: hasThreat,
     recKeyboard: !kbOn,
-    resetSheet: screen === 'profile' && (s.confirmReset ?? false)
+    resetSheet: screen === 'profile' && (s.confirmReset ?? false),
+    appSheet: Boolean(s.confirmApp)
   };
 
   return {
@@ -921,8 +879,8 @@ renderVals() {
     go: go,
     tutN: tutN,
     tutBackDisplay: tutN > 1 ? 'block' : 'none',
-    d1: dot(1), d2: dot(2), d3: dot(3), d4: dot(4), d5: dot(5),
-    tip: tip,
+    tutNextLabel: screen === 'tut3' ? 'Настроить защиту' : 'Дальше',
+    d1: dot(1), d2: dot(2), d3: dot(3),
     code: code,
     onCode: (e) => set({ code: e.target.value, codeErr: false }),
     codeErr: s.codeErr ? 'Введите код, чтобы продолжить' : '',
@@ -935,9 +893,8 @@ renderVals() {
     curPerm: curPerm || { title: '', why: '', how: '', btn: '' },
     permStep: permStep,
     permBars: permBars,
-    onboardKbBtn: kbOn ? 'Подключена' : 'Подключить',
-    onboardKbBtnBg: kbOn ? '#eaf5ee' : ACC,
-    onboardKbBtnFg: kbOn ? '#1f8a4c' : WHITE,
+    kbSw: sw(kbOn),
+    autoSw: sw(autoOn),
     onboardKbNote: kbOn ? 'Подключена. Предупреждения о вводе карты и кодов включены.' : 'Подключите, чтобы получать предупреждения о карте и кодах.',
     autoBtn: { bg: autoOn ? '#eaf5ee' : ACC, fg: autoOn ? '#1f8a4c' : WHITE, label: autoOn ? 'Включено' : 'Включить' },
     autoNextBtn: cta(autoOn),
@@ -969,26 +926,23 @@ renderVals() {
     homeApps: homeApps,
     allApps: allApps,
     appsOnText: appsOn + ' вкл.',
-    modeMax: seg(mode === 'max'),
-    modeBase: seg(mode === 'base'),
     thrLow: seg(thr === 'low'),
     thrMid: seg(thr === 'mid'),
     thrHigh: seg(thr === 'high'),
-    banksOn: seg(banks === 'on'),
-    banksOff: seg(banks === 'off'),
     cardWarn: sw(cardWarnOn),
     elderly: sw(elderlyOn),
     kbStatus: kbOn ? 'Включена' : 'Выключена',
     kbNote: kbOn ? 'Клавиатура включена.' : '',
     kbBtn: kbOn ? 'Готово' : 'Открыть настройки',
-    tabHome: tabSeg(screen === 'home' || screen === 'tut5'),
+    tabHome: tabSeg(screen === 'home'),
     tabThreats: tabSeg(screen === 'threats'),
     tabSettings: tabSeg(screen === 'settings'),
     name: s.name ?? '',
     onName: (e) => set({ name: e.target.value }),
     exportSub: exported ? 'Зашифрованный файл сохранён в «Загрузки»' : 'Файл выгружается в зашифрованном виде',
     docs: docs,
-    docTitle: s.doc ?? 'Документ'
+    docTitle: s.doc ?? 'Документ',
+    confirmAppName: (APPS.find((a) => a.id === s.confirmApp) || {}).name || ''
   };
 }
 }
